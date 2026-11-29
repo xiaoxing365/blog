@@ -989,63 +989,61 @@ footer .copyright a:focus {
     overflow: hidden;
 }
 
-/* Adsterra 社交条的「广告」说明卡（见 layout/_partial/ad-social.ejs）
-   广告本身是它自己插的 fixed iframe，位置由平台定；
-   这张卡由脚本量出广告的实际位置后贴到它下方，所以默认藏在屏幕外。 */
+/* Adsterra 社交条的「广告」说明标签（见 layout/_partial/ad-social.ejs）
+   广告本身是平台自己插的 fixed 元素，位置会变（桌面右上、手机底部），
+   所以这张标签不跟它跑：固定在视口右下角的小药丸，不压正文、不和广告抢位置。 */
 .ad-note {
     position: fixed;
-    top: 88px;
-    left: auto;
     right: 16px;
-    z-index: 1030;
-    width: 300px;
+    bottom: 16px;
+    z-index: 2147483647; /* 和广告同级取最大，DOM 顺序再把它压在上面（见 ad-social.ejs） */
+    display: flex;
+    align-items: center;
+    gap: 6px;
     max-width: calc(100vw - 32px);
     margin: 0;
-    padding: 9px 28px 10px 12px;
-    background: #fff;
-    border: 1px solid rgba(128, 128, 128, 0.16);
-    border-radius: 10px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     font-size: 12px;
-    line-height: 1.6;
-    color: #6b7280;
+    line-height: 1.5;
+    color: #9ca3af;
     text-align: left;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
-.ad-note[hidden] {
-    display: none;
-}
-
-.ad-note-head {
-    margin: 0 0 2px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #4b5563;
-}
-
-.ad-note-head .fa {
-    margin-right: 4px;
+.ad-note .fa {
     color: #9ca3af;
 }
 
+.ad-note-head {
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
 .ad-note-text {
-    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: #9ca3af;
 }
 
 .ad-note-close {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 20px;
-    height: 20px;
+    flex: none;
+    width: 18px;
+    height: 18px;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: transparent;
     color: #c0c4cc;
-    font-size: 15px;
-    line-height: 18px;
+    font-size: 14px;
+    line-height: 16px;
     cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease;
 }
@@ -1057,12 +1055,16 @@ footer .copyright a:focus {
 }
 
 @media (max-width: 767px) {
+    /* 手机端广告多是底部通栏，标签往上抬一点，别被压在广告底下 */
     .ad-note {
-        top: auto !important;
-        bottom: 12px;
-        left: 12px !important;
-        right: 12px;
-        width: auto;
+        right: 10px;
+        bottom: 72px;
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    .ad-note-text {
+        display: none;
     }
 }
 
