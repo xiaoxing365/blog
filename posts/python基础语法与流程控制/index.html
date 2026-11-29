@@ -92,6 +92,9 @@
   crossorigin="anonymous"></script>
 
 
+<!-- Adsterra（原样注入 head_code，通常放弹窗 / 社交条这类全站脚本） -->
+
+
 <!-- Google Analytics 4 -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VKLNR41T5W"></script>
@@ -330,6 +333,7 @@
 
 
 
+
             <!--
                 文章页上一篇 / 下一篇
                 Hexo 按日期倒序排文章，所以：
@@ -339,12 +343,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" >&larr; Newer Post</a>
+                    <a href="/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/tcpip%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/" >Older Post &rarr;</a>
+                    <a href="/posts/python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -372,6 +376,63 @@
         </div>
     </div>
 </div>
+
+<!-- 广告：Adsterra 社交条（原样注入 + 自动跟随的「广告」说明卡，见 _partial/ad-social.ejs） -->
+
+
+<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+
+<aside class="ad-note" id="ad-note" role="complementary" aria-label="广告说明" hidden>
+    <p class="ad-note-head"><i class="fa fa-info-circle" aria-hidden="true"></i>广告 · 第三方内容</p>
+    <p class="ad-note-text">第三方广告，与本站无关。点广告上的 × 可关闭。</p>
+    <button class="ad-note-close" type="button" data-ad-note-close aria-label="关闭广告说明">&times;</button>
+</aside>
+<script>
+/* 广告是异步插进来的，所以说明卡先藏着自己，等它的 iframe 出现、量到位置以后再贴到下方；
+   没加载出来就不显示，免得出现「只有一张广告说明、没有广告」的怪画面。 */
+(function () {
+    var KEY = 'ad-note-closed-v1';
+    var note = document.getElementById('ad-note');
+    if (!note) return;
+    try { if (sessionStorage.getItem(KEY) === '1') { note.parentNode.removeChild(note); return; } } catch (e) {}
+
+    function adFrame() {
+        return document.querySelector('iframe[id^="container-"]');
+    }
+
+    function place() {
+        var ad = adFrame();
+        if (!ad) { note.hidden = true; return; }
+        var r = ad.getBoundingClientRect();
+        if (r.width < 8 || r.height < 8) { note.hidden = true; return; }
+        note.hidden = false;
+        var w = note.offsetWidth, h = note.offsetHeight;
+        var top = r.bottom + 8;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+        var left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - w - 8));
+        note.style.top = Math.round(top) + 'px';
+        note.style.left = Math.round(left) + 'px';
+        note.style.right = 'auto';
+    }
+
+    var ticks = 0;
+    var timer = setInterval(function () {
+        place();
+        if (++ticks > 15) clearInterval(timer); // 30 秒还没出现就停止轮询，别一直空转
+    }, 2000);
+
+    window.addEventListener('resize', place, false);
+    note.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-ad-note-close') !== null) {
+            note.parentNode.removeChild(note);
+            try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
+        }
+    });
+})();
+</script>
+
+
 
 <!-- Footer -->
 <!-- Footer -->
