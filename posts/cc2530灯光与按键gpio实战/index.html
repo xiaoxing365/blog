@@ -393,32 +393,206 @@
     var KEY = 'ad-note-closed-v1';
     var note = document.getElementById('ad-note');
     if (!note) return;
+    var closed = false;   // 用户点过 × 之后彻底停手，不再测量、不再摆位置
     try { if (sessionStorage.getItem(KEY) === '1') { note.parentNode.removeChild(note); return; } } catch (e) {}
 
     /* 广告是后插进来的 fixed 元素，z-index 也是最大值。同层级时按 DOM 顺序决定谁在上面，
        所以每次有新东西插进页面，就把标签挪到 body 末尾，保证它永远压在最上层——
        哪怕广告突然铺满整屏，标签也不会被埋掉、× 也点得到。 */
     function raise() {
+        if (closed || !note.parentNode) return;   // 关掉之后别再塞回来
         if (note.parentNode === document.body && document.body.lastElementChild === note) return;
         document.body.appendChild(note);
     }
 
+    /* ---------- 找广告 ----------
+       广告平台会插两类元素：一个透明的预加载容器（常常贴左上角、鼠标穿不过去），
+       和真正显示的那块。光看面积会挑错，所以用「能不能被点到」来区分：
+       真实广告可点击，命中测试会返回它自己；透明容器多半 pointer-events:none，
+       测出来是它背后的元素。命中优先，其次才比 z-index 和插入先后。
+
+       还要防止把页面自己的 fixed 元素（导航栏、回到顶部、进度条）当成广告：
+       只认「iframe」或「z-index 极大且里面有 iframe / 名字带 ad 字样」的节点。 */
+    function looksLikeAd(el, cs) {
+        var cls = el.className;
+        if (cls && typeof cls === 'object' && cls.baseVal !== undefined) cls = cls.baseVal; // SVG
+        var sig = String(el.id || '') + ' ' + String(cls || '');
+        if (/container-|adsbygoogle|adsterra|ad[-_]?(slot|box|banner|frame|unit)|banner|sponsor/i.test(sig)) return true;
+        if (el.tagName === 'IFRAME') {                             // 广告基本都是 iframe
+            var src = el.getAttribute('src') || '';
+            // 本站自己的 iframe（视频、地图之类）不算
+            if (src && /^https?:/i.test(src) && src.indexOf(location.origin) === 0) return false;
+            return true;
+        }
+        var z = parseInt(cs.zIndex, 10) || 0;
+        if (z >= 1000000 && el.querySelector && el.querySelector('iframe')) return true;
+        return false;
+    }
+
+    function hitTestable(el, r) {
+        if (!document.elementFromPoint) return false;
+        var x = r.left + r.width / 2;
+        var y = r.top + r.height / 2;
+        if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false;
+        var hit = document.elementFromPoint(x, y);
+        return hit === el || (hit && el.contains && el.contains(hit));
+    }
+
+    function collect() {
+        var list = [];
+        // 测量期间先让说明卡不参与命中测试，否则它压住广告中心会让广告“测不到”
+        var prevPE = note.style.pointerEvents;
+        note.style.pointerEvents = 'none';
+
+        function consider(el) {
+            if (!el || el === note || (el.contains && el.contains(note))) return;
+            var cs = window.getComputedStyle(el);
+            if (cs.position !== 'fixed' && cs.position !== 'absolute') return;
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.15) return;
+            var r = el.getBoundingClientRect();
+            if (r.width < 60 || r.height < 30) return;
+            if (r.bottom < 0 || r.right < 0 || r.top > window.innerHeight || r.left > window.innerWidth) return;
+            if (!looksLikeAd(el, cs)) return;                     // 不像广告的一律不看
+            var z = parseInt(cs.zIndex, 10);
+            list.push({
+                el: el,
+                r: r,
+                z: isNaN(z) ? 0 : z,
+                order: list.length,
+                hit: hitTestable(el, r)
+            });
+        }
+        // 所有 iframe（广告基本都是）+ body 直属及一层子节点（div/ins/aside 那类）
+        Array.prototype.forEach.call(document.querySelectorAll('iframe'), consider);
+        Array.prototype.forEach.call(document.body.children, function (el) {
+            consider(el);
+            Array.prototype.forEach.call(el.children || [], consider);
+        });
+
+        note.style.pointerEvents = prevPE;
+        return list;
+    }
+
+    function pick() {
+        var list = collect();
+        if (!list.length) return null;
+        list.sort(function (a, b) {
+            if (a.hit !== b.hit) return a.hit ? -1 : 1; // 能点到的优先
+            if (a.z !== b.z) return b.z - a.z;          // z-index 大的优先
+            return b.order - a.order;                   // 后插进来的优先
+        });
+        return list[0];
+    }
+
+    /* ---------- 摆放 ---------- */
+    var shown = false;      // 广告没确认出现之前，卡片一律不显示
+    var lastKey = '';       // 上一次量到的广告位置/尺寸
+    var seenAt = 0;         // 第一次量到当前位置的时间
+    var verifyTimer = 0;
+
+    function rectKey(r) {
+        return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(',');
+    }
+
+    function moveTo(r) {
+        // 先贴左边量一次真实宽度（换行后宽度会变），再按广告在左半还是右半对齐
+        note.style.left = '0px';
+        var w = note.offsetWidth;
+        var h = note.offsetHeight;
+        var top = r.bottom + 6;                              // 默认贴在广告下方
+        if (top + h > window.innerHeight - 6) {
+            top = r.top - h - 6;                             // 下面放不下就贴上方
+        }
+        top = Math.min(Math.max(6, top), Math.max(6, window.innerHeight - h - 6));
+        var left = (r.left + r.width / 2) > window.innerWidth / 2 ? (r.right - w) : r.left;
+        left = Math.min(Math.max(6, left), Math.max(6, window.innerWidth - w - 6));
+        note.style.left = Math.round(left) + 'px';
+        note.style.top = Math.round(top) + 'px';
+    }
+
+    function hide() {
+        if (!shown) return;
+        shown = false;
+        note.classList.remove('is-on');
+    }
+
+    function show(r) {
+        moveTo(r);
+        shown = true;
+        note.classList.add('is-on');
+    }
+
+    // 广告刚插进来时位置还会挪（桌面右上 → 最终位置），所以隔 350ms 再量一次确认
+    function scheduleVerify() {
+        if (verifyTimer || shown) return;
+        verifyTimer = setTimeout(function () { verifyTimer = 0; place(); }, 350);
+    }
+
+    function place() {
+        if (closed) return;
+        var best = pick();
+        if (!best) {
+            // 没有广告：卡片整个不显示，不留占位、不待在角落
+            hide();
+            lastKey = '';
+            seenAt = 0;
+            return;
+        }
+        var r = best.r;
+        var key = rectKey(r);
+
+        if (!shown) {
+            if (key !== lastKey) {          // 位置还在变，重新计时，先别露头
+                lastKey = key;
+                seenAt = Date.now();
+                scheduleVerify();
+                return;
+            }
+            if (Date.now() - seenAt < 300) { // 同一位置还没坐稳
+                scheduleVerify();
+                return;
+            }
+            show(r);                         // 稳住了才出现
+            return;
+        }
+
+        if (key !== lastKey) {               // 已经显示了：广告挪窝就跟着挪
+            lastKey = key;
+            moveTo(r);
+        }
+    }
+
     var pending = 0;
     function schedule() {
-        if (pending) return;
-        pending = setTimeout(function () { pending = 0; raise(); }, 200);
+        if (pending || closed) return;
+        pending = setTimeout(function () { pending = 0; raise(); place(); }, 200);
     }
 
     if (window.MutationObserver) {
         new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
     }
-    // 兜底：广告可能在某个时间点整体替换/重排，定时再抬几次
-    [600, 1500, 3000, 6000, 12000, 24000].forEach(function (ms) { setTimeout(raise, ms); });
-    window.addEventListener('load', raise, false);
+    // 广告可能在任意时刻插入/挪位置/刷新素材，持续跟 60 秒
+    var ticks = 0;
+    var timer = setInterval(function () {
+        raise();
+        place();
+        if (++ticks > 60) clearInterval(timer);
+    }, 1000);
+    window.addEventListener('load', function () { raise(); place(); }, false);
+
+    // 滚动/缩放只需要重算位置，固定定位的广告滚动时并不动，节流一下
+    var scrollTimer = 0;
+    function onScroll() {
+        if (scrollTimer) return;
+        scrollTimer = setTimeout(function () { scrollTimer = 0; place(); }, 150);
+    }
+    window.addEventListener('resize', onScroll, false);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     note.addEventListener('click', function (e) {
         var t = e.target;
         if (t && t.getAttribute && t.getAttribute('data-ad-note-close') !== null) {
+            closed = true;
             note.parentNode.removeChild(note);
             try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
         }
