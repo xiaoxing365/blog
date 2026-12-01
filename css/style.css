@@ -403,6 +403,16 @@ footer .copyright a {
     color: #337ab7;
 }
 
+/* 页脚 RSS 入口：图标用 RSS 惯例的橙色，文字跟随页脚灰 */
+.footer-rss {
+    margin-left: 2px;
+    white-space: nowrap;
+}
+
+.footer-rss .fa-rss {
+    color: #ee802f;
+}
+
 footer .copyright a:hover,
 footer .copyright a:focus {
     color: rgb(230, 97, 140);
