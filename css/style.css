@@ -413,6 +413,52 @@ footer .copyright a {
     color: #ee802f;
 }
 
+/* 页脚徽章 / 第三方短链：一排能放几个，放不下自动换行，整体居中 */
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+    margin: 20px auto 0;
+    padding: 0 15px;
+}
+
+.footer-badges > a,
+.footer-badges > span {
+    display: inline-block;
+    line-height: 0;          /* 去掉图片基线下那几像素空隙 */
+    opacity: 0.88;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.footer-badges > a:hover,
+.footer-badges > a:focus {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.footer-badges img {
+    height: var(--badge-h, 36px);
+    width: auto;
+    max-width: none;         /* 别被全局 img { max-width: 100% } 压扁 */
+    border: 0;
+    border-radius: 3px;
+    display: block;
+}
+
+/* 手机上略缩一号，免得一行只剩半个 */
+@media only screen and (max-width: 767px) {
+    .footer-badges {
+        gap: 9px 12px;
+        margin-top: 16px;
+    }
+
+    .footer-badges img {
+        height: calc(var(--badge-h, 36px) * 0.82);
+    }
+}
+
 footer .copyright a:hover,
 footer .copyright a:focus {
     color: rgb(230, 97, 140);
@@ -456,8 +502,14 @@ footer .copyright a:focus {
     color: #d5d5d5;
 }
 
+/* 备案块拆成两段后各管各的间距：
+   .beian-meta 紧跟版权文字，.beian-values-wrap 跟在徽章下面，所以后者收一点 */
+.beian-values-wrap {
+    margin-top: 14px;
+}
+
 .beian-values {
-    margin: 9px 0 0;
+    margin: 0;
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.5px;
