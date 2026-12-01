@@ -408,6 +408,77 @@ footer .copyright a:focus {
     color: rgb(230, 97, 140);
 }
 
+/* 页脚备案（见 layout/_partial/beian.ejs）
+   共三行：前两行是 ICP / 公安 / 萌备这类备案号，第三行是社会主义核心价值观，
+   按红橙黄绿青蓝紫七色循环，词之间用 | 分隔。 */
+.beian {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+    color: #9aa0a6;
+}
+
+.beian-row {
+    margin: 0;
+}
+
+.beian-row a,
+.beian-row span {
+    color: #9aa0a6;
+    vertical-align: baseline;
+}
+
+.beian-row a {
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+}
+
+.beian-row a:hover,
+.beian-row a:focus {
+    color: rgb(230, 97, 140);
+    border-bottom-color: currentColor;
+}
+
+.beian-dot {
+    display: inline-block;
+    margin: 0 7px;
+    color: #d5d5d5;
+}
+
+.beian-values {
+    margin: 9px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.beian-values .beian-sep {
+    margin: 0 4px;
+    color: #dedede;
+}
+
+@media only screen and (max-width: 767px) {
+    .beian {
+        font-size: 11px;
+        margin-top: 10px;
+        line-height: 1.8;
+    }
+
+    .beian-dot {
+        margin: 0 4px;
+    }
+
+    .beian-values {
+        font-size: 11.5px;
+        letter-spacing: 0;
+    }
+
+    .beian-values .beian-sep {
+        margin: 0 2px;
+    }
+}
+
 .page-fullscreen footer {
     position: absolute;
     width: 100%;
