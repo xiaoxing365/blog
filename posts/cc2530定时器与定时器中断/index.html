@@ -10,7 +10,7 @@
 
 
 
-<title>cc2530定时器与定时器中断 | 小兴365 - 个人技术博客</title>
+<title>cc2530定时器与定时器中断 | 小兴365的自留地</title>
 <meta name="description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。文章给出最大计数值的计算公式和具体算例，解释 T1CC0H/L、T1CCTL0 输出比较模式和 T1STAT 标志位的配置要点，最后提供一份可直接运行的定时器中断代码，帮助读者实现精确到毫秒级的定时控制。">
 <meta name="keywords" content="CC2530,定时器,定时器中断,模模式,T1CC0,输出比较,T1STAT,分频系数">
 <meta name="robots" content="index,follow">
@@ -20,16 +20,16 @@
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="cc2530定时器与定时器中断 | 小兴365 - 个人技术博客">
+<meta property="og:title" content="cc2530定时器与定时器中断 | 小兴365的自留地">
 <meta property="og:description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。文章给出最大计数值的计算公式和具体算例，解释 T1CC0H/L、T1CCTL0 输出比较模式和 T1STAT 标志位的配置要点，最后提供一份可直接运行的定时器中断代码，帮助读者实现精确到毫秒级的定时控制。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/">
-<meta property="og:site_name" content="小兴365 - 个人技术博客">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="cc2530定时器与定时器中断 | 小兴365 - 个人技术博客">
+<meta name="twitter:title" content="cc2530定时器与定时器中断 | 小兴365的自留地">
 <meta name="twitter:description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。文章给出最大计数值的计算公式和具体算例，解释 T1CC0H/L、T1CCTL0 输出比较模式和 T1STAT 标志位的配置要点，最后提供一份可直接运行的定时器中断代码，帮助读者实现精确到毫秒级的定时控制。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -104,7 +104,7 @@
   "datePublished": "2025-07-16T01:00:00.000Z",
   "dateModified": "2026-11-20T08:30:00.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365 - 个人技术博客" },
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/" }
 }
 </script>

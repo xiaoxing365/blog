@@ -10,7 +10,7 @@
 
 
 
-<title>cc2530开发入门与iar工程搭建 | 小兴365 - 个人技术博客</title>
+<title>cc2530开发入门与iar工程搭建 | 小兴365的自留地</title>
 <meta name="description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、ewp、dep、ewd 文件的含义。文章重点纠正 SEL 寄存器的常见误解：SEL 只负责选择普通 IO 还是外设功能，真正决定输入方向的寄存器是 DIR。最后给出可直接运行的点灯例程，帮助读者快速上手 CC2530 开发。">
 <meta name="keywords" content="CC2530,Zigbee开发,IAR8051,SEL寄存器,DIR寄存器,INP寄存器,端口初始化,单片机入门">
 <meta name="robots" content="index,follow">
@@ -20,16 +20,16 @@
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="cc2530开发入门与iar工程搭建 | 小兴365 - 个人技术博客">
+<meta property="og:title" content="cc2530开发入门与iar工程搭建 | 小兴365的自留地">
 <meta property="og:description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、ewp、dep、ewd 文件的含义。文章重点纠正 SEL 寄存器的常见误解：SEL 只负责选择普通 IO 还是外设功能，真正决定输入方向的寄存器是 DIR。最后给出可直接运行的点灯例程，帮助读者快速上手 CC2530 开发。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/">
-<meta property="og:site_name" content="小兴365 - 个人技术博客">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="cc2530开发入门与iar工程搭建 | 小兴365 - 个人技术博客">
+<meta name="twitter:title" content="cc2530开发入门与iar工程搭建 | 小兴365的自留地">
 <meta name="twitter:description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、ewp、dep、ewd 文件的含义。文章重点纠正 SEL 寄存器的常见误解：SEL 只负责选择普通 IO 还是外设功能，真正决定输入方向的寄存器是 DIR。最后给出可直接运行的点灯例程，帮助读者快速上手 CC2530 开发。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -104,7 +104,7 @@
   "datePublished": "2025-07-10T01:00:00.000Z",
   "dateModified": "2026-11-20T08:30:00.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365 - 个人技术博客" },
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/" }
 }
 </script>

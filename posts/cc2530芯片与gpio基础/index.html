@@ -10,9 +10,9 @@
 
 
 
-<title>cc2530芯片与gpio基础 | 小兴365 - 个人技术博客</title>
+<title>cc2530芯片与gpio基础 | 小兴365的自留地</title>
 <meta name="description" content="CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。">
-<meta name="keywords" content="CC2530,单片机,blog, 小兴365, Hexo, 技术博客, 编程, 系统优化, 软件使用">
+<meta name="keywords" content="CC2530,单片机,blog, 小兴365, Hexo ,技术, 编程, 系统优化, 软件使用">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/">
@@ -20,16 +20,16 @@
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="cc2530芯片与gpio基础 | 小兴365 - 个人技术博客">
+<meta property="og:title" content="cc2530芯片与gpio基础 | 小兴365的自留地">
 <meta property="og:description" content="CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/">
-<meta property="og:site_name" content="小兴365 - 个人技术博客">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="cc2530芯片与gpio基础 | 小兴365 - 个人技术博客">
+<meta name="twitter:title" content="cc2530芯片与gpio基础 | 小兴365的自留地">
 <meta name="twitter:description" content="CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -104,7 +104,7 @@
   "datePublished": "2026-11-24T09:19:50.000Z",
   "dateModified": "2026-11-26T05:01:41.331Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365 - 个人技术博客" },
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/" }
 }
 </script>
