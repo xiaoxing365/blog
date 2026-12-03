@@ -12,7 +12,7 @@
 
 <title>VS为何总要加 _CRT_SECURE_NO_WARNINGS？ | 小兴365的自留地</title>
 <meta name="description" content="为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当“消音开关”；后续 VS 越来越严格，所以大家越来越常加它。同时解释 MinGW/GCC 为什么不依赖微软 CRT、VSCode 只是编辑器，是否需要该宏取决于背后用的是谁。">
-<meta name="keywords" content="系统,工具,Windows,VisualStudio,Mingw,VScode,blog, 小兴365, Hexo ,技术, 编程, 系统优化, 软件使用">
+<meta name="keywords" content="Windows,工具,VisualStudio,Mingw,VScode,系统,blog, 小兴365, Hexo ,技术, 编程, 系统优化, 软件使用">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">
@@ -47,13 +47,15 @@
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
 <link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
 
-<link rel="preconnect" href="https://www.googletagmanager.com">
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
 
 
 <link rel="preconnect" href="https://cloud.umami.is">
+
+
+<link rel="preconnect" href="https://www.clarity.ms">
 
 
 <link rel="dns-prefetch" href="https://uapis.cn">
@@ -87,14 +89,14 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
-<!-- Google Analytics 4 -->
+<!-- Microsoft Clarity -->
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKLNR41T5W"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VKLNR41T5W');
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znc66baf71");
 </script>
 
 
@@ -131,14 +133,11 @@
                 <div class="post-heading">
                     <div class="tags">
                         
-                        <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/"
-                           title="系统">系统</a>
+                        <a class="tag" href="/tags/Windows/"
+                           title="Windows">Windows</a>
                         
                         <a class="tag" href="/tags/%E5%B7%A5%E5%85%B7/"
                            title="工具">工具</a>
-                        
-                        <a class="tag" href="/tags/Windows/"
-                           title="Windows">Windows</a>
                         
                         <a class="tag" href="/tags/VisualStudio/"
                            title="VisualStudio">VisualStudio</a>
@@ -148,6 +147,9 @@
                         
                         <a class="tag" href="/tags/VScode/"
                            title="VScode">VScode</a>
+                        
+                        <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/"
+                           title="系统">系统</a>
                         
                     </div>
                     <h1>VS为何总要加 _CRT_SECURE_NO_WARNINGS？</h1>

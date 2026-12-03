@@ -12,7 +12,7 @@
 
 <title>cc2530芯片与gpio基础 | 小兴365的自留地</title>
 <meta name="description" content="CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。">
-<meta name="keywords" content="CC2530,单片机,硬件,blog, 小兴365, Hexo ,技术, 编程, 系统优化, 软件使用">
+<meta name="keywords" content="CC2530,硬件,单片机,blog, 小兴365, Hexo ,技术, 编程, 系统优化, 软件使用">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/">
@@ -47,13 +47,15 @@
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
 <link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
 
-<link rel="preconnect" href="https://www.googletagmanager.com">
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
 
 
 <link rel="preconnect" href="https://cloud.umami.is">
+
+
+<link rel="preconnect" href="https://www.clarity.ms">
 
 
 <link rel="dns-prefetch" href="https://uapis.cn">
@@ -87,14 +89,14 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
-<!-- Google Analytics 4 -->
+<!-- Microsoft Clarity -->
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKLNR41T5W"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VKLNR41T5W');
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znc66baf71");
 </script>
 
 
@@ -134,11 +136,11 @@
                         <a class="tag" href="/tags/CC2530/"
                            title="CC2530">CC2530</a>
                         
-                        <a class="tag" href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/"
-                           title="单片机">单片机</a>
-                        
                         <a class="tag" href="/tags/%E7%A1%AC%E4%BB%B6/"
                            title="硬件">硬件</a>
+                        
+                        <a class="tag" href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/"
+                           title="单片机">单片机</a>
                         
                     </div>
                     <h1>cc2530芯片与gpio基础</h1>
