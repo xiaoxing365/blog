@@ -41,7 +41,7 @@
 
 
 <meta property="article:published_time" content="2026-12-05T08:56:38.000Z">
-<meta property="article:modified_time" content="2026-12-05T11:06:26.118Z">
+<meta property="article:modified_time" content="2026-12-05T11:10:24.304Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -94,7 +94,7 @@
   "headline": "在netlify和supabase中部署umami",
   "description": "由Hexo驱动的自留地，主要分享在编程、系统优化、常用软件使用中遇到的真实问题与解决思路。",
   "datePublished": "2026-12-05T08:56:38.000Z",
-  "dateModified": "2026-12-05T11:06:26.118Z",
+  "dateModified": "2026-12-05T11:10:24.304Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/" }
@@ -239,6 +239,7 @@
 <p>之后开始构建，<br>右上角Activity<br><img loading="lazy" decoding="async" src="/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/%E4%B8%AD%E9%83%A8%E7%BD%B2umami/act.png" alt="image"><br>点击下面的Deploy-&gt;右边deploy</p>
 <p>构建完成后，就可以查看umami后台了<br>网址在manager下的Name and address。<br>账号密码默认为admin与umami,高版本的默认登录进去后强制改密码。</p>
 <p>然后剩下的就与网页版一样了，添加网站、拿到分析地址，添加到真实网站和<code>&lt;head&gt;</code>之间。</p>
+<p>但是，这时，除你以外，其他人，包括浏览器，要看到的话还需要登录（包括浏览器访问分析js地址），所以要设为public<br><img loading="lazy" decoding="async" src="/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/%E4%B8%AD%E9%83%A8%E7%BD%B2umami/publicsee.png" alt="image"><br>把他改为public即可。</p>
 <h2 id="自定义域名"><a href="#自定义域名" class="headerlink" title="自定义域名"></a>自定义域名</h2><p>当然，如果想要自己的二级域名，而不是他给分配的<br>可以到刚刚拿到后台地址的地方，点击右边的change，输入你想要改的，点击确认后，再输入一遍，然后他会要你确认这是你的域名，要添加一个TXT的DNS地址，可以到自己的DNS解析商那里，回来后，如果有验证按钮就点一下，没有的话就刷新两遍。<br>变成Points to Netlify就说明完成了。</p>
 
 
