@@ -11,7 +11,7 @@
   <rights>All rights reserved 2026, 小兴365</rights>
   <subtitle>小兴365的自留地</subtitle>
   <title>小兴365的自留地</title>
-  <updated>2026-12-05T11:12:46.140Z</updated>
+  <updated>2026-12-05T11:15:25.849Z</updated>
   <entry>
     <author>
       <name>小兴365</name>
@@ -24,11 +24,9 @@
     <id>https://xiaoxing365.com/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/</id>
     <link href="https://xiaoxing365.com/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/"/>
     <published>2026-12-05T08:56:38.000Z</published>
-    <summary>
-      <![CDATA[<p>因为umami的免费版只有一个网站可以添加，而我又有本站与<a href="xiaoxing365.top">工具站</a>两个站点，属于是熊掌与鱼————不可兼得了，于是便萌生出自己部署的想法。<br>但是又由于穷大学生，只能是另寻他处。在不断的问AI与搜索后，发现了ne]]>
-    </summary>
+    <summary>netlify与supabase部署umami网站分析器</summary>
     <title>在netlify和supabase中部署umami</title>
-    <updated>2026-12-05T11:12:46.140Z</updated>
+    <updated>2026-12-05T11:15:25.849Z</updated>
   </entry>
   <entry>
     <author>
