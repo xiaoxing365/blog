@@ -413,15 +413,25 @@ footer .copyright a {
     color: #ee802f;
 }
 
-/* 页脚徽章 / 第三方短链：一排能放几个，放不下自动换行，整体居中 */
+/* 页脚徽章 / 第三方短链
+   一排小图片按钮，统一高度、宽度按原比例。
+   宽度自动伸展，不写死条目数：默认跳出 .container 的 1170px，
+   铺到视口安全区（两侧各留 20px），最宽 --badges-max（默认 1480px）；
+   撑到上限还放不下才换行，整体居中。加新条目不用改样式。 */
 .footer-badges {
+    --badges-max: 1480px;
+    --badges-w: min(calc(100vw - 40px), var(--badges-max));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 12px 16px;
-    margin: 20px auto 0;
-    padding: 0 15px;
+    box-sizing: border-box;
+    width: var(--badges-w);
+    max-width: none;
+    /* 相对父容器居中：左右各让出 (父宽 - 自身宽) / 2，可正可负 */
+    margin: 20px 0 0 calc((100% - var(--badges-w)) / 2);
+    padding: 0;
 }
 
 .footer-badges > a,
@@ -450,6 +460,8 @@ footer .copyright a {
 /* 手机上略缩一号，免得一行只剩半个 */
 @media only screen and (max-width: 767px) {
     .footer-badges {
+        /* 手机上左右只留 12px，多榨出一点宽度 */
+        --badges-w: calc(100vw - 24px);
         gap: 9px 12px;
         margin-top: 16px;
     }
@@ -629,11 +641,13 @@ footer .copyright a:focus {
 /*-----------------------分类widget------------------------*/
 
 .categoryWidget {
-    margin-top: 100px;
+    margin-top: 0;
     padding-left: 40px;
 }
 
+/* 标题自带的上外边距会折叠到外面，一起清零，让 Categories 和左边第一张卡片齐平 */
 .categoryWidget h3 {
+    margin-top: 0;
     border-bottom: 1px solid #eee;
     padding-bottom: 15px;
 }
@@ -703,6 +717,78 @@ footer .copyright a:focus {
 .tagWidget a:hover, .tagWidget a.active {
     color: rgb(230, 97, 140);
     border-color: rgb(230, 97, 140);
+}
+
+
+
+/*-----------------------赞赏码------------------------*/
+/* 侧边栏 Tags 下面的一块（layout/_partial/reward.ejs）。
+   图宽跟着侧边栏走，不写死像素；手机侧边栏变全宽时封顶 320px 居中。
+   宽度对齐 tagWidget 的 40px 左内边距，两块看起来是一列。 */
+.rewardWidget {
+    margin-top: 50px;
+    padding-left: 40px;
+    padding-bottom: 40px;
+}
+
+.rewardWidget .reward-box {
+    margin-top: 12px;
+}
+
+.rewardWidget img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.rewardWidget a {
+    display: block;
+    border: 0;
+}
+
+.rewardWidget a img {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rewardWidget a:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* 桌面端：钉在侧边栏底部，不参与上面的滚动 */
+@media (min-width: 992px) {
+    .rewardWidget {
+        flex: 0 0 auto;
+        margin-top: 0;
+        padding-top: 14px;
+        padding-bottom: 6px;
+        border-top: 1px solid rgba(128, 128, 128, 0.15);
+    }
+
+    .rewardWidget .reward-box {
+        margin-top: 10px;
+    }
+}
+
+/* 侧边栏在 991px 以下变全宽，这时不再缩进，图自己居中 */
+@media (max-width: 991px) {
+    .rewardWidget {
+        padding-left: 0;
+        padding-bottom: 32px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .rewardWidget img {
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
 }
 
 
@@ -1031,6 +1117,9 @@ footer .copyright a:focus {
 }
 
 @media (min-width: 992px) {
+    /* 侧边栏整体：sticky + flex 竖排。
+       上面 .sidebar-scroll 自己滚（Categories / Archives / Tags 再长也不挤），
+       底部赞赏码 flex: 0 0 auto，永远留在可见区最下面。 */
     .bs-docs-sidebar {
         position: sticky;
         top: 70px;
@@ -1042,15 +1131,40 @@ footer .copyright a:focus {
         scrollbar-color: #e0d5e4 transparent;
         padding-right: 6px;
     }
-    .bs-docs-sidebar::-webkit-scrollbar {
+
+    /* 只有首页/归档那种「分类+归档+标签」的侧边栏改成 flex 竖排，
+       文章页的 TOC 用的是同一个 class，别把它也一起改了。 */
+    .sidebar-container .bs-docs-sidebar {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .sidebar-scroll {
+        flex: 1 1 auto;
+        min-height: 0;          /* 不加这句 flex 子项不会收缩，滚动失效 */
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #e0d5e4 transparent;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
         width: 6px;
     }
-    .bs-docs-sidebar::-webkit-scrollbar-thumb {
+    .sidebar-scroll::-webkit-scrollbar-thumb {
         background: #e0d5e4;
         border-radius: 3px;
     }
-    .bs-docs-sidebar::-webkit-scrollbar-track {
+    .sidebar-scroll::-webkit-scrollbar-track {
         background: transparent;
+    }
+}
+
+/* 矮屏（笔记本 768 高之类）把赞赏码收小一点，免得把上面的列表挤没 */
+@media (min-width: 992px) and (max-height: 820px) {
+    .rewardWidget img {
+        max-width: 180px;
     }
 }
 
