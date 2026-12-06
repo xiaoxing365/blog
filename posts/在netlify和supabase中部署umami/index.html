@@ -202,12 +202,12 @@
 <p>本教程默认有GitHub账号，若无请先去注册。</p>
 </blockquote>
 <p>先介绍下</p>
-<h2 id="netlify："><a href="#netlify：" class="headerlink" title="netlify："></a>netlify：</h2><p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/1957052788736500127">netlify</a>是一个专为现代web项目的自动化构建、部署和持续托管而设计的平台，就相当于是一个支持后端动态版的github pages.</p>
-<h2 id="supabase"><a href="#supabase" class="headerlink" title="supabase:"></a>supabase:</h2><p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/652080031">supabase</a>是一个开源免费版的动态postgresql数据库,被认为是世界上最稳定、最先进的数据库之一,对标Firebase.</p>
+<h2 id="netlify："><a href="#netlify：" class="headerlink" title="netlify："></a>netlify：</h2><p><a href="https://zhuanlan.zhihu.com/p/1957052788736500127" target="_blank" rel="noopener external nofollow noreferrer">netlify</a>是一个专为现代web项目的自动化构建、部署和持续托管而设计的平台，就相当于是一个支持后端动态版的github pages.</p>
+<h2 id="supabase"><a href="#supabase" class="headerlink" title="supabase:"></a>supabase:</h2><p><a href="https://zhuanlan.zhihu.com/p/652080031" target="_blank" rel="noopener external nofollow noreferrer">supabase</a>是一个开源免费版的动态postgresql数据库,被认为是世界上最稳定、最先进的数据库之一,对标Firebase.</p>
 <p>好了，止步于此，接下来说下我在他两个上面栽的跟头，一步步来。</p>
 <h2 id="官网"><a href="#官网" class="headerlink" title="官网"></a>官网</h2><p><a href="netlify.com">netlify</a></p>
 <p><a href="supabase.com">supabase</a><br>这里要分清楚supabase.ai与supabase.com，两个是不一样的平台，不一样的作用，我们要用的是com顶级域的这个。</p>
-<h2 id="1-fork-umami官网仓库"><a href="#1-fork-umami官网仓库" class="headerlink" title="1. fork umami官网仓库"></a>1. fork umami官网仓库</h2><p><a target="_blank" rel="noopener" href="https://github.com/umami-software/umami">点此前往</a><br>点击右上角的fork，可以看到已经有40.6K的star了<br><img decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/start.png" alt="image"></p>
+<h2 id="1-fork-umami官网仓库"><a href="#1-fork-umami官网仓库" class="headerlink" title="1. fork umami官网仓库"></a>1. fork umami官网仓库</h2><p><a href="https://github.com/umami-software/umami" target="_blank" rel="noopener external nofollow noreferrer">点此前往</a><br>点击右上角的fork，可以看到已经有40.6K的star了<br><img decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/start.png" alt="image"></p>
 <p>点击之后想的话改个名字，只要你等会能找得到，建议啥都不要动，直接确认。</p>
 <h2 id="2-注册netlify"><a href="#2-注册netlify" class="headerlink" title="2. 注册netlify"></a>2. 注册netlify</h2><p><a href="#%E5%AE%98%E7%BD%91">官网网址</a><br>打开后的界面可能和你的不一样，按钮应该是一样的。<br>点击右上角的注册<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg.png" alt="image"></p>
 <p>推荐GitHub注册，当然你也可以选其他的。<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg2.png" alt="image"></p>
@@ -216,7 +216,7 @@
 <p>接下来我忘记截图了，又无法二次，大家凑合看文字。☺️</p>
 <p>现在你要问，为什么刚刚注册的时候已经授权了，现在为什么还要授权的话，答案就是：授权的不是一个东西。刚刚授权的是账号访问权限，现在授权的是仓库操作权限。<br>举个例子，你请人家到你家来，你把门开了，给了他一个钥匙或门卡，这时账号授权；但你没说让人家看电视或者其他的，这就是仓库授权。</p>
 <p>这里的仓库授权你可以选授权所有或授权其中一个（select one），我是只授权了那个刚刚fork的仓库。</p>
-<p>选择好后，就可以参考一下<a target="_blank" rel="noopener" href="https://docs.umami.is/docs/guides/running-on-netlify">官方文档</a>，我认为这里是够清楚的。</p>
+<p>选择好后，就可以参考一下<a href="https://docs.umami.is/docs/guides/running-on-netlify" target="_blank" rel="noopener external nofollow noreferrer">官方文档</a>，我认为这里是够清楚的。</p>
 <p>然后导入：<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyimport.png" alt="image"><br>这里尽量什么都不要动，点击下面的 start a build.</p>
 <p>进入项目后，差不多是这样的：<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifydashboard.png" alt="image"></p>
 <p>进入后，他会直接开始一个项目构建，应该是会报错，不用管。</p>
@@ -227,8 +227,8 @@
 <p>仍然，你的界面有可能与我的不一样。<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabase.png" alt="image"><br>仍然建议GitHub，当然你也可用其他的。<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasereg.png" alt="image"><br>由于我已然忘记截图，只能说注册完后的了。<br>登录之后差不多是这个界面：<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasedashboard.png" alt="image"></p>
 <h2 id="创建组织"><a href="#创建组织" class="headerlink" title="创建组织"></a>创建组织</h2><p>点击右上方的New organization<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasecreateorg.png" alt="image"><br>name自己填一个就好，什么都行，第二个费用选Free<br>下面的三个问题可填可不填，相当于一个问卷，可以收起来，也可以不理，点击create</p>
 <h2 id="创建项目"><a href="#创建项目" class="headerlink" title="创建项目"></a>创建项目</h2><p><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreateproj.png" alt="image"><br>点击创建新项目<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreatedatabase.png" alt="image"><br>接下来的如图所示。<strong>上方图片打错字了，是最近不是最新</strong><br>当然，数据库密码以后是可以自行更改的。</p>
-<h2 id="测试数据库"><a href="#测试数据库" class="headerlink" title="测试数据库"></a>测试数据库</h2><p>当然这里你想的话，可以测试一下数据库能不能连接。我用的是<a target="_blank" rel="noopener" href="https://github.com/t8y2/dbx">DBX</a>，你也可以用navicat或者dbweaver一类的。<br>打开后左上角选择链接，postgresql，就是那个大象。<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/testbase.png" alt="image"><br>把第二个箭头指向的postgresql链接复制上，复制到DBX<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/contestbase.png" alt="image"><br>然后点击旁边的链接图标。下面的密码就是刚刚创建项目时设置的。忘记的话去刚刚复制链接的地方重置。<br>这里也可以自己创建一个其他的数据库，不要用Postgre系统自带的。</p>
-<h2 id="supabase与netlify互联"><a href="#supabase与netlify互联" class="headerlink" title="supabase与netlify互联"></a>supabase与netlify互联</h2><p>接下来就是本篇的重点，把我混了半天。<br>自理解能力强的可以直接去看<a target="_blank" rel="noopener" href="https://docs.umami.is/docs/guides/running-on-supabase">umami官文</a></p>
+<h2 id="测试数据库"><a href="#测试数据库" class="headerlink" title="测试数据库"></a>测试数据库</h2><p>当然这里你想的话，可以测试一下数据库能不能连接。我用的是<a href="https://github.com/t8y2/dbx" target="_blank" rel="noopener external nofollow noreferrer">DBX</a>，你也可以用navicat或者dbweaver一类的。<br>打开后左上角选择链接，postgresql，就是那个大象。<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/testbase.png" alt="image"><br>把第二个箭头指向的postgresql链接复制上，复制到DBX<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/contestbase.png" alt="image"><br>然后点击旁边的链接图标。下面的密码就是刚刚创建项目时设置的。忘记的话去刚刚复制链接的地方重置。<br>这里也可以自己创建一个其他的数据库，不要用Postgre系统自带的。</p>
+<h2 id="supabase与netlify互联"><a href="#supabase与netlify互联" class="headerlink" title="supabase与netlify互联"></a>supabase与netlify互联</h2><p>接下来就是本篇的重点，把我混了半天。<br>自理解能力强的可以直接去看<a href="https://docs.umami.is/docs/guides/running-on-supabase" target="_blank" rel="noopener external nofollow noreferrer">umami官文</a></p>
 <p>到supabase，点击上方的connect<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/conn.png" alt="image"><br>选择Direct<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/basecon.png" alt="image"><br>图中箭头指向的是咱们要用的，记住Type是URI，但是第二个箭头指向的Direct Connection是容易混淆的，因为一会咱们会用到<code>DIRECT_DATABASE_URL</code>变量，对应的不是这个！！！这也是把我绕晕的地方。</p>
 <p>回到netlify，点击右上角的manage<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/manage.png" alt="image"><br>往下翻一些，找到keys and secrets<br><img loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/key.png" alt="image"></p>
 <p>进去后，点击<code>Import .env</code>添加三个参数，但如果你不用supabase的话是两个：</p>
@@ -292,7 +292,7 @@
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener">Bean Tech</a>
+                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow noreferrer">Bean Tech</a>
                     <span style="display: inline-block; margin: 0 5px;">
                         <i class="fa fa-heart"></i>
                     </span>
@@ -307,7 +307,7 @@
 
 <div class="beian beian-meta">
 
-    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow">茶ICP备2026120425号</a></p>
+    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow noreferrer">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow noreferrer">茶ICP备2026120425号</a></p>
 
 </div>
 
@@ -320,15 +320,15 @@
 <div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
     
     
-    <a href="https://blogs.quest" target="_blank" rel="noopener" title="空间穿梭 - 随机访问 BlogsClub 成员博客"><img src="https://www.blogsclub.org/images/shuttle_1.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow noreferrer" title="空间穿梭 - 随机访问 BlogsClub 成员博客"><img src="https://www.blogsclub.org/images/shuttle_1.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
     
     
     
-    <a href="https://bloghui.com" target="_blank" rel="noopener" title="博客汇：万博汇聚 一源知新"><img src="https://bloghui.com/assets/brand/logo.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow noreferrer" title="博客汇：万博汇聚 一源知新"><img src="https://bloghui.com/assets/brand/logo.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
     
     
     
-    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" title="虫洞 · 随机访问十年之约成员博客"><img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow noreferrer" title="虫洞 · 随机访问十年之约成员博客"><img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
     
     
 </div>
