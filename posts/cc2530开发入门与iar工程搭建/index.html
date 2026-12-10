@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2025-07-10T01:00:00.000Z">
-<meta property="article:modified_time" content="2025-07-10T01:00:00.000Z">
+<meta property="article:published_time" content="2025-03-08T15:14:19.000Z">
+<meta property="article:modified_time" content="2025-03-08T15:14:19.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "cc2530开发入门与iar工程搭建",
   "description": "从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。",
-  "datePublished": "2025-07-10T01:00:00.000Z",
-  "dateModified": "2025-07-10T01:00:00.000Z",
+  "datePublished": "2025-03-08T15:14:19.000Z",
+  "dateModified": "2025-03-08T15:14:19.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/" }
@@ -133,7 +133,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-07-10
+                        2025-03-08
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -301,11 +301,11 @@
 </tbody></table>
 <p>这里有一个非常常见的误解需要当面纠正：<strong>SEL 不负责输入或输出，它只决定引脚是普通 IO 还是外设功能；真正决定输入方向的寄存器是 DIR。</strong> 有些资料写成”SEL：0 为输入，1 为输出”，这是错误的，如果照着配置，引脚可能根本不会按预期工作。正确记法是：SEL 管”身份”，DIR 管”方向”，INP 管”输入时的电气模式”。</p>
 <p>所以要点亮一盏 LED，需要两步：先把对应引脚通过 SEL 设成普通 IO，再通过 DIR 设成输出，然后往引脚写 1 或 0 控制亮灭；而读取按键时，则要把 DIR 设成输入，并用 INP 配置上拉或下拉。</p>
-<h2 id="第一个-CC2530-点灯程序"><a href="#第一个-CC2530-点灯程序" class="headerlink" title="第一个 CC2530 点灯程序"></a>第一个 CC2530 点灯程序</h2><p>要解决什么：让接在 P1_0、P1_1、P1_3、P1_4 上的四盏 LED 全部点亮并保持。思路是先包含芯片头文件，给引脚起有意义的名字，再初始化端口方向，最后输出高电平。</p>
+<h2 id="第一个-CC2530-点灯程序"><a href="#第一个-CC2530-点灯程序" class="headerlink" title="第一个 CC2530 点灯程序"></a>第一个 CC2530 点灯程序</h2><p>第一个程序别整花活：P1_0、P1_1、P1_3、P1_4 上那四盏 LED 全点亮，一直亮着不灭。走三步——把头文件包进来，给引脚起个看得懂的名字，方向设成输出，最后往电平寄存器写高。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span>        <span class="comment">/* 芯片寄存器定义，必须首先包含 */</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 用宏给引脚起一个见名知意的名字 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED4 P1_1</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4</span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 端口初始化：先选功能，再定方向 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x1B</span>;          <span class="comment">/* 0x1B=0001 1011，清位后把 4 个引脚设为普通 IO */</span></span><br><span class="line">    P1DIR |=  <span class="number">0x1B</span>;          <span class="comment">/* 对应位置 1，把这 4 个引脚设为输出 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    initPort();              <span class="comment">/* 初始化端口 */</span></span><br><span class="line"></span><br><span class="line">    LED3 = <span class="number">1</span>;                <span class="comment">/* 输出高电平，点亮 LED3 */</span></span><br><span class="line">    LED4 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED4 */</span></span><br><span class="line">    LED5 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED5 */</span></span><br><span class="line">    LED6 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED6 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>);               <span class="comment">/* 停在这里，保持当前状态 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>代码里 <code>0x1B</code> 的二进制是 <code>0001 1011</code>，正好对应 P1_0、P1_1、P1_3、P1_4 四个位。<code>&amp;= ~0x1B</code> 把这几位清成 0（设为普通 IO），<code>|= 0x1B</code> 把这几位置成 1（设为输出），其余位保持原样不受影响——这种”只动相关位”的写法是嵌入式开发的基本功。另外，标准 C 里 main 通常返回 int，而 8051 这里习惯写成 <code>void main(void)</code>，不带返回值。</p>
-<p>预期效果：把程序下载到开发板后，四盏 LED 同时点亮并一直保持。如果灯不亮，先确认宏定义的引脚编号和板子电路图是否一致，再检查芯片型号是否选成了 CC2530F256。</p>
+<p>下载下去，四盏灯应当同时亮着不灭。哪盏不亮，先核对宏定义里的引脚号和电路图对不对得上，再看看芯片型号是不是选成了 CC2530F256。</p>
 <p>把”选功能、定方向、写电平”这三步走通，就已经掌握了 CC2530 端口编程的核心套路。后面的点灯闪烁、按键检测、外部中断，本质上都是在这三步之上叠加延时、读取和中断逻辑，并没有新的难点。</p>
 
 
@@ -321,6 +321,10 @@
                     <a href="/posts/cc2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEgpio%E5%AE%9E%E6%88%98/" >&larr; Newer Post</a>
                 </li>
                 
+                
+                <li class="next">
+                    <a href="/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/" >Older Post &rarr;</a>
+                </li>
                 
             </ul>
 

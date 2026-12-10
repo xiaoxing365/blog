@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2026-12-01T14:33:54.000Z">
-<meta property="article:modified_time" content="2026-12-01T14:33:54.000Z">
+<meta property="article:published_time" content="2025-02-16T13:23:58.000Z">
+<meta property="article:modified_time" content="2025-02-16T13:23:58.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "hadoop与mysql与hive三节点搭建",
   "description": "记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。",
-  "datePublished": "2026-12-01T14:33:54.000Z",
-  "dateModified": "2026-12-01T14:33:54.000Z",
+  "datePublished": "2025-02-16T13:23:58.000Z",
+  "dateModified": "2025-02-16T13:23:58.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/" }
@@ -127,7 +127,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2026-12-01
+                        2025-02-16
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -197,7 +197,7 @@
                 post-container
             ">
 
-            <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。这篇文章就按真实的搭建顺序，把每一步的命令、配置和排错方法完整写下来，照着做就能得到一套可用的三节点环境。</p>
+            <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。下面按真实搭建顺序走一遍，每一步的命令、配置和实际踩过的坑都写在里面，照着做能拿到一套真能用的三节点环境。</p>
 <h2 id="动手之前的约定：vim-操作与本文符号说明"><a href="#动手之前的约定：vim-操作与本文符号说明" class="headerlink" title="动手之前的约定：vim 操作与本文符号说明"></a>动手之前的约定：vim 操作与本文符号说明</h2><h3 id="本文的”阅读约定”"><a href="#本文的”阅读约定”" class="headerlink" title="本文的”阅读约定”"></a>本文的”阅读约定”</h3><p>原始笔记为了便于现场操作，用了几套固定的分隔符号。这里先规范化成统一说明，后面看到就不会困惑：</p>
 <table>
 <thead>
@@ -429,7 +429,7 @@
 <p>清洗完成后上传到 HDFS 供后续计算：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hdfs dfs -<span class="built_in">mkdir</span> -p /source/sms/sms_so_failure_logs/        <span class="comment"># 创建 HDFS 目录</span></span><br><span class="line">hdfs dfs -put ./sms_so_failure_logs_shell.txt /source/sms/sms_so_failure_logs/  <span class="comment"># 传到刚建好的目录里</span></span><br><span class="line">hdfs dfs -<span class="built_in">cat</span> /source/sms/sms_so_failure_logs/*.txt | <span class="built_in">head</span> -3  <span class="comment"># 抽查前3行</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>到这里，一套完整的三节点大数据环境就搭起来了：三台机器通过主机名和免密登录连成整体，Hadoop 负责分布式存储与计算，MySQL 保管 Hive 元数据，Hive 提供类 SQL 查询，Flume 负责日志采集，几个文本命令完成了数据清洗。回顾整个过程，最容易出错的地方集中在三处——环境变量 PATH、Hadoop 核心配置文件的 XML 结构、以及 MySQL 初始化参数。遇到问题时按”先看进程（<code>jps</code>）、再看日志、最后核对配置”的顺序排查，绝大多数故障都能定位。基础环境准备好之后，想进一步了解如何让集群避免单点故障，可以继续阅读《hadoop高可用集群搭建》一文。</p>
+<h2 id="搭完这一套，它能干什么"><a href="#搭完这一套，它能干什么" class="headerlink" title="搭完这一套，它能干什么"></a>搭完这一套，它能干什么</h2><p>到这里，一套完整的三节点大数据环境就搭起来了：三台机器通过主机名和免密登录连成整体，Hadoop 负责分布式存储与计算，MySQL 保管 Hive 元数据，Hive 提供类 SQL 查询，Flume 负责日志采集，几个文本命令完成了数据清洗。回顾整个过程，最容易出错的地方集中在三处——环境变量 PATH、Hadoop 核心配置文件的 XML 结构、以及 MySQL 初始化参数。遇到问题时按”先看进程（<code>jps</code>）、再看日志、最后核对配置”的顺序排查，绝大多数故障都能定位。基础环境准备好之后，想进一步了解如何让集群避免单点故障，可以继续阅读《hadoop高可用集群搭建》一文。</p>
 
 
             <!--
@@ -446,7 +446,7 @@
                 
                 
                 <li class="next">
-                    <a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/" >Older Post &rarr;</a>
+                    <a href="/posts/mysql%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>

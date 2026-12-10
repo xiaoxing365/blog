@@ -658,9 +658,83 @@ footer .copyright a:focus {
     border: none;
 }
 
-.categoryWidget .categoryName {
+/* 分类没有二级：整行就是一个链接，点箭头或点文字都直接跳分类页。
+   箭头固定不动（不旋转、不单独响应），只是链接里的一个图标。 */
+.categoryWidget .category {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    text-decoration: none;
+    color: #404040;
+}
+
+.categoryWidget .category span {
+    flex: 0 0 auto;
+}
+
+.categoryWidget .category span i {
     display: inline-block;
-    margin-left: 5px;
+    color: #b2b2b2;
+    transition: color .2s;
+}
+
+.categoryWidget .category h5 {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    font-size: 14px;
+}
+
+.categoryWidget .category:hover,
+.categoryWidget .category:focus,
+.categoryWidget .category.active {
+    text-decoration: none;
+    color: rgb(230, 97, 140);
+}
+
+/* 箭头跟着整行一起变色，但不旋转、不展开 */
+.categoryWidget .category:hover span i,
+.categoryWidget .category:focus span i,
+.categoryWidget .category.active span i {
+    color: rgb(230, 97, 140);
+}
+
+/* 子分类兜底（目前站点没有二级） */
+.categoryWidget .category-children {
+    margin: 0 0 0 18px;
+    padding: 0;
+}
+
+.categoryWidget .categoryName {
+    display: flex;
+    align-items: center;
+    padding: 3px 0;
+    text-decoration: none;
+    color: #404040;
+}
+
+.categoryWidget .categoryName span i {
+    display: inline-block;
+    color: #b2b2b2;
+    transition: color .2s;
+}
+
+.categoryWidget .categoryName h5 {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    font-size: 14px;
+}
+
+.categoryWidget .categoryName:hover,
+.categoryWidget .categoryName:focus,
+.categoryWidget .categoryName.active {
+    text-decoration: none;
+    color: rgb(230, 97, 140);
+}
+
+.categoryWidget .categoryName:hover span i,
+.categoryWidget .categoryName:focus span i,
+.categoryWidget .categoryName.active span i {
+    color: rgb(230, 97, 140);
 }
 
 .categoryWidget .categoryCount {
@@ -695,6 +769,67 @@ footer .copyright a:focus {
     display: inline-block;
     color: rgb(230, 97, 140);
     margin-left: 10px;
+}
+
+/* 归档树：箭头点了就地展开，文字点了才跳归档页 */
+.archiveWidget .arch-toggle {
+    display: inline-block;
+    cursor: pointer;
+    padding: 2px 4px 2px 0;
+    color: #b2b2b2;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .2s;
+}
+
+.archiveWidget .arch-toggle:hover,
+.archiveWidget .arch-toggle:focus-visible {
+    color: rgb(230, 97, 140);
+}
+
+.archiveWidget .arch-toggle:focus-visible {
+    outline: 2px solid rgb(230, 97, 140);
+    outline-offset: 1px;
+    border-radius: 2px;
+}
+
+.archiveWidget .arch-toggle i {
+    display: inline-block;
+    transition: transform .25s ease;
+}
+
+.archiveWidget .arch-toggle.open i {
+    transform: rotate(90deg);
+}
+
+/* 月份展开后的文章标题列表 */
+.archiveWidget .arch-posts {
+    margin: 3px 0 8px 6px;
+}
+
+.archiveWidget .arch-posts ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 14px;
+    border-left: 1px solid #eee;
+}
+
+.archiveWidget .arch-posts li {
+    margin: 4px 0;
+    line-height: 1.45;
+}
+
+.archiveWidget .arch-posts a {
+    display: block;
+    font-size: 12.5px;
+    color: #999;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.archiveWidget .arch-posts a:hover {
+    color: rgb(230, 97, 140);
 }
 
 

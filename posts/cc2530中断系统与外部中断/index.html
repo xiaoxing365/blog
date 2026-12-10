@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2025-07-14T01:00:00.000Z">
-<meta property="article:modified_time" content="2025-07-14T01:00:00.000Z">
+<meta property="article:published_time" content="2025-03-22T12:06:33.000Z">
+<meta property="article:modified_time" content="2025-03-22T12:06:33.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "cc2530中断系统与外部中断",
   "description": "从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。",
-  "datePublished": "2025-07-14T01:00:00.000Z",
-  "dateModified": "2025-07-14T01:00:00.000Z",
+  "datePublished": "2025-03-22T12:06:33.000Z",
+  "dateModified": "2025-03-22T12:06:33.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/" }
@@ -133,7 +133,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-07-14
+                        2025-03-22
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -358,10 +358,10 @@
 </ol>
 <h2 id="标志位清除顺序：先-PxIFG，再-PxIF"><a href="#标志位清除顺序：先-PxIFG，再-PxIF" class="headerlink" title="标志位清除顺序：先 PxIFG，再 PxIF"></a>标志位清除顺序：先 PxIFG，再 PxIF</h2><p>这是外部中断里最容易出错、后果又最明显的一个细节。中断标志必须<strong>在中断服务函数里手动清除</strong>，否则 CPU 看到标志一直有效，就会反复进入中断，程序看起来像”卡死”了一样。</p>
 <p>清除时还有严格的先后要求：<strong>先清引脚标志 PxIFG，再清端口标志 PxIF</strong>。原因在于 PxIF 是端口级的汇总标志，只要 PxIFG 里还有任何一个引脚标志没清掉，硬件就认为该端口仍有未处理的中断，会重新把 PxIF 置起来。如果反过来先清 PxIF，等于白清一次，程序照样会反复进中断。记住一句话：<strong>先细后粗，先引脚后端口</strong>。</p>
-<h2 id="完整外部中断例程"><a href="#完整外部中断例程" class="headerlink" title="完整外部中断例程"></a>完整外部中断例程</h2><p>要解决什么：用 P1_2 上接的按键作为外部中断源，按下时翻转 LED 的状态。相比上一章的按键扫描，中断方式不需要主程序一直循环查询，CPU 可以更”悠闲”。</p>
+<h2 id="完整外部中断例程"><a href="#完整外部中断例程" class="headerlink" title="完整外部中断例程"></a>完整外部中断例程</h2><p>这次换个思路。上一章是主程序死盯着按键看，这回把 P1_2 交给中断：按键不按，CPU 该干嘛干嘛；真按下去，硬件替你叫一声，再去翻转 LED 的状态。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0          <span class="comment">/* 用 LED3 指示中断是否发生 */</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 外部中断初始化 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">Init_ExtInt</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* 0000 0100：P1_2 设为普通 IO */</span></span><br><span class="line">    P1DIR &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* P1_2 设为输入 */</span></span><br><span class="line">    P1INP &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* 使用上拉/下拉模式 */</span></span><br><span class="line">    P2INP &amp;= ~<span class="number">0x40</span>;        <span class="comment">/* P1 端口选择上拉，按键按下为低电平 */</span></span><br><span class="line"></span><br><span class="line">    PICTL |= <span class="number">0x02</span>;         <span class="comment">/* 第 1 位 P1CONL：P1_0~P1_3 设为下降沿触发 */</span></span><br><span class="line">    P1IEN |= <span class="number">0x04</span>;         <span class="comment">/* 0000 0100：使能 P1_2 引脚中断 */</span></span><br><span class="line">    IEN2  |= <span class="number">0x10</span>;         <span class="comment">/* 第 4 位 P1IE：使能 P1 端口中断 */</span></span><br><span class="line">    EA = <span class="number">1</span>;                <span class="comment">/* 打开总中断，最后一步 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* P1 端口中断服务函数 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> vector = P1INT_VECTOR</span></span><br><span class="line">__interrupt <span class="type">void</span> <span class="title function_">P1_ISR</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">if</span> (P1IFG &amp; <span class="number">0x04</span>)      <span class="comment">/* 查询 P1IFG，确认是不是 P1_2 触发 */</span></span><br><span class="line">    &#123;</span><br><span class="line">        LED3 = ~LED3;      <span class="comment">/* 翻转 LED 状态 */</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    P1IFG = <span class="number">0</span>;             <span class="comment">/* 第一步：清除引脚标志 */</span></span><br><span class="line">    P1IF  = <span class="number">0</span>;             <span class="comment">/* 第二步：清除端口标志 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x01</span>;        <span class="comment">/* P1_0 设为普通 IO */</span></span><br><span class="line">    P1DIR |= <span class="number">0x01</span>;         <span class="comment">/* P1_0 设为输出，用于点灯 */</span></span><br><span class="line">    LED3 = <span class="number">0</span>;              <span class="comment">/* 初始熄灭 */</span></span><br><span class="line"></span><br><span class="line">    Init_ExtInt();         <span class="comment">/* 配置外部中断 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>);             <span class="comment">/* 主程序空闲等待，事件由中断处理 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>预期效果：每次按下按键，LED3 的亮灭状态翻转一次，主循环不需要任何按键查询代码。如果按一次却连续翻转多次，多半是标志位清除顺序写反了，或者忘了清除标志；如果完全没反应，则按”总开关 EA → 端口使能 P1IE → 引脚使能 P1IEN → 触发沿 PICTL”的顺序逐项检查。</p>
+<p>烧进去按几下：按一次，LED3 翻一次，主循环里一行查按键的代码都没有。要是按一下却连翻好几下，多半是标志位清除的顺序写反了，或者干脆忘了清；要是按了毫无动静，就照”总开关 EA → 端口使能 P1IE → 引脚使能 P1IEN → 触发沿 PICTL”这条链一项项往下查。</p>
 <p>至此，按键事件已经能主动”叫醒”CPU 了。如果把触发源从引脚电平变化换成定时器溢出，就是下一章要讲的定时器中断——两者的寄存器思路一脉相承，只是中断向量和标志位换成了定时器那一套。</p>
 
 

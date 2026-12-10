@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2025-07-19T01:00:00.000Z">
-<meta property="article:modified_time" content="2025-07-19T01:00:00.000Z">
+<meta property="article:published_time" content="2025-04-07T11:29:47.000Z">
+<meta property="article:modified_time" content="2025-04-07T11:29:47.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "cc2530串口通信与寄存器速查",
   "description": "讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。",
-  "datePublished": "2025-07-19T01:00:00.000Z",
-  "dateModified": "2025-07-19T01:00:00.000Z",
+  "datePublished": "2025-04-07T11:29:47.000Z",
+  "dateModified": "2025-04-07T11:29:47.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" }
@@ -133,7 +133,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-07-19
+                        2025-04-07
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -324,10 +324,11 @@
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">波特率 = (256 + BAUD_M) × 2^BAUD_E × 系统时钟频率 / 2^28</span><br></pre></td></tr></table></figure>
 
 <p>以 32MHz 系统时钟为例，两组常用配置是：9600 波特率取 BAUD_M&#x3D;59、BAUD_E&#x3D;8；115200 波特率取 BAUD_M&#x3D;216、BAUD_E&#x3D;11。换用其他主频时要重新计算或查数据手册的波特率表。</p>
-<h2 id="串口收发例程"><a href="#串口收发例程" class="headerlink" title="串口收发例程"></a>串口收发例程</h2><p>要解决什么：让 USART0 工作在 UART 模式，以 115200 波特率接收电脑发来的数据，收到后立即回传，形成一个简单的回显测试。这里用接收中断，避免主程序一直轮询。</p>
+<h2 id="串口收发例程"><a href="#串口收发例程" class="headerlink" title="串口收发例程"></a>串口收发例程</h2><p>接着让 USART0 切到 UART 模式，115200 波特率，电脑发什么它就原样吐什么——串口里最经典的”回显”，练手首选。这里走接收中断，主程序不必守着空等。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">unsigned</span> <span class="type">char</span> rxFlag = <span class="number">0</span>;     <span class="comment">/* 接收完成标志 */</span></span><br><span class="line"><span class="type">unsigned</span> <span class="type">char</span> rxData = <span class="number">0</span>;     <span class="comment">/* 暂存收到的字节 */</span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Init_UART0</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    PERCFG &amp;= ~<span class="number">0x01</span>;          <span class="comment">/* USART0 选用位置 1：RX0-P0_2，TX0-P0_3 */</span></span><br><span class="line">    P0SEL |= <span class="number">0x0C</span>;            <span class="comment">/* 0000 1100：P0_2、P0_3 设为外设功能 */</span></span><br><span class="line">    P2DIR &amp;= ~<span class="number">0xC0</span>;           <span class="comment">/* 端口优先级：USART0 优先 */</span></span><br><span class="line"></span><br><span class="line">    U0CSR |= <span class="number">0x80</span>;            <span class="comment">/* MODE=1，选择 UART 模式 */</span></span><br><span class="line">    U0CSR |= <span class="number">0x40</span>;            <span class="comment">/* RE=1，使能接收 */</span></span><br><span class="line">    U0UCR = <span class="number">0x00</span>;             <span class="comment">/* 8 数据位、1 停止位、无校验、无流控 */</span></span><br><span class="line"></span><br><span class="line">    U0BAUD = <span class="number">216</span>;             <span class="comment">/* 波特率尾数 BAUD_M */</span></span><br><span class="line">    U0GCR  = (U0GCR &amp; <span class="number">0xE0</span>) | <span class="number">11</span>;  <span class="comment">/* 低 5 位写指数 BAUD_E，合起来 115200 */</span></span><br><span class="line"></span><br><span class="line">    URX0IF = <span class="number">0</span>;               <span class="comment">/* 先清接收中断标志 */</span></span><br><span class="line">    URX0IE = <span class="number">1</span>;               <span class="comment">/* 使能 USART0 接收中断 */</span></span><br><span class="line">    EA = <span class="number">1</span>;                   <span class="comment">/* 打开总中断 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* USART0 接收完成中断服务函数，向量 URX0_VECTOR = 0x13 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> vector = URX0_VECTOR</span></span><br><span class="line">__interrupt <span class="type">void</span> <span class="title function_">UART0_RX_ISR</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    URX0IF = <span class="number">0</span>;               <span class="comment">/* 必须手动清除接收中断标志 */</span></span><br><span class="line">    rxData = U0DBUF;          <span class="comment">/* 从缓冲寄存器读走数据 */</span></span><br><span class="line">    rxFlag = <span class="number">1</span>;               <span class="comment">/* 通知主函数已收到数据 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* 发送单个字节 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">SendByte</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> dat)</span></span><br><span class="line">&#123;</span><br><span class="line">    U0DBUF = dat;             <span class="comment">/* 写入缓冲即启动发送 */</span></span><br><span class="line">    <span class="keyword">while</span> (!UTX0IF);          <span class="comment">/* 等待发送完成标志置位 */</span></span><br><span class="line">    UTX0IF = <span class="number">0</span>;               <span class="comment">/* 清除发送完成标志 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* 发送字符串 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">SendString</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> *str)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">while</span> (*str != <span class="string">&#x27;\0&#x27;</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        SendByte(*str++);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    Init_UART0();</span><br><span class="line">    SendString(<span class="string">&quot;UART0 ready\r\n&quot;</span>);   <span class="comment">/* 上电后发一句提示 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">if</span> (rxFlag)                  <span class="comment">/* 收到数据 */</span></span><br><span class="line">        &#123;</span><br><span class="line">            rxFlag = <span class="number">0</span>;</span><br><span class="line">            SendByte(rxData);        <span class="comment">/* 原样回传 */</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>这里补充一个容易混淆的点：<strong>URX0_VECTOR（0x13）是接收完成中断向量，UTX0_VECTOR（0x3B）才是发送完成中断向量</strong>，接收服务函数要对应 URX0_VECTOR，并在函数里清除 URX0IF。预期效果：打开串口助手，设置 115200、8 数据位、1 停止位、无校验，发送任意字符，电脑都能收到同样的字符回显。</p>
+<p>这里补充一个容易混淆的点：<strong>URX0_VECTOR（0x13）是接收完成中断向量，UTX0_VECTOR（0x3B）才是发送完成中断向量</strong>，接收服务函数要对应 URX0_VECTOR，并在函数里清除 URX0IF。</p>
+<p>串口助手开起来，115200、8 数据位、1 停止位、无校验，随便敲几个字发过去，屏幕上应该一字不差地弹回来。</p>
 <h2 id="常用寄存器速查表"><a href="#常用寄存器速查表" class="headerlink" title="常用寄存器速查表"></a>常用寄存器速查表</h2><p>下面按功能模块整理开发中常用的寄存器，保留英文原名，方便对照数据手册。修改寄存器时优先使用位操作 <code>|=</code> 或 <code>&amp;= ~</code>，避免覆盖其他配置位。</p>
 <h3 id="端口与中断寄存器"><a href="#端口与中断寄存器" class="headerlink" title="端口与中断寄存器"></a>端口与中断寄存器</h3><table>
 <thead>
@@ -634,12 +635,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/mem-reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/" >&larr; Newer Post</a>
+                    <a href="/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/" >Older Post &rarr;</a>
+                    <a href="/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>

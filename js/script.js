@@ -132,16 +132,26 @@ jQuery(document).ready(function ($) {
 
 // sidebar 效果
 jQuery(document).ready(function ($) {
-    // categoryWidget 分类效果
-    $('.categoryWidget .category').on('click', '.categoryName', function () {
-        $('.categoryWidget .category span i').removeClass('fa-angle-double-down')
-        $(this).prev().find('i').addClass('fa-angle-double-down');
-    });
+    // categoryWidget：整行就是一个链接，箭头只是图标，点哪儿都跳分类页，不需要额外 JS
 
-    // archiveWidget 分类效果
-    $('.archiveWidget .archive').on('click', '.archiveName', function () {
-        $('.archiveWidget .archive span i').removeClass('fa-angle-double-down')
-        $(this).prev().find('i').addClass('fa-angle-double-down');
+    // archiveWidget：箭头只负责展开/收起（不跳转），文字才是通往归档页的链接
+    var $archiveWidget = $('.archiveWidget');
+    $archiveWidget.on('click', '.arch-toggle', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $target = $($(this).attr('data-target'));
+        if (!$target.length) return;
+        var willOpen = !$target.hasClass('in');
+        $target.toggleClass('in', willOpen);
+        $(this).toggleClass('open', willOpen)
+            .attr('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    // 键盘也能用：Tab 到箭头上，回车/空格展开
+    $archiveWidget.on('keydown', '.arch-toggle', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
     });
 
 
@@ -150,23 +160,12 @@ jQuery(document).ready(function ($) {
 
     // 如果你的网站没被放在子目录中 length=3 是二级 2是一级，如果放在了子目录中，那这里需要修改
 
-    if (pathname[0] === 'categories') {
-        // 根据网址显示活动的分类
-
-        if (pathname.length === 3) {
-            var category = pathname[2];
-            var dom = $('.categoryWidget .collapse .categoryName[data-category="' + decodeURIComponent(category) + '"]');
-
-            $(dom).addClass('active');
-            var pdom = $(dom).parents('.collapse').addClass('in');
-            pdom.prev('.category').find('span i').addClass('fa-angle-double-down');
-        } else {
-            var category = pathname[1];
-            var dom = $('.categoryWidget .category .categoryName[data-category="' + decodeURIComponent(category) + '"]');
-            $(dom).addClass('active');
-            dom.parents('.category').next('.collapse').addClass('in');
-            $(dom).find('i').addClass('fa-angle-double-down');
-        }
+    if (pathname[0] === 'categories' && pathname.length >= 2) {
+        // 根据网址点亮当前分类（分类没有二级，取地址最后一段即可）
+        var curCategory = decodeURIComponent(pathname[pathname.length - 1]);
+        $('.categoryWidget .category').filter(function () {
+            return $(this).attr('data-category') === curCategory;
+        }).addClass('active');
     } else if (pathname[0] === 'archives') {
         // 根据网址显示活动的归档
 
@@ -178,13 +177,13 @@ jQuery(document).ready(function ($) {
 
             $(dom).addClass('active');
             var pdom = $(dom).parents('.collapse').addClass('in');
-            pdom.prev('.archive').find('span i').addClass('fa-angle-double-down');
+            pdom.prev('.archive').find('.arch-toggle').addClass('open').attr('aria-expanded', 'true');
         } else {
             var year = pathname[1];
             var dom = $('.archiveWidget .archive .archiveName[data-archive="' + decodeURIComponent(year) + 'archive"]');
             $(dom).addClass('active');
-            dom.parents('.archive').next('.collapse').addClass('in');
-            $(dom).find('i').addClass('fa-angle-double-down');
+            var $yearCollapse = dom.parents('.archive').next('.collapse').addClass('in');
+            $yearCollapse.prev('.archive').find('.arch-toggle').addClass('open').attr('aria-expanded', 'true');
         }
     } else if(pathname[0] === 'tags'){
         // 根据网址显示活动的标签

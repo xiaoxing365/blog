@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2026-12-01T14:33:55.000Z">
-<meta property="article:modified_time" content="2026-12-01T14:33:55.000Z">
+<meta property="article:published_time" content="2025-02-24T12:37:05.000Z">
+<meta property="article:modified_time" content="2025-02-24T12:37:05.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "hadoop高可用集群搭建",
   "description": "讲解Hadoop HA高可用增量配置：ZooKeeper集群、双NameNode与JournalNode、ZKFC切换与sshfence隔离、YARN双RM，并给出启动顺序与故障转移流程。",
-  "datePublished": "2026-12-01T14:33:55.000Z",
-  "dateModified": "2026-12-01T14:33:55.000Z",
+  "datePublished": "2025-02-24T12:37:05.000Z",
+  "dateModified": "2025-02-24T12:37:05.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/" }
@@ -127,7 +127,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2026-12-01
+                        2025-02-24
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -263,7 +263,7 @@
 <li><strong>JournalNode 数量</strong>：选举要求过半存活，所以通常部署 3 台或 5 台这样的奇数台，2 台时坏任意一台都无法形成多数。</li>
 <li><strong>一定要按顺序启动</strong>：ZooKeeper 和 JournalNode 必须先起来，再格式化 NameNode、同步元数据、初始化 ZKFC，最后 <code>start-all.sh</code>。顺序颠倒往往会出现格式化成功但集群起不来的怪现象。</li>
 </ul>
-<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>HA 是在基础集群之上叠加了”冗余 + 协调 + 自动切换”三件事：ZooKeeper 负责协调与选主，JournalNode 保证两个 NameNode 元数据一致，ZKFC 配合 sshfence 完成安全的故障转移，YARN 的双 ResourceManager 让计算调度同样不中断。搭建时最需要记住的是两句话：ZooKeeper 要先于 Hadoop 启动；格式化 NameNode 之后、启动集群之前，一定要把元数据同步给另一个 NameNode。做到这些，你的集群就真正具备了对抗单点故障的能力。</p>
+<h2 id="HA-究竟多加了什么"><a href="#HA-究竟多加了什么" class="headerlink" title="HA 究竟多加了什么"></a>HA 究竟多加了什么</h2><p>HA 是在基础集群之上叠加了”冗余 + 协调 + 自动切换”三件事：ZooKeeper 负责协调与选主，JournalNode 保证两个 NameNode 元数据一致，ZKFC 配合 sshfence 完成安全的故障转移，YARN 的双 ResourceManager 让计算调度同样不中断。搭建时最需要记住的是两句话：ZooKeeper 要先于 Hadoop 启动；格式化 NameNode 之后、启动集群之前，一定要把元数据同步给另一个 NameNode。做到这些，你的集群就真正具备了对抗单点故障的能力。</p>
 
 
             <!--
@@ -275,7 +275,7 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/" >&larr; Newer Post</a>
+                    <a href="/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/" >&larr; Newer Post</a>
                 </li>
                 
                 

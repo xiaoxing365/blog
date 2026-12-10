@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2026-11-26T04:55:48.000Z">
-<meta property="article:modified_time" content="2026-11-26T04:55:48.000Z">
+<meta property="article:published_time" content="2025-01-17T13:59:30.000Z">
+<meta property="article:modified_time" content="2025-01-17T13:59:30.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "mysql安装与初始化",
   "description": "从零讲清 Windows 与 Linux 下 MySQL 的下载、配置、初始化和服务注册流程，对比 5.7 与 8.0 的关键差异，并给出首次登录改密与图形化客户端的选型建议。",
-  "datePublished": "2026-11-26T04:55:48.000Z",
-  "dateModified": "2026-11-26T04:55:48.000Z",
+  "datePublished": "2025-01-17T13:59:30.000Z",
+  "dateModified": "2025-01-17T13:59:30.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/mysql%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/" }
@@ -130,7 +130,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2026-11-26
+                        2025-01-17
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -249,26 +249,26 @@
 <p>实践上有两个坑最常见：一是低版本客户端（比如老的 Navicat、老版本 Python 驱动）连 8.0 时报告找不到 <code>caching_sha2_password</code> 插件，这时把相应用户的加密插件切回 <code>mysql_native_password</code> 即可；二是 5.7 安装后如果不手动配置字符集，默认 latin1 会让中文和表情符号写入报错，所以无论哪个版本，都建议显式写成 utf8mb4。</p>
 <h2 id="三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）"><a href="#三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）" class="headerlink" title="三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）"></a>三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）</h2><p>官方提供 MSI 安装器和 ZIP 压缩包两种方式。MSI 一路点”下一步”也能装，但会把文件散落到 Program Files 和 ProgramData 两处，初学者排错反而更难。ZIP 包则把一切放在你自己指定的目录里，结构清晰，本节按 ZIP 包演示。</p>
 <h3 id="3-1-下载与解压"><a href="#3-1-下载与解压" class="headerlink" title="3.1 下载与解压"></a>3.1 下载与解压</h3><p>到 mysql.com 依次进入 Downloads → MySQL Community (GPL) Downloads → MySQL Community Server，需要旧版本就点 Archives，选择 ZIP Archive 下载。解压到一个<strong>不含中文、不含空格</strong>的路径，例如 <code>D:\mysql-8.0.40-winx64</code>。路径里带空格虽然也能用，但在命令行里必须加引号，容易出错，长痛不如短痛。</p>
-<h3 id="3-2-写配置文件-my-ini（要解决什么）"><a href="#3-2-写配置文件-my-ini（要解决什么）" class="headerlink" title="3.2 写配置文件 my.ini（要解决什么）"></a>3.2 写配置文件 my.ini（要解决什么）</h3><p><strong>要解决什么</strong>：MySQL 启动时并不知道程序本体放在哪、数据该往哪里写、用哪个端口监听、默认字符集是什么，这些信息不能靠猜，必须白纸黑字写进配置文件。Windows 下这个文件叫 <code>my.ini</code>，放在 MySQL 主目录；Linux 下叫 <code>my.cnf</code>，通常放在 <code>/etc</code> 下。</p>
+<h3 id="3-2-写配置文件-my-ini：先告诉它家在哪儿"><a href="#3-2-写配置文件-my-ini：先告诉它家在哪儿" class="headerlink" title="3.2 写配置文件 my.ini：先告诉它家在哪儿"></a>3.2 写配置文件 my.ini：先告诉它家在哪儿</h3><p>mysqld 一启动其实什么都不知道：程序本体在哪、数据往哪写、监听哪个端口、默认字符集是什么，全得靠配置文件交代。这些不能猜，必须白纸黑字写下来。Windows 下这个文件叫 <code>my.ini</code>，放在 MySQL 主目录；Linux 下叫 <code>my.cnf</code>，通常放在 <code>/etc</code> 下。</p>
 <p>在 MySQL 主目录新建 <code>my.ini</code>，内容如下：</p>
 <figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[mysqld]</span></span><br><span class="line"><span class="comment"># 服务监听端口，默认 3306</span></span><br><span class="line"><span class="attr">port</span>=<span class="number">3306</span></span><br><span class="line"><span class="comment"># MySQL 程序所在目录；用正斜杠可避免反斜杠转义问题</span></span><br><span class="line"><span class="attr">basedir</span>=D:/mysql-<span class="number">8.0</span>.<span class="number">40</span>-winx64</span><br><span class="line"><span class="comment"># 数据目录，需要提前手动建好，且初始化前必须为空</span></span><br><span class="line"><span class="attr">datadir</span>=D:/mysql-<span class="number">8.0</span>.<span class="number">40</span>-winx64/data</span><br><span class="line"><span class="comment"># 服务端默认字符集，8.0 默认就是 utf8mb4</span></span><br><span class="line"><span class="attr">character-set-server</span>=utf8mb4</span><br><span class="line"><span class="comment"># 表名大小写不敏感，Windows 环境常用</span></span><br><span class="line"><span class="attr">lower_case_table_names</span>=<span class="number">1</span></span><br><span class="line"><span class="comment"># 最大连接数，按机器内存量力而行</span></span><br><span class="line"><span class="attr">max_connections</span>=<span class="number">200</span></span><br></pre></td></tr></table></figure>
 
-<p><strong>预期效果</strong>：以后每次启动 mysqld 都会自动读取这份配置，业务库、系统库都会落到 <code>data</code> 目录，字符集不再出现乱码。注意 <code>basedir</code> 和 <code>datadir</code> 必须按你自己的真实路径改，路径写错是安装失败的第一大原因。</p>
+<p>往后每次启动 mysqld 都会自己读这份配置：业务库、系统库一律落到 <code>data</code> 目录，乱码也不会再来。注意 <code>basedir</code> 和 <code>datadir</code> 必须按你自己的真实路径改，路径写错是安装失败的第一大原因。</p>
 <h3 id="3-3-准备-data-目录并初始化"><a href="#3-3-准备-data-目录并初始化" class="headerlink" title="3.3 准备 data 目录并初始化"></a>3.3 准备 data 目录并初始化</h3><p>在主目录下新建一个空的 <code>data</code> 文件夹，然后打开命令行进入 <code>bin</code> 目录。这里要先分清两个程序：<code>mysql</code> 是客户端主程序，负责登录和发 SQL；<code>mysqld</code> 是服务端后台程序，真正干活的是它。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 MySQL 的 bin 目录</span></span><br><span class="line"><span class="built_in">cd</span> D:\mysql-8.0.40-winx64\bin</span><br><span class="line"><span class="comment"># 初始化数据目录：--initialize-insecure 表示 root 初始密码为空</span></span><br><span class="line"><span class="comment"># --console 把初始化日志直接打印到屏幕，方便看报错</span></span><br><span class="line">mysqld --initialize-insecure --console</span><br></pre></td></tr></table></figure>
 
-<p><strong>要解决什么</strong>：刚建好的 <code>data</code> 是空的，里面没有 mysql、sys、performance_schema 这些系统库，MySQL 还”不认识”root 用户。初始化就是创建这套系统库并建好 root 账号。</p>
-<p><strong>预期效果</strong>：<code>data</code> 目录下自动生成系统库文件，控制台打印初始化日志。如果用 <code>--initialize</code>（不带 <code>-insecure</code>），控制台会给出一段临时密码，首次登录必须用它；用 <code>--initialize-insecure</code> 则 root 无密码，适合本地练习。二选一即可，不要对同一个 data 目录重复初始化。</p>
+<p>刚建出来的 <code>data</code> 目录是空的：mysql、sys、performance_schema 这些系统库一个都没有，MySQL 也还不”认识”root。初始化干的就是这件事——把系统库建出来，再把 root 账号立起来。</p>
+<p><code>data</code> 里会冒出系统库文件，控制台刷出一段初始化日志。如果用 <code>--initialize</code>（不带 <code>-insecure</code>），控制台会给出一段临时密码，首次登录必须用它；用 <code>--initialize-insecure</code> 则 root 无密码，适合本地练习。二选一即可，不要对同一个 data 目录重复初始化。</p>
 <h3 id="3-4-注册为系统服务并启动"><a href="#3-4-注册为系统服务并启动" class="headerlink" title="3.4 注册为系统服务并启动"></a>3.4 注册为系统服务并启动</h3><p>每次手工敲 <code>mysqld</code> 太麻烦，把它注册成 Windows 服务就能开机自启。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 注册服务，服务名默认是 MySQL；重复注册前先执行 mysqld remove</span></span><br><span class="line">mysqld install</span><br><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line">net start MySQL</span><br><span class="line"><span class="comment"># 停掉服务（维护时用）</span></span><br><span class="line">net stop MySQL</span><br></pre></td></tr></table></figure>
 
-<p><strong>预期效果</strong>：服务列表里出现 MySQL，<code>net start MySQL</code> 后进程常驻后台，3306 端口开始监听。如果提示”服务已存在”，先 <code>mysqld remove</code> 再重新安装。</p>
+<p>服务列表里多出 MySQL 一项，<code>net start MySQL</code> 后进程常驻后台，3306 端口开始监听。如果提示”服务已存在”，先 <code>mysqld remove</code> 再重新安装。</p>
 <h3 id="3-5-首次登录并修改-root-密码"><a href="#3-5-首次登录并修改-root-密码" class="headerlink" title="3.5 首次登录并修改 root 密码"></a>3.5 首次登录并修改 root 密码</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -u 指定用户，-p 表示接下来交互式输入密码</span></span><br><span class="line">mysql -uroot -p</span><br><span class="line"><span class="comment"># 因为用了 --initialize-insecure，提示密码时直接回车即可进入</span></span><br></pre></td></tr></table></figure>
 
 <p>进去之后第一件事就是改密码，空密码的 root 等于把大门敞开。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 8.0 与 5.7 通用；修改 root 本地登录的密码</span></span><br><span class="line"><span class="keyword">ALTER</span> <span class="keyword">USER</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="keyword">BY</span> <span class="string">&#x27;MyNewPass@123&#x27;</span>;</span><br><span class="line"><span class="comment">-- 让权限变更立即生效（ALTER USER 通常已自动生效，写上更稳妥）</span></span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
 
-<p><strong>预期效果</strong>：退出后用 <code>mysql -uroot -p</code> 重新登录，必须输入新密码才进得去。如果你的旧客户端连 8.0 报加密插件错误，改密时顺便指定老插件：</p>
+<p>退出再 <code>mysql -uroot -p</code>，只有新密码能进去。如果你的旧客户端连 8.0 报加密插件错误，改密时顺便指定老插件：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 把 root 的加密插件切回老版本，兼容旧客户端</span></span><br><span class="line"><span class="keyword">ALTER</span> <span class="keyword">USER</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="keyword">WITH</span> mysql_native_password <span class="keyword">BY</span> <span class="string">&#x27;MyNewPass@123&#x27;</span>;</span><br></pre></td></tr></table></figure>
 
 <h2 id="四、Linux-下安装：包管理器与二进制包两条路线"><a href="#四、Linux-下安装：包管理器与二进制包两条路线" class="headerlink" title="四、Linux 下安装：包管理器与二进制包两条路线"></a>四、Linux 下安装：包管理器与二进制包两条路线</h2><h3 id="4-1-路线一：用-apt-或-yum-安装（最省事）"><a href="#4-1-路线一：用-apt-或-yum-安装（最省事）" class="headerlink" title="4.1 路线一：用 apt 或 yum 安装（最省事）"></a>4.1 路线一：用 apt 或 yum 安装（最省事）</h3><p>Ubuntu&#x2F;Debian 用 apt，CentOS&#x2F;RHEL 用 yum。包名拿不准时先搜一下，别盲目敲星号。</p>
@@ -287,8 +287,8 @@
 <h3 id="4-2-路线二：二进制包安装（可控性最强）"><a href="#4-2-路线二：二进制包安装（可控性最强）" class="headerlink" title="4.2 路线二：二进制包安装（可控性最强）"></a>4.2 路线二：二进制包安装（可控性最强）</h3><p>线上环境往往要指定版本、离线部署，这时用官方二进制包更合适。下面以 5.7 的典型流程为例。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 解压到 /usr/local</span></span><br><span class="line">tar -zxvf mysql-5.7.xx-linux-glibc2.12-x86_64.tar.gz -C /usr/local/</span><br><span class="line"><span class="comment"># 2. 改个短名字，方便后面配置</span></span><br><span class="line"><span class="built_in">cd</span> /usr/local</span><br><span class="line"><span class="built_in">mv</span> mysql-5.7.xx-linux-glibc2.12-x86_64 mysql</span><br><span class="line"><span class="comment"># 3. 创建专门的系统用户运行 MySQL，禁止其登录系统</span></span><br><span class="line">useradd -r -s /sbin/nologin mysql</span><br><span class="line"><span class="built_in">chown</span> -R root:mysql /usr/local/mysql</span><br><span class="line"><span class="comment"># 4. 安装依赖，创建并授权数据目录</span></span><br><span class="line">yum -y install numactl libaio</span><br><span class="line"><span class="built_in">mkdir</span> -p /usr/local/mysql/data</span><br><span class="line"><span class="built_in">chown</span> -R mysql:mysql /usr/local/mysql/data</span><br><span class="line"><span class="comment"># 5. 初始化：指定用户、安装目录、数据目录</span></span><br><span class="line"><span class="built_in">cd</span> /usr/local/mysql</span><br><span class="line">bin/mysqld --initialize-insecure --user=mysql \</span><br><span class="line">  --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data</span><br></pre></td></tr></table></figure>
 
-<p><strong>要解决什么</strong>：Linux 下不能用 root 直接跑数据库服务，必须建一个专门的 mysql 系统用户；同时 <code>data</code> 目录的属主要改成 mysql，否则服务启动时没有写权限。初始化命令里的三项参数分别告诉 MySQL”你是谁、程序在哪、数据放哪”。</p>
-<p><strong>预期效果</strong>：<code>data</code> 目录里出现系统库文件，且属主是 mysql。5.7 还可以额外执行一次 <code>bin/mysql_ssl_rsa_setup --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data</code> 生成 SSL&#x2F;RSA 文件；8.0 已不再需要这条命令，启动时会自动处理。</p>
+<p>Linux 下 root 直接跑数据库服务是不允许的，得单独建一个 mysql 系统用户；<code>data</code> 目录的属主也要一并改成 mysql，不然服务起来时压根没有写权限。初始化命令里的三项参数分别告诉 MySQL”你是谁、程序在哪、数据放哪”。</p>
+<p><code>data</code> 目录里出现系统库文件，属主已经是 mysql。5.7 还可以额外执行一次 <code>bin/mysql_ssl_rsa_setup --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data</code> 生成 SSL&#x2F;RSA 文件；8.0 已不再需要这条命令，启动时会自动处理。</p>
 <p>接着编辑 <code>/etc/my.cnf</code>：</p>
 <figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[mysqld]</span></span><br><span class="line"><span class="attr">basedir</span>=/usr/local/mysql</span><br><span class="line"><span class="attr">datadir</span>=/usr/local/mysql/data</span><br><span class="line"><span class="attr">port</span>=<span class="number">3306</span></span><br><span class="line"><span class="comment"># 表名大小写不敏感；注意此参数必须在初始化之前设置好</span></span><br><span class="line"><span class="attr">lower_case_table_names</span>=<span class="number">1</span></span><br><span class="line"><span class="comment"># 建议直接写 utf8mb4，避开 5.7 里 utf8 只有三字节、存不下 emoji 的老问题</span></span><br><span class="line"><span class="attr">character-set-server</span>=utf8mb4</span><br><span class="line"><span class="attr">explicit_defaults_for_timestamp</span>=<span class="number">1</span></span><br></pre></td></tr></table></figure>
 
@@ -300,7 +300,7 @@
 
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 8.0 推荐写法：先建用户，再授权，GRANT 中不再带 IDENTIFIED BY</span></span><br><span class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> IF <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;%&#x27;</span> IDENTIFIED <span class="keyword">WITH</span> mysql_native_password <span class="keyword">BY</span> <span class="string">&#x27;YourPass@123&#x27;</span>;</span><br><span class="line"><span class="keyword">GRANT</span> <span class="keyword">ALL</span> PRIVILEGES <span class="keyword">ON</span> <span class="operator">*</span>.<span class="operator">*</span> <span class="keyword">TO</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;%&#x27;</span> <span class="keyword">WITH</span> <span class="keyword">GRANT</span> OPTION;</span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
 
-<p><strong>预期效果</strong>：其他机器可以连进来：</p>
+<p>配完这一圈，别的机器就能连进来了：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysql -h 服务器IP -uroot -p</span><br></pre></td></tr></table></figure>
 <p>生产环境强烈建议不要开放 <code>&#39;%&#39;</code>，而是限定具体网段或 IP，并为应用单独建最小权限账号。</p>
 <h2 id="五、my-ini-与-my-cnf-常用参数速查"><a href="#五、my-ini-与-my-cnf-常用参数速查" class="headerlink" title="五、my.ini 与 my.cnf 常用参数速查"></a>五、my.ini 与 my.cnf 常用参数速查</h2><table>
@@ -420,7 +420,7 @@
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Linux 下确认 3306 端口确实在监听</span></span><br><span class="line">ss -lntp | grep 3306</span><br></pre></td></tr></table></figure>
 
-<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>安装 MySQL 的关键不是”点下一步”，而是理解四个动作：写配置告诉它程序和数据各放哪里，初始化生成系统库与 root 账号，注册服务让它长期运行，登录后立刻改掉空密码。Windows 用 ZIP 包时盯紧 my.ini 里的 basedir 和 datadir，Linux 用二进制包时别忘了创建 mysql 用户并给 data 目录授权。版本上优先选 8.0，遇到老客户端再退回 mysql_native_password 插件。把这套流程走通，后面所有的查询、权限和优化才有落脚点。</p>
+<h2 id="五个动作，安装就通了"><a href="#五个动作，安装就通了" class="headerlink" title="五个动作，安装就通了"></a>五个动作，安装就通了</h2><p>安装 MySQL 的关键不是”点下一步”，而是理解四个动作：写配置告诉它程序和数据各放哪里，初始化生成系统库与 root 账号，注册服务让它长期运行，登录后立刻改掉空密码。Windows 用 ZIP 包时盯紧 my.ini 里的 basedir 和 datadir，Linux 用二进制包时别忘了创建 mysql 用户并给 data 目录授权。版本上优先选 8.0，遇到老客户端再退回 mysql_native_password 插件。把这套流程走通，后面所有的查询、权限和优化才有落脚点。</p>
 
 
             <!--
@@ -432,12 +432,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/mysql%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/" >&larr; Newer Post</a>
+                    <a href="/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/cc2530%E8%8A%AF%E7%89%87%E4%B8%8Egpio%E5%9F%BA%E7%A1%80/" >Older Post &rarr;</a>
+                    <a href="/posts/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E9%80%9F%E6%9F%A5%E4%B8%8Epythonre%E6%A8%A1%E5%9D%97/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>

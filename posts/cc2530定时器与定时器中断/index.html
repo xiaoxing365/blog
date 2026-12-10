@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2025-07-16T01:00:00.000Z">
-<meta property="article:modified_time" content="2025-07-16T01:00:00.000Z">
+<meta property="article:published_time" content="2025-04-01T14:47:40.000Z">
+<meta property="article:modified_time" content="2025-04-01T14:47:40.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "cc2530定时器与定时器中断",
   "description": "讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。",
-  "datePublished": "2025-07-16T01:00:00.000Z",
-  "dateModified": "2025-07-16T01:00:00.000Z",
+  "datePublished": "2025-04-01T14:47:40.000Z",
+  "dateModified": "2025-04-01T14:47:40.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/" }
@@ -133,7 +133,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-07-16
+                        2025-04-01
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -276,10 +276,11 @@
 </blockquote>
 <h2 id="输出比较模式与-T1STAT-标志"><a href="#输出比较模式与-T1STAT-标志" class="headerlink" title="输出比较模式与 T1STAT 标志"></a>输出比较模式与 T1STAT 标志</h2><p>模模式下有一个特别重要的细节：<strong>必须开启通道 0 的输出比较模式，否则计数器达到 T1CC0 后不会产生溢出中断</strong>。这是因为模模式依靠通道 0 的比较事件来触发溢出，开启方法是把 T1CCTL0 寄存器的第 2 位置 1，即 <code>T1CCTL0 |= 0x04</code>。</p>
 <p>判断中断是否发生，要看 T1STAT 状态寄存器。它的第 0 位对应通道 0 的中断标志，进入中断服务函数后必须手动清除，写成 <code>T1STAT &amp;= ~0x01</code>。此外还要设置 T1IE（定时器 1 中断使能）和 T1OVFIM（溢出中断使能），并确保总中断 EA 打开。定时器产生中断请求的情况有三种：计数器达到最终值而溢出、输入捕获事件、输出比较事件。</p>
-<h2 id="定时器中断例程"><a href="#定时器中断例程" class="headerlink" title="定时器中断例程"></a>定时器中断例程</h2><p>要解决什么：让接在 P1_3 的 LED5 每 1 秒闪烁一次，接在 P1_4 的 LED6 每 10 秒闪烁一次。思路是用定时器产生 100ms 的周期性中断，在中断里累加计数变量，数到 10 次就是 1 秒，数到 100 次就是 10 秒。</p>
+<h2 id="定时器中断例程"><a href="#定时器中断例程" class="headerlink" title="定时器中断例程"></a>定时器中断例程</h2><p>这里要把两个节奏拆开：P1_3 上的 LED5 一秒一闪，P1_4 上的 LED6 十秒才动一次。办法是让定时器每 100ms 自己中断一回，中断里累加计数——满 10 次算一秒，满 100 次算十秒。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4</span></span><br><span class="line"></span><br><span class="line"><span class="type">unsigned</span> <span class="type">char</span> count = <span class="number">0</span>;       <span class="comment">/* 中断累加计数，每次约 100ms */</span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 定时器 1 初始化 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">Init_Timer1</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    T1CC0L = <span class="number">0xD4</span>;             <span class="comment">/* 最大计数值低 8 位，0x30D4 = 12500 */</span></span><br><span class="line">    T1CC0H = <span class="number">0x30</span>;             <span class="comment">/* 最大计数值高 8 位 */</span></span><br><span class="line">    T1CCTL0 |= <span class="number">0x04</span>;           <span class="comment">/* 开启通道 0 输出比较模式，模模式必须开 */</span></span><br><span class="line">    T1IE = <span class="number">1</span>;                  <span class="comment">/* 使能定时器 1 中断 */</span></span><br><span class="line">    T1OVFIM = <span class="number">1</span>;               <span class="comment">/* 使能定时器 1 溢出中断 */</span></span><br><span class="line">    EA = <span class="number">1</span>;                    <span class="comment">/* 打开总中断 */</span></span><br><span class="line">    T1CTL = <span class="number">0x0E</span>;              <span class="comment">/* 128 分频 + 模模式，并启动定时器 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* 定时器 1 中断服务函数 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> vector = T1_VECTOR</span></span><br><span class="line">__interrupt <span class="type">void</span> <span class="title function_">Timer1_Service</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    T1STAT &amp;= ~<span class="number">0x01</span>;           <span class="comment">/* 第一步：清除通道 0 中断标志 */</span></span><br><span class="line">    count++;                   <span class="comment">/* 每次中断累加一次，约 100ms */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (count % <span class="number">10</span> == <span class="number">0</span>)       <span class="comment">/* 累加 10 次约 1 秒 */</span></span><br><span class="line">    &#123;</span><br><span class="line">        LED5 = ~LED5;          <span class="comment">/* 翻转 LED5 */</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (count == <span class="number">100</span>)          <span class="comment">/* 累加 100 次约 10 秒 */</span></span><br><span class="line">    &#123;</span><br><span class="line">        LED6 = ~LED6;          <span class="comment">/* 翻转 LED6 */</span></span><br><span class="line">        count = <span class="number">0</span>;             <span class="comment">/* 计数清零，进入下一轮 */</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Init_Port</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x18</span>;            <span class="comment">/* 0001 1000：P1_3、P1_4 设为普通 IO */</span></span><br><span class="line">    P1DIR |= <span class="number">0x18</span>;             <span class="comment">/* 设为输出 */</span></span><br><span class="line">    LED5 = <span class="number">0</span>;</span><br><span class="line">    LED6 = <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    Init_Port();               <span class="comment">/* 初始化端口 */</span></span><br><span class="line">    Init_Timer1();             <span class="comment">/* 初始化定时器 1 */</span></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>);                 <span class="comment">/* 主程序空闲，定时由中断完成 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>代码里 <code>T1CTL = 0x0E</code> 拆开看：低两位 <code>10</code> 选择模模式，第 3、2 位 <code>11</code> 选择 128 分频，合起来就是 <code>0x0E</code>。预期效果：LED5 每秒亮灭切换一次，LED6 每 10 秒切换一次，主循环里没有任何延时代码，CPU 空闲时间可以用来处理其他任务。</p>
+<p>代码里 <code>T1CTL = 0x0E</code> 拆开看：低两位 <code>10</code> 选择模模式，第 3、2 位 <code>11</code> 选择 128 分频，合起来就是 <code>0x0E</code>。</p>
+<p>跑起来盯着板子：LED5 一秒一变，LED6 十秒才变一次，而主循环里一条延时代码都没有。省下来的 CPU 时间，正好拿去做别的事。</p>
 <p>如果定时时间明显不对，优先检查三项：主频假设是否和实际时钟一致、分频系数是否设对、T1CC0H&#x2F;L 的高低字节有没有写反。把这三处核对清楚，定时器就能给出相当稳定的时序。</p>
 <p>有了定时器，设备就能”按时做事”；但如果还希望能和电脑或云平台”说话”，就得用上串口通信。下一章把 USART 的配置方法和常用寄存器整理成一份速查资料，方便写程序时随时对照。</p>
 
@@ -293,7 +294,7 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/" >&larr; Newer Post</a>
+                    <a href="/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" >&larr; Newer Post</a>
                 </li>
                 
                 

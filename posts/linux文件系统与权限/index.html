@@ -40,8 +40,8 @@
 
 
 
-<meta property="article:published_time" content="2026-11-20T13:33:10.000Z">
-<meta property="article:modified_time" content="2026-11-20T13:33:10.000Z">
+<meta property="article:published_time" content="2024-11-16T14:18:27.000Z">
+<meta property="article:modified_time" content="2024-11-16T14:18:27.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -93,8 +93,8 @@
   "@type": "BlogPosting",
   "headline": "linux文件系统与权限",
   "description": "系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。",
-  "datePublished": "2026-11-20T13:33:10.000Z",
-  "dateModified": "2026-11-20T13:33:10.000Z",
+  "datePublished": "2024-11-16T14:18:27.000Z",
+  "dateModified": "2024-11-16T14:18:27.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/" }
@@ -130,7 +130,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2026-11-20
+                        2024-11-16
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -288,10 +288,10 @@
 <li><strong>w（write，写）</strong>：对文件表示能修改内容；对目录表示能在其中创建、删除、改名。</li>
 <li><strong>x（execute，执行）</strong>：对文件表示能当作程序或脚本运行；对目录表示能进入该目录（比如 <code>cd</code> 进去）。</li>
 </ul>
-<p><strong>要解决什么</strong>：想看清某个文件当前的权限设置，判断自己能不能读、写、执行它。</p>
+<p>同一个文件，别人能改你却不能？先把权限位看清楚，再判断自己到底有没有那个权限。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 以长格式列出文件详情，第一列就是权限位</span></span><br><span class="line"><span class="built_in">ls</span> -l notes.txt</span><br><span class="line"><span class="comment"># 输出示例：-rw-r--r-- 1 alice staff 1024 Jul 10 09:00 notes.txt</span></span><br></pre></td></tr></table></figure>
 
-<p>解读第一列 <code>-rw-r--r--</code>：开头的 <code>-</code> 表示这是普通文件（目录则是 <code>d</code>）；接下来三个字符 <code>rw-</code> 是所有者权限，表示可读可写不可执行；再三个 <code>r--</code> 是所属组权限，只读；最后三个 <code>r--</code> 是其他人权限，也是只读。<strong>预期效果</strong>：你能从这一列直接读出三类对象各自的权限，这是排查”为什么改不了文件”的第一步。</p>
+<p>解读第一列 <code>-rw-r--r--</code>：开头的 <code>-</code> 表示这是普通文件（目录则是 <code>d</code>）；接下来三个字符 <code>rw-</code> 是所有者权限，表示可读可写不可执行；再三个 <code>r--</code> 是所属组权限，只读；最后三个 <code>r--</code> 是其他人权限，也是只读。这一列读懂了，三类对象谁能干什么一目了然——“为什么我改不了这个文件”，答案往往就在这儿。</p>
 <h2 id="数字权限-755、644、777-速查"><a href="#数字权限-755、644、777-速查" class="headerlink" title="数字权限 755、644、777 速查"></a>数字权限 755、644、777 速查</h2><p>除了 <code>rwx</code> 这种字母写法，权限还常用三位八进制数字表示。规则很简单：r 记为 4，w 记为 2，x 记为 1，没有权限记为 0，把一组内的三个值相加就得到这一组的数字。</p>
 <ul>
 <li><code>rwx</code> &#x3D; 4+2+1 &#x3D; 7</li>
@@ -337,14 +337,14 @@
 </tbody></table>
 <p>记住 755 和 644 这两个就够应付大多数场景：程序、脚本、需要进入的目录用 755，普通文件用 644。看到有人图省事 <code>chmod 777</code>，要意识到它等于把门敞开给所有人。</p>
 <h2 id="用-chmod、chown、chgrp-修改权限"><a href="#用-chmod、chown、chgrp-修改权限" class="headerlink" title="用 chmod、chown、chgrp 修改权限"></a>用 chmod、chown、chgrp 修改权限</h2><p>搞清楚权限的含义，接下来看怎么改。三个命令各管一件事：<code>chmod</code> 改权限位，<code>chown</code> 改所有者，<code>chgrp</code> 改所属组。</p>
-<h3 id="chmod：修改读写执行权限"><a href="#chmod：修改读写执行权限" class="headerlink" title="chmod：修改读写执行权限"></a>chmod：修改读写执行权限</h3><p><strong>要解决什么</strong>：给脚本加上执行权限，或收回某些人多余的写权限。</p>
+<h3 id="chmod：修改读写执行权限"><a href="#chmod：修改读写执行权限" class="headerlink" title="chmod：修改读写执行权限"></a>chmod：修改读写执行权限</h3><p>刚写好的脚本跑不起来，或者某个人的写权限给多了想收回——都靠 chmod。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 数字模式：设置成 755</span></span><br><span class="line"><span class="built_in">chmod</span> 755 script.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 字母模式：给所有者加执行权限</span></span><br><span class="line"><span class="built_in">chmod</span> u+x script.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 字母模式：移除所属组的写权限</span></span><br><span class="line"><span class="built_in">chmod</span> g-w file.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 字母模式：把其他人的权限设为只读</span></span><br><span class="line"><span class="built_in">chmod</span> o=r file.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 递归修改目录下所有内容</span></span><br><span class="line"><span class="built_in">chmod</span> -R 755 /home/alice/www</span><br></pre></td></tr></table></figure>
 
-<p>这里的 <code>u/g/o</code> 分别指所有者、所属组、其他人，<code>+</code>、<code>-</code>、<code>=</code> 表示增加、移除、设置为。<code>-R</code> 表示递归处理整个目录。<strong>预期效果</strong>：执行后再用 <code>ls -l</code> 查看，权限位会按你的设置变化；脚本有了 <code>x</code> 权限后就能用 <code>./script.sh</code> 直接运行。</p>
-<h3 id="chown-与-chgrp：修改归属"><a href="#chown-与-chgrp：修改归属" class="headerlink" title="chown 与 chgrp：修改归属"></a>chown 与 chgrp：修改归属</h3><p><strong>要解决什么</strong>：把文件的所有者或所属组改成正确的用户，常见于部署网站目录后。</p>
+<p>这里的 <code>u/g/o</code> 分别指所有者、所属组、其他人，<code>+</code>、<code>-</code>、<code>=</code> 表示增加、移除、设置为。<code>-R</code> 表示递归处理整个目录。再 <code>ls -l</code> 看一眼，权限位已经按你的意思变了；脚本补上 <code>x</code> 之后，<code>./script.sh</code> 就能直接跑起来。</p>
+<h3 id="chown-与-chgrp：修改归属"><a href="#chown-与-chgrp：修改归属" class="headerlink" title="chown 与 chgrp：修改归属"></a>chown 与 chgrp：修改归属</h3><p>部署完网站，目录挂在 root 名下、Web 服务却读不了——这种时候就得把归属改对。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 只改所有者</span></span><br><span class="line"><span class="built_in">chown</span> alice file.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 同时改所有者和所属组，用冒号分隔</span></span><br><span class="line"><span class="built_in">chown</span> alice:staff file.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 递归修改整个目录的归属</span></span><br><span class="line"><span class="built_in">chown</span> -R alice:staff /home/alice/www</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只改所属组</span></span><br><span class="line"><span class="built_in">chgrp</span> staff file.txt</span><br></pre></td></tr></table></figure>
 
-<p>注意普通用户通常只能改自己名下文件的所属组，且必须属于目标组；修改所有者一般需要 root 权限，所以要配合 <code>sudo</code>。<strong>预期效果</strong>：文件归属变更后，对应就能凭借所有者或组成员身份获得相应权限。</p>
+<p>注意普通用户通常只能改自己名下文件的所属组，且必须属于目标组；修改所有者一般需要 root 权限，所以要配合 <code>sudo</code>。归属一改，对方凭所有者或组成员身份就能拿到该有的权限。</p>
 <h2 id="用户和组的管理命令"><a href="#用户和组的管理命令" class="headerlink" title="用户和组的管理命令"></a>用户和组的管理命令</h2><p>管理账户会用到下面这组命令，整理成表格方便速查：</p>
 <table>
 <thead>
@@ -387,10 +387,10 @@
 <li><code>userdel -r</code>：删除用户的同时删除其家目录和邮件，避免留下残留数据。</li>
 <li><code>usermod -aG 组名 用户名</code>：把用户追加到某个附加组。这里的 <code>-a</code>（append）非常关键，省略它会把用户从其他附加组里移除，造成意外后果。</li>
 </ul>
-<p><strong>要解决什么</strong>：新建一个用户，给他家目录和登录 Shell，再把他加入开发组。</p>
+<p>来个新人：给他开账号、建家目录、指定登录 Shell，再塞进开发组。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建用户并建立家目录，指定 bash 作为登录 Shell</span></span><br><span class="line"><span class="built_in">sudo</span> useradd -m -s /bin/bash alice</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置密码，执行后会提示交互式输入</span></span><br><span class="line"><span class="built_in">sudo</span> passwd alice</span><br><span class="line"></span><br><span class="line"><span class="comment"># 追加到 devteam 组</span></span><br><span class="line"><span class="built_in">sudo</span> usermod -aG devteam alice</span><br></pre></td></tr></table></figure>
 
-<p><strong>预期效果</strong>：用 <code>id alice</code> 查看，能看到她的 uid、gid 以及所属的所有组，确认配置生效。</p>
+<p><code>id alice</code> 一敲，uid、gid 和所属的所有组全列出来，配置有没有生效一看便知。</p>
 <h2 id="Root-与-sudo：安全地获得管理员权限"><a href="#Root-与-sudo：安全地获得管理员权限" class="headerlink" title="Root 与 sudo：安全地获得管理员权限"></a>Root 与 sudo：安全地获得管理员权限</h2><p>root 是系统的超级管理员，拥有完全控制权。日常直接以 root 登录非常危险：一个误操作，比如敲错一个删除命令，就可能让系统无法启动。因此 Linux 世界有一条基本原则——<strong>最小权限原则</strong>：平时用普通账户，只在需要时临时提升权限。</p>
 <h3 id="sudo-是如何工作的"><a href="#sudo-是如何工作的" class="headerlink" title="sudo 是如何工作的"></a>sudo 是如何工作的</h3><p>sudo（superuser do）允许受信任的普通用户以 root 身份执行指定命令，且无需知道 root 密码。它的好处是可审计：每次 sudo 使用都会留下日志，便于追溯。给普通用户授权，推荐的做法是把他加入预设的管理组，而不是逐个用户去配置。</p>
 <p>不同发行版的管理组名字不同：</p>
@@ -398,10 +398,10 @@
 <li><strong>CentOS &#x2F; RHEL 系列</strong>：<code>wheel</code> 组。</li>
 <li><strong>Ubuntu &#x2F; Debian 系列</strong>：<code>sudo</code> 组。</li>
 </ul>
-<p><strong>要解决什么</strong>：让普通用户 alice 获得管理员权限，但不用把 root 密码告诉她。</p>
+<p>既要让 alice 能管系统，又不想把 root 密码交出去——把她放进特权组就行。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># CentOS/RHEL：加入 wheel 组</span></span><br><span class="line"><span class="built_in">sudo</span> usermod -aG wheel alice</span><br><span class="line"></span><br><span class="line"><span class="comment"># Ubuntu/Debian：加入 sudo 组</span></span><br><span class="line"><span class="built_in">sudo</span> usermod -aG <span class="built_in">sudo</span> alice</span><br><span class="line"></span><br><span class="line"><span class="comment"># 验证 alice 是否已经进组</span></span><br><span class="line"><span class="built_in">id</span> alice</span><br></pre></td></tr></table></figure>
 
-<p><code>id</code> 命令会列出用户的 uid、gid 和所属组。<strong>预期效果</strong>：输出中出现 <code>wheel</code> 或 <code>sudo</code> 字样，就说明加组成功。注意用户需要重新登录，新的组关系才会生效。</p>
+<p><code>id</code> 命令会列出用户的 uid、gid 和所属组。输出里冒出 <code>wheel</code> 或 <code>sudo</code> 字样，就说明进组成功。别忘了让她重新登录一次，新的组关系才会真正生效。</p>
 <h3 id="用-visudo-安全地编辑-sudoers"><a href="#用-visudo-安全地编辑-sudoers" class="headerlink" title="用 visudo 安全地编辑 sudoers"></a>用 visudo 安全地编辑 sudoers</h3><p>sudo 的权限规则写在 <code>/etc/sudoers</code> 文件里。千万别用普通编辑器直接改它——一旦写错语法，可能导致所有人都无法使用 sudo，把自己锁在系统外面。正确做法是用 <code>visudo</code> 命令，它会在保存前检查语法。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安全地编辑 sudoers 文件</span></span><br><span class="line"><span class="built_in">sudo</span> visudo</span><br></pre></td></tr></table></figure>
 
@@ -417,7 +417,7 @@
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">alice ALL=(ALL) NOPASSWD: /bin/systemctl restart my_service, /bin/systemctl status my_service</span><br></pre></td></tr></table></figure>
 
 <p><code>NOPASSWD</code> 用起来省事，但风险也明显：一旦这个账户被盗，攻击者就能无阻碍地执行这些高权限命令。除非确实需要自动化场景，否则建议保留密码确认这道关卡。</p>
-<h3 id="日常怎么使用-sudo"><a href="#日常怎么使用-sudo" class="headerlink" title="日常怎么使用 sudo"></a>日常怎么使用 sudo</h3><p><strong>要解决什么</strong>：用管理员权限重启服务或编辑系统文件。</p>
+<h3 id="日常怎么使用-sudo"><a href="#日常怎么使用-sudo" class="headerlink" title="日常怎么使用 sudo"></a>日常怎么使用 sudo</h3><p>重启服务、改系统配置文件这类动作，普通身份干不了，前面得加 sudo。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在需要高权限的命令前加上 sudo</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl restart nginx</span><br><span class="line"><span class="built_in">sudo</span> vim /etc/hosts</span><br><span class="line"></span><br><span class="line"><span class="comment"># 切换到 root 的 Shell（不推荐长期使用）</span></span><br><span class="line"><span class="built_in">sudo</span> -i</span><br></pre></td></tr></table></figure>
 
 <p>执行 sudo 时，系统会要求输入当前用户的密码（不是 root 密码），验证通过后在一段时间内免重复输入。<code>sudo -i</code> 会直接开启一个 root Shell，权限过大且容易忘记退出，因此只在确实需要连续执行多条管理命令时短期使用，做完立刻 <code>exit</code> 退回普通用户。</p>
@@ -433,12 +433,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/linux%E5%85%A5%E9%97%A8%E4%B8%8Ewindows%E5%8C%BA%E5%88%AB/" >&larr; Newer Post</a>
+                    <a href="/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/mysql%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/" >Older Post &rarr;</a>
+                    <a href="/posts/linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
