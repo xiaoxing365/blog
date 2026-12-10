@@ -11,8 +11,8 @@
 
 
 <title>cc2530中断系统与外部中断 | 小兴365的自留地</title>
-<meta name="description" content="中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF、EA 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。">
-<meta name="keywords" content="CC2530,中断系统,外部中断,中断向量,PICTL,P1IFG,中断服务函数,下降沿触发">
+<meta name="description" content="从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。">
+
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/cc2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/">
@@ -25,7 +25,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="cc2530中断系统与外部中断 | 小兴365的自留地">
-<meta property="og:description" content="中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF、EA 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。">
+<meta property="og:description" content="从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -34,14 +34,14 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cc2530中断系统与外部中断 | 小兴365的自留地">
-<meta name="twitter:description" content="中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF、EA 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。">
+<meta name="twitter:description" content="从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 
 
 <meta property="article:published_time" content="2025-07-14T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-20T08:30:00.000Z">
+<meta property="article:modified_time" content="2025-07-14T01:00:00.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -92,9 +92,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "cc2530中断系统与外部中断",
-  "description": "中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF、EA 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。",
+  "description": "从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。",
   "datePublished": "2025-07-14T01:00:00.000Z",
-  "dateModified": "2026-11-20T08:30:00.000Z",
+  "dateModified": "2025-07-14T01:00:00.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/" }

@@ -11,8 +11,8 @@
 
 
 <title>mysql查询进阶 | 小兴365的自留地</title>
-<meta name="description" content="从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。">
-<meta name="keywords" content="MySQL查询语句,CRUD操作,LIKE模糊匹配,GROUP BY分组,JOIN多表连接,主键与外键,MySQL约束,utf8mb4字符集">
+<meta name="description" content="按单表查询、多表查询、约束与设计三层递进，讲清 MySQL 的 CRUD、数据类型、模糊匹配、分组汇总、JOIN 连表、NULL 判断和六种约束，配可运行示例。">
+
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/">
@@ -25,7 +25,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="mysql查询进阶 | 小兴365的自留地">
-<meta property="og:description" content="从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。">
+<meta property="og:description" content="按单表查询、多表查询、约束与设计三层递进，讲清 MySQL 的 CRUD、数据类型、模糊匹配、分组汇总、JOIN 连表、NULL 判断和六种约束，配可运行示例。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -34,14 +34,14 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="mysql查询进阶 | 小兴365的自留地">
-<meta name="twitter:description" content="从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。">
+<meta name="twitter:description" content="按单表查询、多表查询、约束与设计三层递进，讲清 MySQL 的 CRUD、数据类型、模糊匹配、分组汇总、JOIN 连表、NULL 判断和六种约束，配可运行示例。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 
 
-<meta property="article:published_time" content="2025-01-01T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-20T08:30:00.000Z">
+<meta property="article:published_time" content="2026-11-26T04:56:12.000Z">
+<meta property="article:modified_time" content="2026-11-26T04:56:12.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -92,9 +92,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "mysql查询进阶",
-  "description": "从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。",
-  "datePublished": "2025-01-01T01:00:00.000Z",
-  "dateModified": "2026-11-20T08:30:00.000Z",
+  "description": "按单表查询、多表查询、约束与设计三层递进，讲清 MySQL 的 CRUD、数据类型、模糊匹配、分组汇总、JOIN 连表、NULL 判断和六种约束，配可运行示例。",
+  "datePublished": "2026-11-26T04:56:12.000Z",
+  "dateModified": "2026-11-26T04:56:12.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" }
@@ -130,7 +130,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-01-01
+                        2026-11-26
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -466,12 +466,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/mysql%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/" >&larr; Newer Post</a>
+                    <a href="/posts/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E9%80%9F%E6%9F%A5%E4%B8%8Epythonre%E6%A8%A1%E5%9D%97/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" >Older Post &rarr;</a>
+                    <a href="/posts/mysql%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>

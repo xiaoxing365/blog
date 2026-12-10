@@ -11,8 +11,8 @@
 
 
 <title>hadoop与mysql与hive三节点搭建 | 小兴365的自留地</title>
-<meta name="description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。">
-<meta name="keywords" content="Hadoop三节点集群,Hive环境搭建,MySQL安装配置,SSH免密登录,Hadoop核心配置,hdfs namenode format,Flume数据采集,数据清洗命令">
+<meta name="description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
+
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/">
@@ -25,7 +25,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="hadoop与mysql与hive三节点搭建 | 小兴365的自留地">
-<meta property="og:description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。">
+<meta property="og:description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -34,14 +34,14 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="hadoop与mysql与hive三节点搭建 | 小兴365的自留地">
-<meta name="twitter:description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。">
+<meta name="twitter:description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 
 
-<meta property="article:published_time" content="2025-01-01T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-20T08:30:00.000Z">
+<meta property="article:published_time" content="2026-12-01T14:33:54.000Z">
+<meta property="article:modified_time" content="2026-12-01T14:33:54.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -92,9 +92,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "hadoop与mysql与hive三节点搭建",
-  "description": "Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。",
-  "datePublished": "2025-01-01T01:00:00.000Z",
-  "dateModified": "2026-11-20T08:30:00.000Z",
+  "description": "记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。",
+  "datePublished": "2026-12-01T14:33:54.000Z",
+  "dateModified": "2026-12-01T14:33:54.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/" }
@@ -127,7 +127,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-01-01
+                        2026-12-01
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -446,7 +446,7 @@
                 
                 
                 <li class="next">
-                    <a href="/posts/ip%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86cidr/" >Older Post &rarr;</a>
+                    <a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>

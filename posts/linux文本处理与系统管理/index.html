@@ -11,8 +11,8 @@
 
 
 <title>linux文本处理与系统管理 | 小兴365的自留地</title>
-<meta name="description" content="这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。">
-<meta name="keywords" content="Linux文本处理,vim快捷键,sed命令,awk命令,systemctl,crontab,journalctl,Shell管道">
+<meta name="description" content="掌握Linux文本处理与系统管理的核心技能：vim三种模式与快捷键，sed/awk/sort/uniq的场景化用法，systemctl服务管理、crontab定时任务、系统日志，以及Shell环境变量、重定向与管道符。">
+
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">
@@ -25,7 +25,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="linux文本处理与系统管理 | 小兴365的自留地">
-<meta property="og:description" content="这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。">
+<meta property="og:description" content="掌握Linux文本处理与系统管理的核心技能：vim三种模式与快捷键，sed/awk/sort/uniq的场景化用法，systemctl服务管理、crontab定时任务、系统日志，以及Shell环境变量、重定向与管道符。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -34,14 +34,14 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="linux文本处理与系统管理 | 小兴365的自留地">
-<meta name="twitter:description" content="这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。">
+<meta name="twitter:description" content="掌握Linux文本处理与系统管理的核心技能：vim三种模式与快捷键，sed/awk/sort/uniq的场景化用法，systemctl服务管理、crontab定时任务、系统日志，以及Shell环境变量、重定向与管道符。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 
 
-<meta property="article:published_time" content="2025-01-01T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-20T08:30:00.000Z">
+<meta property="article:published_time" content="2026-11-26T04:57:05.000Z">
+<meta property="article:modified_time" content="2026-11-26T04:57:05.000Z">
 
 
 <link rel="shortcut icon" href="/assets/image/cat.jpeg">
@@ -92,9 +92,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "linux文本处理与系统管理",
-  "description": "这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。",
-  "datePublished": "2025-01-01T01:00:00.000Z",
-  "dateModified": "2026-11-20T08:30:00.000Z",
+  "description": "掌握Linux文本处理与系统管理的核心技能：vim三种模式与快捷键，sed/awk/sort/uniq的场景化用法，systemctl服务管理、crontab定时任务、系统日志，以及Shell环境变量、重定向与管道符。",
+  "datePublished": "2026-11-26T04:57:05.000Z",
+  "dateModified": "2026-11-26T04:57:05.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
   "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/" }
@@ -130,7 +130,7 @@
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-01-01
+                        2026-11-26
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -546,12 +546,12 @@
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/" >&larr; Newer Post</a>
+                    <a href="/posts/linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/mysql%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/" >Older Post &rarr;</a>
+                    <a href="/posts/ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
