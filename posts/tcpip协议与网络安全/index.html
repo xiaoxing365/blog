@@ -27,7 +27,7 @@
 
 
 <title>tcpip协议与网络安全 | 小兴365的自留地</title>
-<meta name="description" content="用寄信类比讲清OSI七层模型与TCP/IP体系，准确区分三次握手建立连接与四次挥手断开连接，拆解IP报头字段，对比TCP、UDP、ICMP、ARP、TLS协议，并介绍ARP欺骗、DHCP欺骗、DNS欺骗的原理与防范。">
+<meta name="description" content="TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHC">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="tcpip协议与网络安全 | 小兴365的自留地">
-<meta property="og:description" content="用寄信类比讲清OSI七层模型与TCP/IP体系，准确区分三次握手建立连接与四次挥手断开连接，拆解IP报头字段，对比TCP、UDP、ICMP、ARP、TLS协议，并介绍ARP欺骗、DHCP欺骗、DNS欺骗的原理与防范。">
+<meta property="og:description" content="TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHC">
 <meta property="og:url" content="https://xiaoxing365.com/posts/tcpip%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="tcpip协议与网络安全 | 小兴365的自留地">
-<meta name="twitter:description" content="用寄信类比讲清OSI七层模型与TCP/IP体系，准确区分三次握手建立连接与四次挥手断开连接，拆解IP报头字段，对比TCP、UDP、ICMP、ARP、TLS协议，并介绍ARP欺骗、DHCP欺骗、DNS欺骗的原理与防范。">
+<meta name="twitter:description" content="TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHC">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2024-12-19T11:15:02.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "tcpip协议与网络安全",
-  "description": "用寄信类比讲清OSI七层模型与TCP/IP体系，准确区分三次握手建立连接与四次挥手断开连接，拆解IP报头字段，对比TCP、UDP、ICMP、ARP、TLS协议，并介绍ARP欺骗、DHCP欺骗、DNS欺骗的原理与防范。",
+  "description": "TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHC",
   "datePublished": "2024-12-19T11:15:02.000Z",
   "dateModified": "2024-12-19T11:15:02.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

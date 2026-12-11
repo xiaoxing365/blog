@@ -27,7 +27,7 @@
 
 
 <title>mysql函数与视图 | 小兴365的自留地</title>
-<meta name="description" content="讲清 MySQL 聚合函数、窗口函数 row_number() over()、常用字符串函数以及视图的概念与管理，用&#34;函数—作用—示例&#34;速查表和可运行 SQL 帮你快速上手。">
+<meta name="description" content="从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="mysql函数与视图 | 小兴365的自留地">
-<meta property="og:description" content="讲清 MySQL 聚合函数、窗口函数 row_number() over()、常用字符串函数以及视图的概念与管理，用&#34;函数—作用—示例&#34;速查表和可运行 SQL 帮你快速上手。">
+<meta property="og:description" content="从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，">
 <meta property="og:url" content="https://xiaoxing365.com/posts/mysql%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="mysql函数与视图 | 小兴365的自留地">
-<meta name="twitter:description" content="讲清 MySQL 聚合函数、窗口函数 row_number() over()、常用字符串函数以及视图的概念与管理，用&#34;函数—作用—示例&#34;速查表和可运行 SQL 帮你快速上手。">
+<meta name="twitter:description" content="从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-02-01T12:16:44.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "mysql函数与视图",
-  "description": "讲清 MySQL 聚合函数、窗口函数 row_number() over()、常用字符串函数以及视图的概念与管理，用\"函数—作用—示例\"速查表和可运行 SQL 帮你快速上手。",
+  "description": "从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，",
   "datePublished": "2025-02-01T12:16:44.000Z",
   "dateModified": "2025-02-01T12:16:44.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

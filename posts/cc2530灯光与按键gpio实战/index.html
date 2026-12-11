@@ -27,7 +27,7 @@
 
 
 <title>cc2530灯光与按键gpio实战 | 小兴365的自留地</title>
-<meta name="description" content="从点亮 LED 到读取按键，讲透 CC2530 的 GPIO 实战：用宏定义绑定引脚，用与、或、取反等位运算配置寄存器，分清上拉下拉三态三种输入模式，并用延时二次判断实现按键防抖和取反闪烁。">
+<meta name="description" content="CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="cc2530灯光与按键gpio实战 | 小兴365的自留地">
-<meta property="og:description" content="从点亮 LED 到读取按键，讲透 CC2530 的 GPIO 实战：用宏定义绑定引脚，用与、或、取反等位运算配置寄存器，分清上拉下拉三态三种输入模式，并用延时二次判断实现按键防抖和取反闪烁。">
+<meta property="og:description" content="CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEgpio%E5%AE%9E%E6%88%98/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cc2530灯光与按键gpio实战 | 小兴365的自留地">
-<meta name="twitter:description" content="从点亮 LED 到读取按键，讲透 CC2530 的 GPIO 实战：用宏定义绑定引脚，用与、或、取反等位运算配置寄存器，分清上拉下拉三态三种输入模式，并用延时二次判断实现按键防抖和取反闪烁。">
+<meta name="twitter:description" content="CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-03-17T13:11:26.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "cc2530灯光与按键gpio实战",
-  "description": "从点亮 LED 到读取按键，讲透 CC2530 的 GPIO 实战：用宏定义绑定引脚，用与、或、取反等位运算配置寄存器，分清上拉下拉三态三种输入模式，并用延时二次判断实现按键防抖和取反闪烁。",
+  "description": "CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。",
   "datePublished": "2025-03-17T13:11:26.000Z",
   "dateModified": "2025-03-17T13:11:26.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

@@ -27,7 +27,7 @@
 
 
 <title>VS为何总要加 _CRT_SECURE_NO_WARNINGS？ | 小兴365的自留地</title>
-<meta name="description" content="_CRT_SECURE_NO_WARNINGS 是微软 MSVC/CRT 体系里的“消音开关”，用来屏蔽使用 strcpy、scanf 等老式 C 函数时触发的 C4996 弃用警告；">
+<meta name="description" content="为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="VS为何总要加 _CRT_SECURE_NO_WARNINGS？ | 小兴365的自留地">
-<meta property="og:description" content="_CRT_SECURE_NO_WARNINGS 是微软 MSVC/CRT 体系里的“消音开关”，用来屏蔽使用 strcpy、scanf 等老式 C 函数时触发的 C4996 弃用警告；">
+<meta property="og:description" content="为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当">
 <meta property="og:url" content="https://xiaoxing365.com/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="VS为何总要加 _CRT_SECURE_NO_WARNINGS？ | 小兴365的自留地">
-<meta name="twitter:description" content="_CRT_SECURE_NO_WARNINGS 是微软 MSVC/CRT 体系里的“消音开关”，用来屏蔽使用 strcpy、scanf 等老式 C 函数时触发的 C4996 弃用警告；">
+<meta name="twitter:description" content="为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2026-12-01T13:50:50.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "VS为何总要加 _CRT_SECURE_NO_WARNINGS？",
-  "description": "_CRT_SECURE_NO_WARNINGS 是微软 MSVC/CRT 体系里的“消音开关”，用来屏蔽使用 strcpy、scanf 等老式 C 函数时触发的 C4996 弃用警告；",
+  "description": "为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当",
   "datePublished": "2026-12-01T13:50:50.000Z",
   "dateModified": "2026-12-01T13:50:50.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

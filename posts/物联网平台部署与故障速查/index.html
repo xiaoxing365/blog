@@ -27,7 +27,7 @@
 
 
 <title>物联网平台部署与故障速查 | 小兴365的自留地</title>
-<meta name="description" content="汇总新零售门店与智能工厂的部署流程、SQL Server 与 IIS 配置、云平台接入参数、摄像头 RTSP 设置，以及连接错误 53 等高频故障的定位步骤，并梳理 LoRa、LPWAN、网关连接器与串口波特率要点。">
+<meta name="description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="物联网平台部署与故障速查 | 小兴365的自留地">
-<meta property="og:description" content="汇总新零售门店与智能工厂的部署流程、SQL Server 与 IIS 配置、云平台接入参数、摄像头 RTSP 设置，以及连接错误 53 等高频故障的定位步骤，并梳理 LoRa、LPWAN、网关连接器与串口波特率要点。">
+<meta property="og:description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 <meta property="og:url" content="https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="物联网平台部署与故障速查 | 小兴365的自留地">
-<meta name="twitter:description" content="汇总新零售门店与智能工厂的部署流程、SQL Server 与 IIS 配置、云平台接入参数、摄像头 RTSP 设置，以及连接错误 53 等高频故障的定位步骤，并梳理 LoRa、LPWAN、网关连接器与串口波特率要点。">
+<meta name="twitter:description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-04-29T14:21:08.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "物联网平台部署与故障速查",
-  "description": "汇总新零售门店与智能工厂的部署流程、SQL Server 与 IIS 配置、云平台接入参数、摄像头 RTSP 设置，以及连接错误 53 等高频故障的定位步骤，并梳理 LoRa、LPWAN、网关连接器与串口波特率要点。",
+  "description": "物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；",
   "datePublished": "2025-04-29T14:21:08.000Z",
   "dateModified": "2025-04-29T14:21:08.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

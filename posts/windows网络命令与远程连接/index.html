@@ -27,7 +27,7 @@
 
 
 <title>windows网络命令与远程连接 | 小兴365的自留地</title>
-<meta name="description" content="从端口概念入手，系统整理Windows高频网络命令ipconfig、netstat、netsh、nslookup、route、nbtstat的用法，再讲组策略基础配置、scp远程传文件与SSH密钥登录，最后针对port22 refused等常见故障给出排查思路，并补充路由器WAN/LAN/DHCP基">
+<meta name="description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_co">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="windows网络命令与远程连接 | 小兴365的自留地">
-<meta property="og:description" content="从端口概念入手，系统整理Windows高频网络命令ipconfig、netstat、netsh、nslookup、route、nbtstat的用法，再讲组策略基础配置、scp远程传文件与SSH密钥登录，最后针对port22 refused等常见故障给出排查思路，并补充路由器WAN/LAN/DHCP基">
+<meta property="og:description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_co">
 <meta property="og:url" content="https://xiaoxing365.com/posts/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="windows网络命令与远程连接 | 小兴365的自留地">
-<meta name="twitter:description" content="从端口概念入手，系统整理Windows高频网络命令ipconfig、netstat、netsh、nslookup、route、nbtstat的用法，再讲组策略基础配置、scp远程传文件与SSH密钥登录，最后针对port22 refused等常见故障给出排查思路，并补充路由器WAN/LAN/DHCP基">
+<meta name="twitter:description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_co">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2024-12-05T12:52:48.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "windows网络命令与远程连接",
-  "description": "从端口概念入手，系统整理Windows高频网络命令ipconfig、netstat、netsh、nslookup、route、nbtstat的用法，再讲组策略基础配置、scp远程传文件与SSH密钥登录，最后针对port22 refused等常见故障给出排查思路，并补充路由器WAN/LAN/DHCP基",
+  "description": "Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_co",
   "datePublished": "2024-12-05T12:52:48.000Z",
   "dateModified": "2024-12-05T12:52:48.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

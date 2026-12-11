@@ -24,7 +24,7 @@
     <id>https://xiaoxing365.com/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/</id>
     <link href="https://xiaoxing365.com/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/"/>
     <published>2026-12-05T08:56:38.000Z</published>
-    <summary>netlify与supabase部署umami网站分析器</summary>
+    <summary>umami 官方免费版只能绑一个站点，本站在用、工具站也想用，于是改成自建：Netlify 托管前端、Supabase 提供免费 Postgres，从建库、导入表结构、配环境变量到部署上线，踩到的坑都记了一遍。</summary>
     <title>在netlify和supabase中部署umami</title>
     <updated>2026-12-05T08:56:38.000Z</updated>
   </entry>

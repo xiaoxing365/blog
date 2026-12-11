@@ -27,7 +27,7 @@
 
 
 <title>cc2530定时器与定时器中断 | 小兴365的自留地</title>
-<meta name="description" content="讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。">
+<meta name="description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="cc2530定时器与定时器中断 | 小兴365的自留地">
-<meta property="og:description" content="讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。">
+<meta property="og:description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cc2530定时器与定时器中断 | 小兴365的自留地">
-<meta name="twitter:description" content="讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。">
+<meta name="twitter:description" content="定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-04-01T14:47:40.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "cc2530定时器与定时器中断",
-  "description": "讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。",
+  "description": "定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。",
   "datePublished": "2025-04-01T14:47:40.000Z",
   "dateModified": "2025-04-01T14:47:40.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

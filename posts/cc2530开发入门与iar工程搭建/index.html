@@ -27,7 +27,7 @@
 
 
 <title>cc2530开发入门与iar工程搭建 | 小兴365的自留地</title>
-<meta name="description" content="从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。">
+<meta name="description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、e">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="cc2530开发入门与iar工程搭建 | 小兴365的自留地">
-<meta property="og:description" content="从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。">
+<meta property="og:description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、e">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cc2530开发入门与iar工程搭建 | 小兴365的自留地">
-<meta name="twitter:description" content="从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。">
+<meta name="twitter:description" content="CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、e">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-03-08T15:14:19.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "cc2530开发入门与iar工程搭建",
-  "description": "从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。",
+  "description": "CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、e",
   "datePublished": "2025-03-08T15:14:19.000Z",
   "dateModified": "2025-03-08T15:14:19.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

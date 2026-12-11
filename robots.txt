@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /404.html
+Disallow: /baidu_verify_codeva-x3dYuJGaKk.html
+Disallow: /05c20da85a7c49b5a513ffe615d40441.txt
+Disallow: /6ecc18ecc7bc7e3dd2ee7d931965240e.txt
+Disallow: /ads.txt
+Disallow: /bkh-verify-c6f099fe9baedd17841ec1030a5003d0.txt
 
 Sitemap: https://xiaoxing365.com/sitemap.xml

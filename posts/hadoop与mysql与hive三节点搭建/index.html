@@ -27,7 +27,7 @@
 
 
 <title>hadoop与mysql与hive三节点搭建 | 小兴365的自留地</title>
-<meta name="description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
+<meta name="description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="hadoop与mysql与hive三节点搭建 | 小兴365的自留地">
-<meta property="og:description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
+<meta property="og:description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8">
 <meta property="og:url" content="https://xiaoxing365.com/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="hadoop与mysql与hive三节点搭建 | 小兴365的自留地">
-<meta name="twitter:description" content="记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。">
+<meta name="twitter:description" content="Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-02-16T13:23:58.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "hadoop与mysql与hive三节点搭建",
-  "description": "记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。",
+  "description": "Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8",
   "datePublished": "2025-02-16T13:23:58.000Z",
   "dateModified": "2025-02-16T13:23:58.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

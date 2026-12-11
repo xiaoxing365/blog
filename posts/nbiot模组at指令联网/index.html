@@ -27,7 +27,7 @@
 
 
 <title>nbiot模组at指令联网 | 小兴365的自留地</title>
-<meta name="description" content="完整梳理 NB-IoT 模组通过 AT 指令联网拨号的全流程，按基础查询、网络注册、数据收发三个阶段拆解每条指令的作用与预期响应，并附上三大运营商 APN 对照和常见厂商指令差异，帮助读者快速打通模组到云端的链路。">
+<meta name="description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="nbiot模组at指令联网 | 小兴365的自留地">
-<meta property="og:description" content="完整梳理 NB-IoT 模组通过 AT 指令联网拨号的全流程，按基础查询、网络注册、数据收发三个阶段拆解每条指令的作用与预期响应，并附上三大运营商 APN 对照和常见厂商指令差异，帮助读者快速打通模组到云端的链路。">
+<meta property="og:description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、">
 <meta property="og:url" content="https://xiaoxing365.com/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="nbiot模组at指令联网 | 小兴365的自留地">
-<meta name="twitter:description" content="完整梳理 NB-IoT 模组通过 AT 指令联网拨号的全流程，按基础查询、网络注册、数据收发三个阶段拆解每条指令的作用与预期响应，并附上三大运营商 APN 对照和常见厂商指令差异，帮助读者快速打通模组到云端的链路。">
+<meta name="twitter:description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-04-15T13:38:54.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "nbiot模组at指令联网",
-  "description": "完整梳理 NB-IoT 模组通过 AT 指令联网拨号的全流程，按基础查询、网络注册、数据收发三个阶段拆解每条指令的作用与预期响应，并附上三大运营商 APN 对照和常见厂商指令差异，帮助读者快速打通模组到云端的链路。",
+  "description": "NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、",
   "datePublished": "2025-04-15T13:38:54.000Z",
   "dateModified": "2025-04-15T13:38:54.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

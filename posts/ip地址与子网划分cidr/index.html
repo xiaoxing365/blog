@@ -27,7 +27,7 @@
 
 
 <title>ip地址与子网划分cidr | 小兴365的自留地</title>
-<meta name="description" content="从二进制换算讲起，循序渐进拆解IPv4地址构成、A/B/C三类地址与私网地址、子网掩码和CIDR斜杠表示法，并用/24、/26实例演示网络号、广播号与可用IP的计算，最后通过VLSM练习巩固子网划分思路。">
+<meta name="description" content="IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="ip地址与子网划分cidr | 小兴365的自留地">
-<meta property="og:description" content="从二进制换算讲起，循序渐进拆解IPv4地址构成、A/B/C三类地址与私网地址、子网掩码和CIDR斜杠表示法，并用/24、/26实例演示网络号、广播号与可用IP的计算，最后通过VLSM练习巩固子网划分思路。">
+<meta property="og:description" content="IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回">
 <meta property="og:url" content="https://xiaoxing365.com/posts/ip%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86cidr/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ip地址与子网划分cidr | 小兴365的自留地">
-<meta name="twitter:description" content="从二进制换算讲起，循序渐进拆解IPv4地址构成、A/B/C三类地址与私网地址、子网掩码和CIDR斜杠表示法，并用/24、/26实例演示网络号、广播号与可用IP的计算，最后通过VLSM练习巩固子网划分思路。">
+<meta name="twitter:description" content="IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2024-12-14T13:44:55.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "ip地址与子网划分cidr",
-  "description": "从二进制换算讲起，循序渐进拆解IPv4地址构成、A/B/C三类地址与私网地址、子网掩码和CIDR斜杠表示法，并用/24、/26实例演示网络号、广播号与可用IP的计算，最后通过VLSM练习巩固子网划分思路。",
+  "description": "IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回",
   "datePublished": "2024-12-14T13:44:55.000Z",
   "dateModified": "2024-12-14T13:44:55.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

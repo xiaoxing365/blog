@@ -27,7 +27,7 @@
 
 
 <title>cc2530串口通信与寄存器速查 | 小兴365的自留地</title>
-<meta name="description" content="讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。">
+<meta name="description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="cc2530串口通信与寄存器速查 | 小兴365的自留地">
-<meta property="og:description" content="讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。">
+<meta property="og:description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的">
 <meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cc2530串口通信与寄存器速查 | 小兴365的自留地">
-<meta name="twitter:description" content="讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。">
+<meta name="twitter:description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2025-04-07T11:29:47.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "cc2530串口通信与寄存器速查",
-  "description": "讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。",
+  "description": "CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的",
   "datePublished": "2025-04-07T11:29:47.000Z",
   "dateModified": "2025-04-07T11:29:47.000Z",
   "author": { "@type": "Person", "name": "小兴365" },

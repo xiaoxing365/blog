@@ -27,7 +27,7 @@
 
 
 <title>linux文件系统与权限 | 小兴365的自留地</title>
-<meta name="description" content="系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。">
+<meta name="description" content="想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="linux文件系统与权限 | 小兴365的自留地">
-<meta property="og:description" content="系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。">
+<meta property="og:description" content="想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、">
 <meta property="og:url" content="https://xiaoxing365.com/posts/linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="linux文件系统与权限 | 小兴365的自留地">
-<meta name="twitter:description" content="系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。">
+<meta name="twitter:description" content="想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -60,8 +60,9 @@
 <meta property="article:modified_time" content="2024-11-16T14:18:27.000Z">
 
 
-<link rel="shortcut icon" href="/assets/image/cat.jpeg">
-<link rel="apple-touch-icon" href="/assets/image/cat.jpeg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
 
 
 <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
@@ -120,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "linux文件系统与权限",
-  "description": "系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。",
+  "description": "想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、",
   "datePublished": "2024-11-16T14:18:27.000Z",
   "dateModified": "2024-11-16T14:18:27.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
