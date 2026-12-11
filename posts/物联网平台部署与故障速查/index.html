@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>物联网平台部署与故障速查 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -153,6 +172,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -163,18 +183,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -189,10 +243,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -243,32 +307,30 @@
 <td>串口名称必须固定到同一个 USB 口，不得中途更换</td>
 </tr>
 </tbody></table>
-<blockquote>
-<p>说明：原文涉及的软件目录位于实训平台安装包下，例如 <code>NLE-ENC1000物联网技术应用实训平台V1.0\03_软件安装包\...</code>，按实际安装路径替换即可。</p>
-</blockquote>
+<p>上面的CF是<a href="https://baike.baidu.com/item/Cloudflare/17359757" target="_blank" rel="noopener external nofollow noreferrer">CloudFlare</a>的简写</p>
 <h3 id="新零售门店部署清单"><a href="#新零售门店部署清单" class="headerlink" title="新零售门店部署清单"></a>新零售门店部署清单</h3><p>新零售门店由本地客户端、数据库、IIS 站点和移动端 APP 四部分组成，按顺序配置即可。</p>
 <table>
 <thead>
 <tr>
 <th>步骤</th>
 <th>操作要点</th>
-<th>关键配置值</th>
+<th>配置值</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>1. 安装客户端</td>
-<td>安装包位于 <code>03_PC客户端软件\01_新零售门店</code></td>
+<td>安装包一般在 <code>03_PC客户端软件\01_新零售门店</code></td>
 <td>安装完成后进入软件目录</td>
 </tr>
 <tr>
 <td>2. 修改 config</td>
 <td>把 IP 改为本机 IP，确认数据库名与密码</td>
-<td>用户名 sa，密码 123456</td>
+<td></td>
 </tr>
 <tr>
 <td>3. 附加数据库</td>
-<td>SQL Server Manager 中若无数据库，从 <code>01_数据库\01_新零售门店\NLE_Supermarket_V1.0.0</code> 附加</td>
-<td>先确认 sa 账号可登录</td>
+<td>SQL Server Manager 中若无数据库，从 <code>01_数据库\01_新零售门店\NLE_Supermarket</code> 附加</td>
+<td>一般来说账号是sa，除非你在上面的config里面改过，当然也不建议改用户名和密码，否则接下来的一系列软件都要改，超麻烦</td>
 </tr>
 <tr>
 <td>4. 客户端配置</td>
@@ -278,11 +340,11 @@
 <tr>
 <td>5. IIS 部署</td>
 <td>打开 IIS 管理器添加站点，IP 为本机 IP，端口按实训要求填写，点右侧”启动”</td>
-<td>初次打开较慢</td>
+<td>初次打开一般来说是比较慢的</td>
 </tr>
 <tr>
 <td>6. 网页登录</td>
-<td>浏览器打开站点，账号 admin、密码 admin，进入总部</td>
+<td>浏览器打开站点，账号 admin、密码 admin，进入网页版总部，当然他没有程序版</td>
 <td>务必点击浏览器”保存密码”</td>
 </tr>
 <tr>
@@ -314,7 +376,7 @@
 <thead>
 <tr>
 <th>参数</th>
-<th>固定值 &#x2F; 说明</th>
+<th>固定值</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -331,14 +393,14 @@
 </tr>
 <tr>
 <td>IP 获取方式</td>
-<td>用 Search Tool 工具查询实际地址</td>
+<td>用 Search Tool 工具查IP地址</td>
 </tr>
 <tr>
 <td>添加网关时类型</td>
-<td>选择 IPC，不是 Camera，端口 554</td>
+<td>选择 IPC，注意不是 Camera，端口 554</td>
 </tr>
 </tbody></table>
-<h3 id="智能工厂部署差异"><a href="#智能工厂部署差异" class="headerlink" title="智能工厂部署差异"></a>智能工厂部署差异</h3><p>智能工厂没有 IIS 服务器，因此不需要发布站点，只需附加对应数据库并调好串口链路。</p>
+<h3 id="智能工厂部署差异"><a href="#智能工厂部署差异" class="headerlink" title="智能工厂部署差异"></a>智能工厂部署差异</h3><p>智能工厂不使用 IIS 服务器，因此不需要发布站点，只需附加对应数据库并调好串口和IP。</p>
 <table>
 <thead>
 <tr>
@@ -371,7 +433,7 @@
 <td>转速 &#x2F; 浓度范围按实训要求填写，摄像头 RTSP 参数 11、端口 554、账号密码默认 admin</td>
 </tr>
 </tbody></table>
-<p>双刀双掷开关的方向决定控制权归属，排障时经常用得上。</p>
+<p>注意一下双刀双掷开关的方向，以前总是因为这个翻车</p>
 <table>
 <thead>
 <tr>
@@ -509,7 +571,7 @@
 <td>未接入网络，重新检查烧写与组网参数</td>
 </tr>
 </tbody></table>
-<h3 id="网络排查常用命令"><a href="#网络排查常用命令" class="headerlink" title="网络排查常用命令"></a>网络排查常用命令</h3><p>下列命令在 CMD 中直接执行，适合定位 DNS、端口与连通性问题。</p>
+<h3 id="网络排查常用命令"><a href="#网络排查常用命令" class="headerlink" title="网络排查常用命令"></a>网络排查常用命令</h3><p>下列命令在（Win+R） CMD 中直接执行，适合定位 DNS、端口与连通性问题。<br>再提一遍，不要再问我win健和R键在哪里了！</p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ipconfig</span> /displaydns          # 查看本地 DNS 缓存内容</span><br><span class="line">nslookup -d 域名              # 连接 DNS 服务器查询域名信息</span><br><span class="line">netstat                       # 显示协议统计与当前 TCP/IP 连接</span><br><span class="line">route                         # 操作网络路由表</span><br><span class="line"><span class="built_in">ping</span> 目标地址                 # 测试网络连通性</span><br><span class="line">mstsc                         # 远程桌面连接，默认端口 <span class="number">3389</span></span><br><span class="line">tasklist                      # 查看当前运行的进程列表</span><br><span class="line"><span class="built_in">taskkill</span> /PID 进程号 /F       # 按 PID 终止进程</span><br></pre></td></tr></table></figure>
 
 <h2 id="术语速查"><a href="#术语速查" class="headerlink" title="术语速查"></a>术语速查</h2><h3 id="LoRa-与-LPWAN"><a href="#LoRa-与-LPWAN" class="headerlink" title="LoRa 与 LPWAN"></a>LoRa 与 LPWAN</h3><table>
@@ -521,7 +583,7 @@
 </thead>
 <tbody><tr>
 <td>LoRa</td>
-<td>基于 Sub-GHz 频段，低功耗远距离通信，可用电池或能量采集供电，信号对建筑穿透性强</td>
+<td>基于 Sub-GHz 频段，一种低功耗且远距离的通信装置，可使用电池或能量采集供电，信号对建筑穿透性比较强</td>
 </tr>
 <tr>
 <td>LoRa 模块参数</td>
@@ -565,7 +627,7 @@
 <td>连接网关与传感器网络，数量按需配置</td>
 </tr>
 </tbody></table>
-<p>连接器分两大类，选型时按设备接入方式判断。</p>
+<p>连接器分两大类，选型时自己按照设备接入方式判断该用哪种。</p>
 <table>
 <thead>
 <tr>
@@ -592,11 +654,11 @@
 <thead>
 <tr>
 <th>分类</th>
-<th>常见取值</th>
+<th>取值</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>标准波特率</td>
+<td>一般常见的标准波特率</td>
 <td>2400、4800、9600、19200、38400、57600、115200</td>
 </tr>
 <tr>
@@ -608,7 +670,7 @@
 <td>按需自行设置，适合特殊应用场景</td>
 </tr>
 <tr>
-<td>高波特率</td>
+<td>一般用不着的高波特率</td>
 <td>230400、460800、921600，适合高速数据传输</td>
 </tr>
 </tbody></table>

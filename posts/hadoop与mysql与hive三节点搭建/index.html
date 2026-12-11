@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>hadoop与mysql与hive三节点搭建 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -150,6 +169,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -160,18 +180,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -186,10 +240,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -286,10 +350,12 @@
 
 <h3 id="hdfs-site-xml：NameNode-与数据目录"><a href="#hdfs-site-xml：NameNode-与数据目录" class="headerlink" title="hdfs-site.xml：NameNode 与数据目录"></a>hdfs-site.xml：NameNode 与数据目录</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">configuration</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>dfs.namenode.name.dir<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>/opt/module/hadoop/data/name<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>dfs.namenode.secondary.http-address<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>slave2:9868<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>dfs.datanode.data.dir<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>/opt/module/hadoop/data/data<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">configuration</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
-<h3 id="yarn-site-xml：资源管理器位置"><a href="#yarn-site-xml：资源管理器位置" class="headerlink" title="yarn-site.xml：资源管理器位置"></a>yarn-site.xml：资源管理器位置</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">configuration</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>yarn.resourcemanager.hostname<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>slave1<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">configuration</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="yarn-site-xml：资源管理器位置与-shuffle-服务"><a href="#yarn-site-xml：资源管理器位置与-shuffle-服务" class="headerlink" title="yarn-site.xml：资源管理器位置与 shuffle 服务"></a>yarn-site.xml：资源管理器位置与 shuffle 服务</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">configuration</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>yarn.resourcemanager.hostname<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>slave1<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>yarn.nodemanager.aux-services<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>mapreduce_shuffle<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>yarn.nodemanager.aux-services.mapreduce_shuffle.class<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>org.apache.hadoop.mapred.ShuffleHandler<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">configuration</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
-<h3 id="mapred-site-xml：计算框架"><a href="#mapred-site-xml：计算框架" class="headerlink" title="mapred-site.xml：计算框架"></a>mapred-site.xml：计算框架</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">configuration</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>mapreduce.framework.name<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>yarn<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">configuration</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p><code>yarn.nodemanager.aux-services</code> 这一项看着不起眼，缺了它 Hadoop 本身能正常启动、<code>jps</code> 也一切正常，但一提交 MapReduce 作业就卡在 map 阶段不动，日志里是 shuffle 连接失败——因为 NodeManager 没有对外提供 shuffle 服务。它是”能起但干不了活”的典型。</p>
+<h3 id="mapred-site-xml：计算框架"><a href="#mapred-site-xml：计算框架" class="headerlink" title="mapred-site.xml：计算框架"></a>mapred-site.xml：计算框架</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">configuration</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>mapreduce.framework.name<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>yarn<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="comment">&lt;!-- Hadoop 3.x 需要显式告诉容器 HADOOP_MAPRED_HOME 在哪 --&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>yarn.app.mapreduce.am.env<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>HADOOP_MAPRED_HOME=/opt/module/hadoop<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>mapreduce.map.env<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>HADOOP_MAPRED_HOME=/opt/module/hadoop<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">property</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">name</span>&gt;</span>mapreduce.reduce.env<span class="tag">&lt;/<span class="name">name</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">value</span>&gt;</span>HADOOP_MAPRED_HOME=/opt/module/hadoop<span class="tag">&lt;/<span class="name">value</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">property</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">configuration</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
+<p>后面那三行在 Hadoop 2.x 里可以不写，3.x 不写就会在作业启动时报 <code>Could not find or load main class org.apache.hadoop.mapreduce.v2.app.MRAppMaster</code>——容器里找不到 MapReduce 的 jar，跟内存、跟权限都没关系。</p>
 <h3 id="hadoop-env-sh-与-workers"><a href="#hadoop-env-sh-与-workers" class="headerlink" title="hadoop-env.sh 与 workers"></a>hadoop-env.sh 与 workers</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># hadoop-env.sh 末尾指定 JDK 路径</span></span><br><span class="line"><span class="built_in">export</span> JAVA_HOME=/opt/module/jdk</span><br><span class="line"></span><br><span class="line"><span class="comment"># workers 文件（每行一个从节点主机名）</span></span><br><span class="line">master</span><br><span class="line">slave1</span><br><span class="line">slave2</span><br></pre></td></tr></table></figure>
 
 <p>配置完成后，把整个 Hadoop 目录同步到两个从节点：</p>
@@ -377,6 +443,9 @@
 </tbody></table>
 <p>然后准备 <code>hive-env.sh</code>：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cp</span> hive-env.sh.template hive-env.sh</span><br><span class="line">vim hive-env.sh</span><br><span class="line"><span class="comment"># 加入以下环境变量</span></span><br><span class="line"><span class="built_in">export</span> JAVA_HOME=/opt/module/jdk</span><br><span class="line"><span class="built_in">export</span> MYSQL_HOME=/usr/local/mysql</span><br><span class="line"><span class="built_in">export</span> HIVE_AUX_JARS_PATH=/opt/module/hive/lib</span><br><span class="line"><span class="built_in">export</span> HIVE_CONF_DIR=/opt/module/hive/conf</span><br><span class="line"><span class="built_in">export</span> HADOOP_HOME=/opt/module/hadoop</span><br></pre></td></tr></table></figure>
+
+<p>初始化元数据库之前还有一步不能漏：Hive 自己不带 MySQL 驱动，得把 jar 包放进 <code>hive/lib</code>，否则 <code>schematool</code> 会直接报 <code>java.lang.ClassNotFoundException: com.mysql.cj.jdbc.Driver</code>。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /opt/module/hive/lib</span><br><span class="line"><span class="comment"># 把驱动包拷进来，版本与你 hive-site.xml 里写的 Driver 对应</span></span><br><span class="line"><span class="comment"># 5.1.x 驱动对应 com.mysql.jdbc.Driver，8.x 驱动对应 com.mysql.cj.jdbc.Driver</span></span><br><span class="line"><span class="built_in">cp</span> /opt/software/mysql-connector-java-&lt;版本号&gt;.jar /opt/module/hive/lib/</span><br><span class="line"><span class="built_in">ls</span> | grep mysql-connector                       <span class="comment"># 确认已经在 lib 里</span></span><br></pre></td></tr></table></figure>
 
 <p>最后初始化元数据库：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">schematool --initSchema --dbType mysql --verbose</span><br></pre></td></tr></table></figure>

@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>cc2530中断系统与外部中断 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -156,6 +175,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -166,18 +186,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -192,10 +246,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -212,8 +276,9 @@
                 post-container
             ">
 
-            <p>想象你正在看书，手机突然响了。你可以每读一页就抬头看一眼手机有没有消息——这叫轮询；也可以把手机调成响铃模式，来电话时它主动提醒你，你放下书去接，接完再回来接着看——这叫中断。CC2530 处理外部事件时，用的就是后一种思路：平时主程序按自己的节奏运行，一旦按键按下、数据到达或者定时时间到，硬件就”打断”它，让它先处理紧急事件，处理完再回来。</p>
-<h2 id="轮询与中断：两种方式谁更省心"><a href="#轮询与中断：两种方式谁更省心" class="headerlink" title="轮询与中断：两种方式谁更省心"></a>轮询与中断：两种方式谁更省心</h2><p>轮询的方式是主程序反复查询某个标志位，看看事件发生了没有。写法简单，但 CPU 得一直盯着，哪怕事件半天不发生也不能歇着，大量时间浪费在”查看”上。中断则相反：事件发生时由硬件自动置位标志并通知 CPU，CPU 暂停当前工作，跳到一段专门的函数去处理，处理完再回到原来的位置继续。</p>
+            <p>这个实验前后花了两个多小时：写代码 26 分钟，剩下一个半小时都在研究这些东西。所以标题里「中断系统」四个字听着唬人，说白了就一句话——教开发板遇上意外该怎么办。</p>
+<p>先分清两件事。内核和外设打交道只有两条路：轮询和中断。轮询就是一个一个问，你按了没？你按了没？问到自己都烦；中断是不问，你按下去它自己喊人。CC2530 走的是后一条：主程序照常跑自己的，按键一按下，硬件把 CPU 拽过来先处理这件事，处理完再放它回去接着跑。</p>
+<h2 id="轮询是挨个问，中断是它喊你"><a href="#轮询是挨个问，中断是它喊你" class="headerlink" title="轮询是挨个问，中断是它喊你"></a>轮询是挨个问，中断是它喊你</h2><p>轮询的写法很朴素，主循环里反复读某个标志位，看事件来了没有。好写，但 CPU 得一直盯着，事件半天不出现也不能歇，时间全花在「看一眼」上。中断反过来：事情发生了，硬件置标志、通知 CPU，CPU 停下正在做的事，跳到一段专门的函数里处理，完事原路返回。</p>
 <table>
 <thead>
 <tr>
@@ -243,8 +308,9 @@
 <td>按键、通信、定时等实时性要求高的场合</td>
 </tr>
 </tbody></table>
-<p>对电池供电的物联网节点来说，中断还有个额外好处：CPU 可以在没事件时进入低功耗模式，靠中断唤醒，从而大幅延长续航。</p>
-<h2 id="中断向量与中断服务函数"><a href="#中断向量与中断服务函数" class="headerlink" title="中断向量与中断服务函数"></a>中断向量与中断服务函数</h2><p>CC2530 一共有 18 个中断源。每个中断源对应一个固定的入口地址，称为<strong>中断向量</strong>（也叫中断指针）。当某个中断被响应时，CPU 会自动跳到这个地址去执行相应的处理代码。这些向量名和地址都定义在 ioCC2530.h 头文件里，常用的一部分如下：</p>
+<p>对靠电池活着的物联网节点，中断还有一个实在的好处：没事件的时候 CPU 可以睡下去，等中断把它叫醒，续航能拉长一大截。</p>
+<h2 id="中断向量：18-个写死的入口地址"><a href="#中断向量：18-个写死的入口地址" class="headerlink" title="中断向量：18 个写死的入口地址"></a>中断向量：18 个写死的入口地址</h2><p>CC2530 一共有 18 个中断源，每个对应一个固定的入口地址，这个地址就叫中断向量，也有人叫它中断指针。中断一被响应，CPU 直接跳到那个地址去执行代码，中间没有商量的余地。</p>
+<p>名字和地址都定义在 <code>ioCC2530.h</code> 里，翻到 Interrupt Vectors 那一段就能看见，全是英文的，常用的一部分我列在下面：</p>
 <table>
 <thead>
 <tr>
@@ -304,12 +370,13 @@
 <td>看门狗定时器模式溢出</td>
 </tr>
 </tbody></table>
-<p>向量号（也就是入口地址）越小，优先级越高；每个向量名对应一个固定的内存位置。实际编程时我们只管写向量名，不用手写十六进制地址。</p>
-<p>中断服务函数（ISR）和普通函数不同，它有固定的书写格式：</p>
+<p>向量号越小优先级越高。优先级这词听着玄，其实就是排队谁先上，和搜索引擎先抓权重高的页面一个道理。入口地址是烧死在内存里的，改不了。</p>
+<p>实际写代码的时候这两样基本用不上——写向量名就够了。真去写 <code>#pragma vector = 0x6B</code> 也能编过，但没人这么干，过两天自己都不认识那个数字是什么。</p>
+<p>中断服务函数和普通函数长得不一样，格式是定死的：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">pragma</span> vector = P1INT_VECTOR      <span class="comment">/* 指定这个函数对应哪个中断向量 */</span></span></span><br><span class="line">__interrupt <span class="type">void</span> <span class="title function_">P1_ISR</span><span class="params">(<span class="type">void</span>)</span>      <span class="comment">/* interrupt 关键字声明这是中断服务函数 */</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">/* 中断发生后要执行的处理代码 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>这里有三个硬性要求：一是用 <code>#pragma vector</code> 指定向量，等号后面写向量名；二是用 <code>__interrupt</code> 修饰函数，告诉编译器这是中断服务函数；三是这个函数<strong>不能带参数，也不能有返回值</strong>，并且不需要在主程序里主动调用——它由硬件自动触发。</p>
-<h2 id="外部中断涉及的寄存器"><a href="#外部中断涉及的寄存器" class="headerlink" title="外部中断涉及的寄存器"></a>外部中断涉及的寄存器</h2><p>CC2530 的 P0、P1、P2 每个引脚都具备外部中断输入能力，但要真正用起来，需要好几组寄存器配合。它们可以分成”使能””触发方式””标志”三类：</p>
+<p>三条硬要求：<code>#pragma vector</code> 指名向量，等号后面写向量名；<code>__interrupt</code> 声明这是中断函数；函数不能带参数、不能有返回值。还有一点容易忘——它不需要你在 main 里调用，硬件自己会调。</p>
+<h2 id="要用外部中断，先摆平这几个寄存器"><a href="#要用外部中断，先摆平这几个寄存器" class="headerlink" title="要用外部中断，先摆平这几个寄存器"></a>要用外部中断，先摆平这几个寄存器</h2><p>P0、P1、P2 每个引脚都能做外部中断输入，但要用起来得配一串寄存器。它们大致分三类：管使能的、管触发方式的、管标志的。</p>
 <table>
 <thead>
 <tr>
@@ -354,24 +421,27 @@
 <td>相当于整个中断系统的总开关，<code>EA = 1</code> 打开</td>
 </tr>
 </tbody></table>
-<p>外部中断的触发方式分两种：<strong>上升沿</strong>指信号从低电平跳到高电平的瞬间，例如按键松开时；<strong>下降沿</strong>指信号从高电平跳到低电平的瞬间，例如按键按下时。PICTL 负责选择这个边沿，其中第 0 位控制 P0 端口，第 1 位控制 P1 端口的低四位（P1_0 到 P1_3），第 2 位控制 P1 端口的高四位（P1_4 到 P1_7），第 3 位控制 P2 端口。统一规定 0 表示上升沿，1 表示下降沿。</p>
-<p>明白了这些寄存器，外部中断信号从产生到被响应的完整链路就可以用下面的顺序描述：</p>
+<p>这一堆里最容易漏的是两个使能：端口的 P1IE 和引脚的 P1IEN。少配任何一个，按破手指都不会有反应，而且不报错，很难看出问题出在哪。</p>
+<p>触发方式只有两种。<strong>上升沿</strong>是信号从低跳到高的那一瞬，按键松开时常见；<strong>下降沿</strong>是从高跳到低，按键按下时常见。选哪个由 PICTL 决定：第 0 位管 P0，第 1 位管 P1 的低四位（P1_0 到 P1_3），第 2 位管 P1 的高四位（P1_4 到 P1_7），第 3 位管 P2。写 0 是上升沿，写 1 是下降沿。</p>
+<p>这些寄存器摆明白了，一个外部中断从发生到被处理的全过程就清楚了：</p>
 <ol>
-<li>引脚上出现上升沿或下降沿信号；</li>
-<li>硬件拿这个信号和 PICTL 中设定的触发沿比对，一致才继续；</li>
-<li>对应引脚在 PxIFG 中的标志位被自动置 1；</li>
-<li>信号经过 PxIEN 筛选，确认这个引脚确实开了中断；</li>
-<li>以上条件都满足后，端口标志 PxIF 被置 1，向 CPU 提出中断请求；</li>
-<li>CPU 响应中断，根据中断向量找到服务函数；</li>
-<li>服务函数查询 PxIFG，判断到底是哪个引脚触发的，然后执行对应处理。</li>
+<li>引脚上出现上升沿或下降沿；</li>
+<li>硬件拿这个信号和 PICTL 里设的边沿比对，一致才继续；</li>
+<li>对应引脚在 PxIFG 中的标志位自动置 1；</li>
+<li>信号再过 PxIEN 这一道筛子，确认这个引脚确实开了中断；</li>
+<li>条件都满足，端口标志 PxIF 置 1，向 CPU 提出请求；</li>
+<li>CPU 响应，顺着中断向量找到服务函数；</li>
+<li>服务函数查 PxIFG，看看到底是哪个引脚动的手，再分别处理。</li>
 </ol>
-<h2 id="标志位清除顺序：先-PxIFG，再-PxIF"><a href="#标志位清除顺序：先-PxIFG，再-PxIF" class="headerlink" title="标志位清除顺序：先 PxIFG，再 PxIF"></a>标志位清除顺序：先 PxIFG，再 PxIF</h2><p>这是外部中断里最容易出错、后果又最明显的一个细节。中断标志必须<strong>在中断服务函数里手动清除</strong>，否则 CPU 看到标志一直有效，就会反复进入中断，程序看起来像”卡死”了一样。</p>
-<p>清除时还有严格的先后要求：<strong>先清引脚标志 PxIFG，再清端口标志 PxIF</strong>。原因在于 PxIF 是端口级的汇总标志，只要 PxIFG 里还有任何一个引脚标志没清掉，硬件就认为该端口仍有未处理的中断，会重新把 PxIF 置起来。如果反过来先清 PxIF，等于白清一次，程序照样会反复进中断。记住一句话：<strong>先细后粗，先引脚后端口</strong>。</p>
-<h2 id="完整外部中断例程"><a href="#完整外部中断例程" class="headerlink" title="完整外部中断例程"></a>完整外部中断例程</h2><p>这次换个思路。上一章是主程序死盯着按键看，这回把 P1_2 交给中断：按键不按，CPU 该干嘛干嘛；真按下去，硬件替你叫一声，再去翻转 LED 的状态。</p>
+<h2 id="最容易翻车的地方：先清-PxIFG，再清-PxIF"><a href="#最容易翻车的地方：先清-PxIFG，再清-PxIF" class="headerlink" title="最容易翻车的地方：先清 PxIFG，再清 PxIF"></a>最容易翻车的地方：先清 PxIFG，再清 PxIF</h2><p>标志必须在服务函数里手动清。不清的话，CPU 每次回来都看见标志还立着，就再进一次中断，程序看起来像卡死了，其实是在原地打转。</p>
+<p>清除的先后也有讲究：<strong>先清引脚标志 PxIFG，再清端口标志 PxIF</strong>。PxIF 是端口级的汇总，只要 PxIFG 里还剩一个引脚没清，硬件就会把 PxIF 重新置起来。反过来先清 PxIF，等于白清一次，程序照样反复进中断。</p>
+<p>这个顺序写反了不报错，编译照过，现象就是「按一下翻好几下」。查起来很费劲，因为代码看着完全正常。</p>
+<h2 id="把-P1-2-交给中断：一个按键例程"><a href="#把-P1-2-交给中断：一个按键例程" class="headerlink" title="把 P1_2 交给中断：一个按键例程"></a>把 P1_2 交给中断：一个按键例程</h2><p>上一章是主程序死盯着按键看。这回换个做法：把 P1_2 交给中断，不按的时候 CPU 爱干嘛干嘛，真按下去，硬件喊一声，再去翻 LED。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0          <span class="comment">/* 用 LED3 指示中断是否发生 */</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 外部中断初始化 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">Init_ExtInt</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* 0000 0100：P1_2 设为普通 IO */</span></span><br><span class="line">    P1DIR &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* P1_2 设为输入 */</span></span><br><span class="line">    P1INP &amp;= ~<span class="number">0x04</span>;        <span class="comment">/* 使用上拉/下拉模式 */</span></span><br><span class="line">    P2INP &amp;= ~<span class="number">0x40</span>;        <span class="comment">/* P1 端口选择上拉，按键按下为低电平 */</span></span><br><span class="line"></span><br><span class="line">    PICTL |= <span class="number">0x02</span>;         <span class="comment">/* 第 1 位 P1CONL：P1_0~P1_3 设为下降沿触发 */</span></span><br><span class="line">    P1IEN |= <span class="number">0x04</span>;         <span class="comment">/* 0000 0100：使能 P1_2 引脚中断 */</span></span><br><span class="line">    IEN2  |= <span class="number">0x10</span>;         <span class="comment">/* 第 4 位 P1IE：使能 P1 端口中断 */</span></span><br><span class="line">    EA = <span class="number">1</span>;                <span class="comment">/* 打开总中断，最后一步 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* P1 端口中断服务函数 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> vector = P1INT_VECTOR</span></span><br><span class="line">__interrupt <span class="type">void</span> <span class="title function_">P1_ISR</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">if</span> (P1IFG &amp; <span class="number">0x04</span>)      <span class="comment">/* 查询 P1IFG，确认是不是 P1_2 触发 */</span></span><br><span class="line">    &#123;</span><br><span class="line">        LED3 = ~LED3;      <span class="comment">/* 翻转 LED 状态 */</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    P1IFG = <span class="number">0</span>;             <span class="comment">/* 第一步：清除引脚标志 */</span></span><br><span class="line">    P1IF  = <span class="number">0</span>;             <span class="comment">/* 第二步：清除端口标志 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x01</span>;        <span class="comment">/* P1_0 设为普通 IO */</span></span><br><span class="line">    P1DIR |= <span class="number">0x01</span>;         <span class="comment">/* P1_0 设为输出，用于点灯 */</span></span><br><span class="line">    LED3 = <span class="number">0</span>;              <span class="comment">/* 初始熄灭 */</span></span><br><span class="line"></span><br><span class="line">    Init_ExtInt();         <span class="comment">/* 配置外部中断 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>);             <span class="comment">/* 主程序空闲等待，事件由中断处理 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>烧进去按几下：按一次，LED3 翻一次，主循环里一行查按键的代码都没有。要是按一下却连翻好几下，多半是标志位清除的顺序写反了，或者干脆忘了清；要是按了毫无动静，就照”总开关 EA → 端口使能 P1IE → 引脚使能 P1IEN → 触发沿 PICTL”这条链一项项往下查。</p>
-<p>至此，按键事件已经能主动”叫醒”CPU 了。如果把触发源从引脚电平变化换成定时器溢出，就是下一章要讲的定时器中断——两者的寄存器思路一脉相承，只是中断向量和标志位换成了定时器那一套。</p>
+<p>烧进去按几下：按一次翻一次，主循环里一行查按键的代码都没有。</p>
+<p>要是按一下连翻好几下，多半是标志清的顺序写反了，或者干脆忘了清。要是按了毫无动静，就照「总开关 EA → 端口使能 P1IE → 引脚使能 P1IEN → 触发沿 PICTL」这条链一项项往下对，中间缺一个都不会有反应。</p>
+<p>按键已经能主动叫醒 CPU 了。把触发源从引脚电平换成定时器溢出，就是下一章要讲的定时器中断——寄存器思路一脉相承，换的只是中断向量和标志位。</p>
 
 
             <!--

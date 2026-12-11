@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>cc2530芯片与gpio基础 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -156,6 +175,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -166,18 +186,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -192,10 +246,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -217,7 +281,7 @@
 </blockquote>
 <h2 id="这块芯片到底是个啥"><a href="#这块芯片到底是个啥" class="headerlink" title="这块芯片到底是个啥"></a>这块芯片到底是个啥</h2><p>CC2530 是 TI 家的芯片，内核是 <strong>8051</strong>（对，就是那个教了几十年的 8051），里面还塞了一个 2.4GHz 的射频收发器，专门给 ZigBee 用。</p>
 <p>用一句人话概括：<strong>一个能直接写 C 语言的单片机，自带无线功能。</strong></p>
-<p>手里这块是 F256 版本（256KB Flash）。旁边那个蓝色盒子里的开发板，芯片也是它。 🧩</p>
+<p>手里这块是 F256 版本（256KB Flash）。旁边那个蓝色盒子里的开发板，芯片也是它。</p>
 <h2 id="21-个-IO，为什么只能用-17-个"><a href="#21-个-IO，为什么只能用-17-个" class="headerlink" title="21 个 IO，为什么只能用 17 个"></a>21 个 IO，为什么只能用 17 个</h2><p>CC2530 是 QFN40 封装，总共 40 个引脚，其中数字 IO 一共 21 个：</p>
 <table>
 <thead>
@@ -245,7 +309,7 @@
 </tbody></table>
 <p>P2 这 5 个脚里，有 2 个要给仿真用，2 个要给 32.768kHz 晶振用，所以：</p>
 <p><strong>21 − 4 &#x3D; 17 个真正能随便用的引脚。</strong></p>
-<p>新手最容易踩的坑就是：看手册写着 21 个 IO，兴冲冲拿 P2_3 接了个 LED，结果晶振不工作，板子直接装死。😵 记住用 P0 和 P1 就够了。</p>
+<p>新手最容易踩的坑就是：看手册写着 21 个 IO，兴冲冲拿 P2_3 接了个 LED，结果晶振不工作，板子直接装死。 记住用 P0 和 P1 就够了。</p>
 <h2 id="P1-0-和-P1-1-的怪脾气"><a href="#P1-0-和-P1-1-的怪脾气" class="headerlink" title="P1_0 和 P1_1 的怪脾气"></a>P1_0 和 P1_1 的怪脾气</h2><p>这两个脚不能配置上拉&#x2F;下拉电阻，只有三态（高阻）一种输入模式。</p>
 <p>但作为补偿，它们能输出 <strong>20mA</strong> 电流，而普通 IO 只有 4mA。所以拿它们直接驱动 LED 特别合适，甚至不用三极管。</p>
 <p>一句话总结：<strong>这俩脚不能拉，但能扛。</strong></p>
@@ -273,7 +337,7 @@
 <td>真正读&#x2F;写电平的地方</td>
 </tr>
 </tbody></table>
-<p>还有一个 <strong>P2INP</strong>，它管的是 P0、P1 这一整组到底是上拉还是下拉，相当于组长，得单独交代一声。</p>
+<p>还有一个 <strong>P2INP</strong>，它管的是 P0、P1、P2 各组到底是上拉还是下拉，相当于组长，得单独交代一声。P2 组自己也算在内，等于对着同一个寄存器配两遍。</p>
 <blockquote>
 <p>把这四兄弟记住，CC2530 的 IO 就掌握一半了。另一半是位运算。</p>
 </blockquote>
@@ -312,13 +376,13 @@
 <td>设为上下拉，具体是上拉还是下拉由 P2INP 决定</td>
 </tr>
 </tbody></table>
-<p><code>|=</code> 是”只把指定的位置 1，别的位不动”，<code>&amp;= ~</code> 是”只把指定的位清 0，别的位不动”。为什么要这么写？因为一个寄存器管着 8 个引脚，你直接 <code>P1DIR = 0x5C</code> 会把另外四个引脚的方向一起改掉，它们可能正接着别的东西。🔧</p>
+<p><code>|=</code> 是”只把指定的位置 1，别的位不动”，<code>&amp;= ~</code> 是”只把指定的位清 0，别的位不动”。为什么要这么写？因为一个寄存器管着 8 个引脚，你直接 <code>P1DIR = 0x5C</code> 会把另外四个引脚的方向一起改掉，它们可能正接着别的东西。</p>
 <h2 id="IAR-还是-Keil"><a href="#IAR-还是-Keil" class="headerlink" title="IAR 还是 Keil"></a>IAR 还是 Keil</h2><p>这俩都是 IDE，写 CC2530 都能用，区别主要在生态：</p>
 <ul>
 <li><strong>Keil</strong>：8051 上的老大哥，学校课程和网上教程基本都用它，遇到问题一搜一大把。缺点是界面停留在上个时代，工程管理比较死板。</li>
 <li><strong>IAR</strong>：支持的单片机架构更多，工程可以建多套配置（Debug 一套、Release 一套），正式项目里更常见。缺点是社区小，出了问题经常只能翻英文手册。</li>
 </ul>
-<p>结论很简单：<strong>跟着教程走就用教程里那个</strong>。中途换 IDE，光是配置工程就能耗掉一晚上，很不划算。真要说的话，网上 CC2530 的例程以 IAR 居多，装 IAR 不容易找不到参考。</p>
+<p>结论很简单：<strong>跟着教程走就用教程里那个</strong>。中途换 IDE，光是配置工程就能耗掉一晚上，很不划算。真要说的话，网上 CC2530 的例程以 IAR 居多，装了 IAR 不至于找不到参考。</p>
 <h2 id="接下来看哪篇"><a href="#接下来看哪篇" class="headerlink" title="接下来看哪篇"></a>接下来看哪篇</h2><p>按这个顺序，五篇看完，CC2530 的常用外设基本就通了：</p>
 <ol>
 <li><a href="/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/" title="cc2530开发入门与iar工程搭建">cc2530开发入门与iar工程搭建</a> —— 装 IAR、建工程、点亮第一个 LED</li>
@@ -328,7 +392,7 @@
 <li><a href="/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" title="cc2530串口通信与寄存器速查">cc2530串口通信与寄存器速查</a> —— USART、波特率、TTL 与 RS232 电平</li>
 </ol>
 <blockquote>
-<p>顺便说一句：这些文章里的代码都是「能跑」优先，不是「写得漂亮」优先。等你把灯点亮了，再回头讲究代码风格也不迟。😄</p>
+<p>顺便说一句：这些文章里的代码都是「能跑」优先，不是「写得漂亮」优先。等你把灯点亮了，再回头讲究代码风格也不迟。</p>
 </blockquote>
 
 

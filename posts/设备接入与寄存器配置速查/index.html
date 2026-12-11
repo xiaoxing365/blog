@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>设备接入与寄存器配置速查 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -153,6 +172,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -163,18 +183,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -189,10 +243,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -274,7 +338,7 @@
 <td>Newland123</td>
 </tr>
 <tr>
-<td>小条屏</td>
+<td>小条屏（LCD）</td>
 <td>—</td>
 <td>88888</td>
 </tr>
@@ -333,7 +397,7 @@
 <td>普联科技域名 tplogin.cn</td>
 </tr>
 </tbody></table>
-<p>常用波特率：LED 显示屏 115200；灯带、UHF 读写器、ZigBee、多合一、北斗、超声波、直流电机、UWB 均为 9600；水浸 4800。</p>
+<p>常用波特率：LED 显示屏 115200；灯带、UHF 读写器、ZigBee、多合一、北斗、超声波、直流电机、UWB 均为 9600；但水浸传感器为 4800。</p>
 <h3 id="云平台接入参数"><a href="#云平台接入参数" class="headerlink" title="云平台接入参数"></a>云平台接入参数</h3><table>
 <thead>
 <tr>
@@ -343,7 +407,7 @@
 </thead>
 <tbody><tr>
 <td>平台</td>
-<td><a href="http://www.nlecloud.com/" target="_blank" rel="noopener external nofollow noreferrer">http://www.nlecloud.com</a> 注册账号，结构为项目 → 设备 → 传感器</td>
+<td><a href="https://www.nlecloud.com/" target="_blank" rel="noopener external nofollow noreferrer">https://www.nlecloud.com</a> 注册账号，结构为项目 → 设备 → 传感器</td>
 </tr>
 <tr>
 <td>通讯协议</td>
@@ -366,11 +430,12 @@
 <td>ping 平台域名取 IP 作远程主机地址；JSON 中 device 为项目识别码、key 为密钥；发送数据不能带空格</td>
 </tr>
 </tbody></table>
-<p>鉴权分两种：简单方式把平台生成的 32 位 SecretKey 直接作为 key；安全方式计算 token。</p>
+<p>如果你要直接输入网址，而不是搜索或点击上面的链接，一定要记得加上www，我第一次，以为不加也行，然后回车后看到无法打开，也不是404啥的，搞得我以为断网了，又查了半天网络，却发现就这一个打不开，搜索引擎也照样打开，后来才发现要加上www。。。</p>
+<p>鉴权分两种：把平台个人中心生成的 32 位 SecretKey （我记得显示的是API，很大的字）直接作为 key；或者安全方式计算 token。</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">token = device &amp; projectId &amp; method &amp; timestamp &amp; sign</span><br><span class="line">method 支持 md5 / sha1 / sha256</span><br><span class="line">sign = sha256(&quot;mydevice50023sha2561566276142807a5528869647040b4a88bb61dcb566eee&quot;)</span><br></pre></td></tr></table></figure>
 
 <p>timestamp 为访问过期时间戳，过期后平台拒绝访问；sign 由五个参数按固定顺序拼接后加签。</p>
-<h2 id="传感器接入与寄存器速查"><a href="#传感器接入与寄存器速查" class="headerlink" title="传感器接入与寄存器速查"></a>传感器接入与寄存器速查</h2><h3 id="IOT-网络数据采集器（nld-edu）"><a href="#IOT-网络数据采集器（nld-edu）" class="headerlink" title="IOT 网络数据采集器（nld-edu）"></a>IOT 网络数据采集器（nld-edu）</h3><p>网线连接路由器（不能直连电脑），访问 <code>http://nld-edu/</code> 查看分配的 IP，关闭 DHCP、设静态 IP 后保存重启；端口 502，绿灯为网络指示灯。网关侧连接类型选 Modbus over TCP，modbus 类型选 NLE MODBUS COMMON。</p>
+<h2 id="传感器接入与寄存器速查"><a href="#传感器接入与寄存器速查" class="headerlink" title="传感器接入与寄存器速查"></a>传感器接入与寄存器速查</h2><h3 id="IOT-网络数据采集器（nld-edu）"><a href="#IOT-网络数据采集器（nld-edu）" class="headerlink" title="IOT 网络数据采集器（nld-edu）"></a>IOT 网络数据采集器（nld-edu）</h3><p>网线先连接到路由器（不能直连电脑），访问 <code>http://nld-edu/</code>注意这里没有s，非加密通道！ 查看分配的 IP，关闭 DHCP、设静态 IP 后保存重启；端口 502，绿灯为网络指示灯。网关侧连接类型选 Modbus over TCP，modbus 类型选 NLE MODBUS COMMON。</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">请求：01 06 07 D2 00 04 29 44</span><br><span class="line">响应：01 06 07 D2 00 04 29 44</span><br></pre></td></tr></table></figure>
 
 <p>指令中 07D2 为寄存器地址，0004 为修改后地址；改完断电重新上电，用【读取 Modbus 从机地址】确认。</p>
@@ -695,7 +760,7 @@
 <td>延迟时间，用户可存数据</td>
 </tr>
 </tbody></table>
-<p>地址分区：00001<del>09999 线圈、10001</del>19999 离散输入、30001<del>39999 输入寄存器、40001</del>49999 保持寄存器。</p>
+<p>地址：00001<del>09999 线圈、10001</del>19999 离散输入、30001<del>39999 输入寄存器、40001</del>49999 保持寄存器。</p>
 <table>
 <thead>
 <tr>
@@ -717,7 +782,7 @@
 <blockquote>
 <p>数值 0 和 5 在不同批次的说明书里含义不一样（有的写 38400，有的写 9600），我就先不列了。改之前翻一眼手上那本的寄存器表，别照抄网上的。</p>
 </blockquote>
-<p>改波特率或偏移地址后需重启设备并同步修改电脑串口设置。</p>
+<p>改波特率或偏移地址后记得要重启设备并同步修改电脑串口设置。</p>
 <h3 id="常用-RTU-指令（广播地址-FE）"><a href="#常用-RTU-指令（广播地址-FE）" class="headerlink" title="常用 RTU 指令（广播地址 FE）"></a>常用 RTU 指令（广播地址 FE）</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">查询四路状态  FE 01 00 00 00 04 29 C6</span><br><span class="line">查询返回      FE 01 01 00 61 9C</span><br><span class="line">第一路开      FE 05 00 00 FF 00 98 35</span><br><span class="line">第二路开      FE 05 00 01 FF 00 C9 F5</span><br><span class="line">第二路关      FE 05 00 01 00 00 88 05</span><br><span class="line">第三路开      FE 05 00 02 FF 00 39 F5</span><br><span class="line">第三路关      FE 05 00 02 00 00 78 05</span><br><span class="line">第四路开      FE 05 00 03 FF 00 68 35</span><br><span class="line">第四路关      FE 05 00 03 00 00 29 C5</span><br><span class="line">读第一路光耦  FE 02 00 00 00 01 AD C5</span><br><span class="line">读第二路光耦  FE 02 00 01 00 01 FC 05</span><br><span class="line">读第三路光耦  FE 02 00 02 00 01 0C 05</span><br><span class="line">读第四路光耦  FE 02 00 03 00 01 5D C5</span><br></pre></td></tr></table></figure>
 
 <p>指令格式为地址 FE + 功能码 05 + 寄存器地址 + FF00（开）&#x2F;0000（关）+ CRC16；RS232 为 1 对 1 总线，只有 RS485 可挂多设备。</p>

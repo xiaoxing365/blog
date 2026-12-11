@@ -344,6 +344,76 @@ jQuery(function ($) {
 })();
 
 
+/* ---------- 配色切换：浅色 / 深色 / 跟随系统 ----------
+ * 首屏的 data-theme 已由 head.ejs 的内联脚本写好（防止白闪），
+ * 这里只负责：同步按钮高亮、点击切换、跟随系统时的实时响应。
+ * 颜色本身全在 css/dark.css 里，JS 不碰具体色值。
+ */
+(function () {
+    'use strict';
+
+    var KEY = 'lanmiao-theme';
+    var root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var btns = document.querySelectorAll('[data-theme-set]');
+    if (!btns.length && !root.getAttribute('data-theme')) return;
+
+    function readPref() {
+        try {
+            var v = window.localStorage.getItem(KEY);
+            return (v === 'light' || v === 'dark') ? v : 'system';
+        } catch (e) {
+            return 'system';
+        }
+    }
+
+    function savePref(pref) {
+        try {
+            window.localStorage.setItem(KEY, pref);
+        } catch (e) { /* 隐私模式：只在本次浏览生效 */ }
+    }
+
+    function resolve(pref) {
+        if (pref === 'dark') return 'dark';
+        if (pref === 'light') return 'light';
+        return (mq && mq.matches) ? 'dark' : 'light';
+    }
+
+    function apply(pref) {
+        var mode = resolve(pref);
+        root.setAttribute('data-theme', mode);
+        root.setAttribute('data-theme-mode', pref);
+
+        Array.prototype.forEach.call(btns, function (btn) {
+            btn.setAttribute('aria-pressed',
+                btn.getAttribute('data-theme-set') === pref ? 'true' : 'false');
+        });
+
+        // 安卓 Chrome / 微信里地址栏也跟着变，别上面黑下面白
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', mode === 'dark' ? '#16151a' : '#667eea');
+    }
+
+    apply(readPref());
+
+    Array.prototype.forEach.call(btns, function (btn) {
+        btn.addEventListener('click', function () {
+            var pref = btn.getAttribute('data-theme-set');
+            savePref(pref);
+            apply(pref);
+        });
+    });
+
+    // 选了「跟随系统」时，系统主题变了要立刻跟上
+    if (mq) {
+        var onChange = function () {
+            if (readPref() === 'system') apply('system');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+    }
+})();
+
 /* ---------- 每日一言：页面副标题 ----------
  * 句子池在 js/quotes.js（window.SITE_QUOTES），按本地日期固定取一句，
  * 同一天刷新多少次都一样，第二天自动换。文章自己写了 subtitle 的不会进这里。

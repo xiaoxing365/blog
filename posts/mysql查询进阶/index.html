@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>mysql查询进阶 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -153,6 +172,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -163,18 +183,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -189,10 +243,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -213,6 +277,10 @@
 <h3 id="1-1-创建数据库与数据表，以及常见数据类型"><a href="#1-1-创建数据库与数据表，以及常见数据类型" class="headerlink" title="1.1 创建数据库与数据表，以及常见数据类型"></a>1.1 创建数据库与数据表，以及常见数据类型</h3><p>动手之前先有地方放数据。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 创建数据库；IF NOT EXISTS 避免重复创建时报错</span></span><br><span class="line"><span class="keyword">CREATE</span> DATABASE IF <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> company <span class="keyword">DEFAULT</span> <span class="keyword">CHARACTER SET</span> utf8mb4;</span><br><span class="line"><span class="comment">-- 切换到这个库，后续表名就可以直接写</span></span><br><span class="line">USE company;</span><br></pre></td></tr></table></figure>
 
+<p>建库的反向操作只有一句，代价却完全不同：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 删库：整个库连同里面所有表一起消失</span></span><br><span class="line"><span class="keyword">DROP</span> DATABASE IF <span class="keyword">EXISTS</span> company;</span><br></pre></td></tr></table></figure>
+
+<p><code>IF EXISTS</code> 和上面的 <code>IF NOT EXISTS</code> 正好相反，库不存在时静默跳过，脚本可以反复执行。但它删掉的不是一张表，而是整个库里所有的表和数据，没有回收站，也没有撤销。所以日常清数据更常用的是 <code>DROP TABLE</code> 删单张表，只有确定整个库都不要了，才轮到 <code>DROP DATABASE</code>。</p>
 <p>创建表时要为每个字段指定数据类型，类型选得合适，既省空间又避免诡异错误。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 创建员工表：ID 自增主键，姓名最长 20 个字符</span></span><br><span class="line"><span class="keyword">CREATE TABLE</span> employee (</span><br><span class="line">    id <span class="type">INT</span> <span class="keyword">PRIMARY KEY</span> AUTO_INCREMENT,   <span class="comment">-- 主键 + 自动递增，常用于代理主键</span></span><br><span class="line">    name <span class="type">VARCHAR</span>(<span class="number">20</span>) <span class="keyword">NOT NULL</span>,           <span class="comment">-- 变长字符串，比 CHAR 更省空间</span></span><br><span class="line">    age <span class="type">INT</span>,</span><br><span class="line">    salary <span class="keyword">DOUBLE</span>,</span><br><span class="line">    hire_date <span class="type">DATE</span></span><br><span class="line">);</span><br></pre></td></tr></table></figure>
 
@@ -305,7 +373,7 @@
 
 <p>工资还没录的人也能被正确揪出来。<code>IS NULL</code>、<code>IS NOT NULL</code> 和 <code>&lt;=&gt;</code> 是 MySQL 处理 NULL 的三大运算符，其中最常用的是前两个。注意表名与 WHERE 关键字之间要保留空格（不过 DROP TABLE 并不支持 WHERE 子句，见 1.2 节）。</p>
 <h3 id="1-8-ALTER-TABLE-修改表结构"><a href="#1-8-ALTER-TABLE-修改表结构" class="headerlink" title="1.8 ALTER TABLE 修改表结构"></a>1.8 ALTER TABLE 修改表结构</h3><p>需求变了要加字段、改类型、改名字，都靠 ALTER TABLE。</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 添加列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">ADD</span> <span class="keyword">COLUMN</span> email <span class="type">VARCHAR</span>(<span class="number">50</span>);</span><br><span class="line"><span class="comment">-- 只修改列的数据类型（注意是 ALTER TABLE，不是 ALTER 表名）</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee MODIFY <span class="keyword">COLUMN</span> email <span class="type">VARCHAR</span>(<span class="number">100</span>);</span><br><span class="line"><span class="comment">-- 同时修改列名和类型</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee CHANGE <span class="keyword">COLUMN</span> email email_addr <span class="type">VARCHAR</span>(<span class="number">100</span>);</span><br><span class="line"><span class="comment">-- 删除列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">DROP</span> <span class="keyword">COLUMN</span> email_addr;</span><br><span class="line"><span class="comment">-- 修改表名</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee RENAME <span class="keyword">TO</span> staff;</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 添加列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">ADD</span> <span class="keyword">COLUMN</span> email <span class="type">VARCHAR</span>(<span class="number">50</span>);</span><br><span class="line"><span class="comment">-- 只修改列的数据类型（注意是 ALTER TABLE，不是 ALTER 表名）</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee MODIFY <span class="keyword">COLUMN</span> email <span class="type">VARCHAR</span>(<span class="number">100</span>);</span><br><span class="line"><span class="comment">-- 同时修改列名和类型</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee CHANGE <span class="keyword">COLUMN</span> email email_addr <span class="type">VARCHAR</span>(<span class="number">100</span>);</span><br><span class="line"><span class="comment">-- 删除列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">DROP</span> <span class="keyword">COLUMN</span> email_addr;</span><br><span class="line"><span class="comment">-- 后面演示多表关联要用部门编号，这里先把这一列补上</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">ADD</span> <span class="keyword">COLUMN</span> dept_id <span class="type">INT</span>;</span><br><span class="line"><span class="comment">-- 修改表名</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee RENAME <span class="keyword">TO</span> staff;</span><br></pre></td></tr></table></figure>
 
 <p>表结构按命令一条条变过去。MODIFY 只改类型不改名字，CHANGE 名字和类型一起改，两者别混用；生产环境改结构前先备份，避免误操作丢数据。</p>
 <blockquote>
@@ -396,7 +464,7 @@
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1366 - Incorrect string value: &#x27;\xF0\x9F\x98\x82&#x27; for column &#x27;name&#x27; at row 1</span><br></pre></td></tr></table></figure>
 
 <p>排查与修复：</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 查看当前字符集相关变量</span></span><br><span class="line"><span class="keyword">SHOW</span> VARIABLES <span class="keyword">LIKE</span> <span class="string">&#x27;character\_set\_%&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 会话级别临时改成 utf8mb4</span></span><br><span class="line"><span class="keyword">SET</span> character_set_client <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_connection <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_database <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_results <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_server <span class="operator">=</span> utf8mb4;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 永久方案：把整张表转成 utf8mb4</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">CONVERT</span> <span class="keyword">TO</span> <span class="keyword">CHARACTER SET</span> utf8mb4 <span class="keyword">COLLATE</span> utf8mb4_unicode_ci;</span><br><span class="line"><span class="comment">-- 也可以只改某一列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee MODIFY <span class="keyword">COLUMN</span> name <span class="type">VARCHAR</span>(<span class="number">50</span>)</span><br><span class="line">    <span class="keyword">CHARACTER SET</span> utf8mb4 <span class="keyword">COLLATE</span> utf8mb4_unicode_ci;</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 查看当前字符集相关变量</span></span><br><span class="line"><span class="keyword">SHOW</span> VARIABLES <span class="keyword">LIKE</span> <span class="string">&#x27;character\_set\_%&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 会话级别：只影响当前这条连接，断开就恢复</span></span><br><span class="line"><span class="keyword">SET</span> character_set_client <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_connection <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_results <span class="operator">=</span> utf8mb4;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 库级和全局：作用范围更大，改完对之后新建的连接也生效</span></span><br><span class="line"><span class="keyword">SET</span> character_set_database <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> character_set_server <span class="operator">=</span> utf8mb4;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 永久方案：把整张表转成 utf8mb4</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">CONVERT</span> <span class="keyword">TO</span> <span class="keyword">CHARACTER SET</span> utf8mb4 <span class="keyword">COLLATE</span> utf8mb4_unicode_ci;</span><br><span class="line"><span class="comment">-- 也可以只改某一列</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee MODIFY <span class="keyword">COLUMN</span> name <span class="type">VARCHAR</span>(<span class="number">50</span>)</span><br><span class="line">    <span class="keyword">CHARACTER SET</span> utf8mb4 <span class="keyword">COLLATE</span> utf8mb4_unicode_ci;</span><br></pre></td></tr></table></figure>
 
 <p>表情符号能顺利写进去、也能原样读出来。更根本的做法是在 my.ini 或 my.cnf 里设置 <code>character-set-server=utf8mb4</code>，新项目一开始就别用 utf8。</p>
 <h2 id="三、约束与设计：让数据自己”守规矩”"><a href="#三、约束与设计：让数据自己”守规矩”" class="headerlink" title="三、约束与设计：让数据自己”守规矩”"></a>三、约束与设计：让数据自己”守规矩”</h2><p>约束是写在表结构上的规则，数据库会替你挡住不合法的数据。MySQL 主要有六种约束。</p>
@@ -455,7 +523,7 @@
 
 <p>student 的 id 既不能重复也不能空；score 表里同一学生同一门课只能有一条成绩，但不同学生或不同课程可以重复。注意字段之间要用逗号分隔、主键列必须真实存在，上面已给出可直接运行的写法。</p>
 <p>建表后再补主键或外键：</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 建表后添加主键</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> student <span class="keyword">ADD</span> <span class="keyword">PRIMARY KEY</span> (id);</span><br><span class="line"><span class="comment">-- 建表后添加外键</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">ADD CONSTRAINT</span> fk_dept</span><br><span class="line">    <span class="keyword">FOREIGN KEY</span> (dept_id) <span class="keyword">REFERENCES</span> dept(id);</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 建表后添加主键：先建一张不带主键的表，再补上约束</span></span><br><span class="line"><span class="comment">-- （student 建表时已经有主键了，再 ADD 一次会报 Multiple primary key defined）</span></span><br><span class="line"><span class="keyword">CREATE TABLE</span> student_new (</span><br><span class="line">    id <span class="type">INT</span> <span class="keyword">NOT NULL</span>,</span><br><span class="line">    age <span class="type">INT</span>,</span><br><span class="line">    name <span class="type">VARCHAR</span>(<span class="number">20</span>)</span><br><span class="line">);</span><br><span class="line"><span class="keyword">ALTER TABLE</span> student_new <span class="keyword">ADD</span> <span class="keyword">PRIMARY KEY</span> (id);</span><br><span class="line"><span class="comment">-- 建表后添加外键</span></span><br><span class="line"><span class="keyword">ALTER TABLE</span> employee <span class="keyword">ADD CONSTRAINT</span> fk_dept</span><br><span class="line">    <span class="keyword">FOREIGN KEY</span> (dept_id) <span class="keyword">REFERENCES</span> dept(id);</span><br></pre></td></tr></table></figure>
 
 <h3 id="3-3-外键的创建、添加与删除"><a href="#3-3-外键的创建、添加与删除" class="headerlink" title="3.3 外键的创建、添加与删除"></a>3.3 外键的创建、添加与删除</h3><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 建表时声明外键：子表的 dept_id 引用主表 dept 的 id</span></span><br><span class="line"><span class="keyword">CREATE TABLE</span> employee2 (</span><br><span class="line">    id <span class="type">INT</span> <span class="keyword">NOT NULL</span>,</span><br><span class="line">    dept_id <span class="type">INT</span>,</span><br><span class="line">    <span class="keyword">PRIMARY KEY</span> (id),</span><br><span class="line">    <span class="keyword">CONSTRAINT</span> fk_emp_dept <span class="keyword">FOREIGN KEY</span> (dept_id) <span class="keyword">REFERENCES</span> dept(id)</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
 

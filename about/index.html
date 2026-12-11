@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>关于 | 小兴365的自留地</title>
@@ -65,16 +81,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -90,6 +105,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -112,7 +131,7 @@
 					
 					<h1 id="hitokoto">欢迎到我的数字角落</h1>
 					<span class="subheading">Coding Create Life.</span>
-					<span>&nbsp;&nbsp;&nbsp;下午好</span>
+					<span>&nbsp;&nbsp;&nbsp;晚上好</span>
 				</div>
 				
             </div>
@@ -124,6 +143,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -134,18 +154,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -160,10 +214,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -182,8 +246,8 @@
 <p>小兴365 是一个个人站点，分成两块：博客和工具站。</p>
 <p>博客在这里，主要写建站过程中遇到的问题和折腾记录——Cloudflare 规则、Hexo 主题、DNS、SSL、硬件验证这些。不是教程站，更多是踩坑之后整理出来的笔记，自己以后翻也方便。</p>
 <p>工具站在 <a href="https://xiaoxing365.top/">xiaoxing365.top</a>，放一些做站时顺手写的小工具。都是纯前端，打开就能用，不用注册，不收集数据。</p>
-<h3 id="关于我"><a href="#关于我" class="headerlink" title="关于我"></a>关于我</h3><p>一个普通的技术爱好者，平时折腾服务器、域名、静态站点，偶尔写点东西记录一下。</p>
-<h3 id="联系方式：mcxiaoxing365-163-com"><a href="#联系方式：mcxiaoxing365-163-com" class="headerlink" title="联系方式：mcxiaoxing365@163.com"></a>联系方式：<a href="mailto:mcxiaoxing365@163.com">mcxiaoxing365@163.com</a></h3><h3 id="隐私与广告"><a href="#隐私与广告" class="headerlink" title="隐私与广告"></a>隐私与广告</h3><p>本站用 Umami 统计访问量，见<a href="/privacy/">隐私政策</a>。</p>
+<h3 id="关于我"><a href="#关于我" class="headerlink" title="关于我"></a>关于我</h3><p>一个普通的技术爱好者，平时折腾服务器、域名、静态站点，偶尔写点东西记录一下，不定时更新。个人习惯，有时会在文章里开点玩笑，用点emoji什么的，各位多包涵，不要介意。</p>
+<h3 id="联系方式：mcxiaoxing365-163-com"><a href="#联系方式：mcxiaoxing365-163-com" class="headerlink" title="联系方式：mcxiaoxing365@163.com"></a>联系方式：<a href="mailto:mcxiaoxing365@163.com">mcxiaoxing365@163.com</a></h3><h3 id="隐私与广告"><a href="#隐私与广告" class="headerlink" title="隐私与广告"></a>隐私与广告</h3><p>见<a href="/privacy/">隐私政策</a>。</p>
 </div>
 
 <style>
@@ -233,12 +297,11 @@
   #about-page h3 { margin-top: 26px; }
   #about-page code { font-size: 12.5px; }
 }
-@media (prefers-color-scheme: dark) {
-  #about-page h3 { color: #9aa0b0; }
-  #about-page code {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.12);
-  }
+/* 深色：跟着导航栏的配色开关走（html[data-theme]），不再只看系统设置 */
+html[data-theme="dark"] #about-page h3 { color: #9aa0b0; }
+html[data-theme="dark"] #about-page code {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 </style>
 

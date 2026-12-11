@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>mysql安装与初始化 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -153,6 +172,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -163,18 +183,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -189,10 +243,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -209,8 +273,9 @@
                 post-container
             ">
 
-            <h2 id="一、先把安装这件事想明白：MySQL-到底要”装”什么"><a href="#一、先把安装这件事想明白：MySQL-到底要”装”什么" class="headerlink" title="一、先把安装这件事想明白：MySQL 到底要”装”什么"></a>一、先把安装这件事想明白：MySQL 到底要”装”什么</h2><p>很多人第一次装 MySQL，解压完双击就找登录窗口，结果到处找不到。其实 MySQL 的安装更像给家里装一套自来水系统：程序本体是水泵房，data 目录是储水罐，my.ini 或 my.cnf 是施工图纸，初始化是第一次通水前把罐子清空并放好管理员钥匙，而”注册服务”则是给它接上电、允许开机自动运行。把这五件事分开理解，安装失败时你才知道该去检查哪一环。</p>
-<p>另外要先选版本。新项目建议直接用 MySQL 8.0，老业务如果依赖旧客户端或旧插件，可能还得留在 5.7。两者在默认字符集、密码加密插件、角色支持、约束行为上差别不小，下面先给一张对照表。</p>
+            <h2 id="一、先把安装这件事想明白：MySQL-到底要”装”什么"><a href="#一、先把安装这件事想明白：MySQL-到底要”装”什么" class="headerlink" title="一、先把安装这件事想明白：MySQL 到底要”装”什么"></a>一、先把安装这件事想明白：MySQL 到底要”装”什么</h2><p>第一次装 MySQL 的人，十个里有八个卡在同一个地方：解压完了，双击找不到登录窗口，不知道下一步该点哪儿。这不是操作问题，是没弄清 MySQL 要装的东西其实有五件。</p>
+<p>程序本体是一间水泵房，data 目录是储水罐，my.ini 或 my.cnf 是施工图纸，初始化是第一次通水前把罐子清空、放好管理员钥匙，注册服务就是给它接上电、允许开机自己转。这五件事分开看，装崩了才知道该去查哪儿。</p>
+<p>先说版本。新项目建议直接用 MySQL 8.0，老业务如果依赖旧客户端或旧插件，可能还得留在 5.7。两者在默认字符集、密码加密插件、角色支持、约束行为上差别不小，下面先给一张对照表。</p>
 <h2 id="二、MySQL-5-7-与-8-0-的关键差异（安装前必看）"><a href="#二、MySQL-5-7-与-8-0-的关键差异（安装前必看）" class="headerlink" title="二、MySQL 5.7 与 8.0 的关键差异（安装前必看）"></a>二、MySQL 5.7 与 8.0 的关键差异（安装前必看）</h2><table>
 <thead>
 <tr>
@@ -255,32 +320,32 @@
 <td>仅 mysqld –initialize</td>
 </tr>
 </tbody></table>
-<p>实践上有两个坑最常见：一是低版本客户端（比如老的 Navicat、老版本 Python 驱动）连 8.0 时报告找不到 <code>caching_sha2_password</code> 插件，这时把相应用户的加密插件切回 <code>mysql_native_password</code> 即可；二是 5.7 安装后如果不手动配置字符集，默认 latin1 会让中文和表情符号写入报错，所以无论哪个版本，都建议显式写成 utf8mb4。</p>
-<h2 id="三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）"><a href="#三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）" class="headerlink" title="三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）"></a>三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）</h2><p>官方提供 MSI 安装器和 ZIP 压缩包两种方式。MSI 一路点”下一步”也能装，但会把文件散落到 Program Files 和 ProgramData 两处，初学者排错反而更难。ZIP 包则把一切放在你自己指定的目录里，结构清晰，本节按 ZIP 包演示。</p>
-<h3 id="3-1-下载与解压"><a href="#3-1-下载与解压" class="headerlink" title="3.1 下载与解压"></a>3.1 下载与解压</h3><p>到 mysql.com 依次进入 Downloads → MySQL Community (GPL) Downloads → MySQL Community Server，需要旧版本就点 Archives，选择 ZIP Archive 下载。解压到一个<strong>不含中文、不含空格</strong>的路径，例如 <code>D:\mysql-8.0.40-winx64</code>。路径里带空格虽然也能用，但在命令行里必须加引号，容易出错，长痛不如短痛。</p>
-<h3 id="3-2-写配置文件-my-ini：先告诉它家在哪儿"><a href="#3-2-写配置文件-my-ini：先告诉它家在哪儿" class="headerlink" title="3.2 写配置文件 my.ini：先告诉它家在哪儿"></a>3.2 写配置文件 my.ini：先告诉它家在哪儿</h3><p>mysqld 一启动其实什么都不知道：程序本体在哪、数据往哪写、监听哪个端口、默认字符集是什么，全得靠配置文件交代。这些不能猜，必须白纸黑字写下来。Windows 下这个文件叫 <code>my.ini</code>，放在 MySQL 主目录；Linux 下叫 <code>my.cnf</code>，通常放在 <code>/etc</code> 下。</p>
+<p>实践里最常见的两个坑：一是低版本客户端（比如老的 Navicat、老版本 Python 驱动）连 8.0 时报告找不到 <code>caching_sha2_password</code> 插件，这时把相应用户的加密插件切回 <code>mysql_native_password</code> 即可；二是 5.7 安装后如果不手动配置字符集，默认 latin1 会让中文和表情符号写入报错，所以无论哪个版本，都建议显式写成 utf8mb4。</p>
+<h2 id="三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）"><a href="#三、Windows-下用-ZIP-包安装-MySQL（最干净的做法）" class="headerlink" title="三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）"></a>三、Windows 下用 ZIP 包安装 MySQL（最干净的做法）</h2><p>官方给了两个包：MSI 安装器和 ZIP。MSI 一路点下一步也能装完，但它会把文件摊到 Program Files 和 ProgramData 两个地方，出了问题你都不知道该去翻哪一个。ZIP 包干净，解压到哪就全在哪，下面按 ZIP 讲。</p>
+<h3 id="3-1-下载与解压"><a href="#3-1-下载与解压" class="headerlink" title="3.1 下载与解压"></a>3.1 下载与解压</h3><p>到 mysql.com 依次进入 Downloads → MySQL Community (GPL) Downloads → MySQL Community Server，需要旧版本就点 Archives，选择 ZIP Archive 下载。解压到一个<strong>不含中文、不含空格</strong>的路径，例如 <code>D:\mysql-8.0.40-winx64</code>。路径带空格也能跑，只是命令行里每次都得加引号，早晚要在这上面栽一次。</p>
+<h3 id="3-2-写配置文件-my-ini：先告诉它家在哪儿"><a href="#3-2-写配置文件-my-ini：先告诉它家在哪儿" class="headerlink" title="3.2 写配置文件 my.ini：先告诉它家在哪儿"></a>3.2 写配置文件 my.ini：先告诉它家在哪儿</h3><p>mysqld 刚起来的时候什么都不知道：程序在哪、数据写哪、监听哪个端口、用什么字符集，全靠配置文件交代。猜不出来，只能白纸黑字写给它看。Windows 下这个文件叫 <code>my.ini</code>，放在 MySQL 主目录；Linux 下叫 <code>my.cnf</code>，通常放在 <code>/etc</code> 下。</p>
 <p>在 MySQL 主目录新建 <code>my.ini</code>，内容如下：</p>
 <figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[mysqld]</span></span><br><span class="line"><span class="comment"># 服务监听端口，默认 3306</span></span><br><span class="line"><span class="attr">port</span>=<span class="number">3306</span></span><br><span class="line"><span class="comment"># MySQL 程序所在目录；用正斜杠可避免反斜杠转义问题</span></span><br><span class="line"><span class="attr">basedir</span>=D:/mysql-<span class="number">8.0</span>.<span class="number">40</span>-winx64</span><br><span class="line"><span class="comment"># 数据目录，需要提前手动建好，且初始化前必须为空</span></span><br><span class="line"><span class="attr">datadir</span>=D:/mysql-<span class="number">8.0</span>.<span class="number">40</span>-winx64/data</span><br><span class="line"><span class="comment"># 服务端默认字符集，8.0 默认就是 utf8mb4</span></span><br><span class="line"><span class="attr">character-set-server</span>=utf8mb4</span><br><span class="line"><span class="comment"># 表名大小写不敏感，Windows 环境常用</span></span><br><span class="line"><span class="attr">lower_case_table_names</span>=<span class="number">1</span></span><br><span class="line"><span class="comment"># 最大连接数，按机器内存量力而行</span></span><br><span class="line"><span class="attr">max_connections</span>=<span class="number">200</span></span><br></pre></td></tr></table></figure>
 
-<p>往后每次启动 mysqld 都会自己读这份配置：业务库、系统库一律落到 <code>data</code> 目录，乱码也不会再来。注意 <code>basedir</code> 和 <code>datadir</code> 必须按你自己的真实路径改，路径写错是安装失败的第一大原因。</p>
-<h3 id="3-3-准备-data-目录并初始化"><a href="#3-3-准备-data-目录并初始化" class="headerlink" title="3.3 准备 data 目录并初始化"></a>3.3 准备 data 目录并初始化</h3><p>在主目录下新建一个空的 <code>data</code> 文件夹，然后打开命令行进入 <code>bin</code> 目录。这里要先分清两个程序：<code>mysql</code> 是客户端主程序，负责登录和发 SQL；<code>mysqld</code> 是服务端后台程序，真正干活的是它。</p>
+<p>以后每次启动 mysqld 都会读这份配置，库文件老老实实落在 <code>data</code> 里，乱码的事也一并解决。唯一要盯住的是 <code>basedir</code> 和 <code>datadir</code> 必须换成你自己的真实路径——安装起不来，一半以上是这两个写错了。</p>
+<h3 id="3-3-准备-data-目录并初始化"><a href="#3-3-准备-data-目录并初始化" class="headerlink" title="3.3 准备 data 目录并初始化"></a>3.3 准备 data 目录并初始化</h3><p>在主目录下建一个空 <code>data</code> 文件夹，然后用命令行进 <code>bin</code> 目录。这里有个新手最容易混的地方：<code>mysql</code> 和 <code>mysqld</code> 是两个程序。前者是客户端，负责让你登录、发 SQL；后者才是服务端，真正干活的是它。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 MySQL 的 bin 目录</span></span><br><span class="line"><span class="built_in">cd</span> D:\mysql-8.0.40-winx64\bin</span><br><span class="line"><span class="comment"># 初始化数据目录：--initialize-insecure 表示 root 初始密码为空</span></span><br><span class="line"><span class="comment"># --console 把初始化日志直接打印到屏幕，方便看报错</span></span><br><span class="line">mysqld --initialize-insecure --console</span><br></pre></td></tr></table></figure>
 
-<p>刚建出来的 <code>data</code> 目录是空的：mysql、sys、performance_schema 这些系统库一个都没有，MySQL 也还不”认识”root。初始化干的就是这件事——把系统库建出来，再把 root 账号立起来。</p>
-<p><code>data</code> 里会冒出系统库文件，控制台刷出一段初始化日志。如果用 <code>--initialize</code>（不带 <code>-insecure</code>），控制台会给出一段临时密码，首次登录必须用它；用 <code>--initialize-insecure</code> 则 root 无密码，适合本地练习。二选一即可，不要对同一个 data 目录重复初始化。</p>
-<h3 id="3-4-注册为系统服务并启动"><a href="#3-4-注册为系统服务并启动" class="headerlink" title="3.4 注册为系统服务并启动"></a>3.4 注册为系统服务并启动</h3><p>每次手工敲 <code>mysqld</code> 太麻烦，把它注册成 Windows 服务就能开机自启。</p>
+<p>空的 <code>data</code> 目录里什么都没有，mysql、sys、performance_schema 一个系统库也没有，MySQL 此时还不认识 root。初始化就是把这两件事一次办完。</p>
+<p><code>data</code> 里会冒出系统库文件，控制台刷出一段初始化日志。如果用 <code>--initialize</code>（不带 <code>-insecure</code>），控制台会给出一段临时密码，首次登录必须用它；用 <code>--initialize-insecure</code> 则 root 无密码，适合本地练习。二选一即可。对同一个 data 目录重复初始化会直接失败，报错一长串，核心就一句：目录不是空的。</p>
+<h3 id="3-4-注册为系统服务并启动"><a href="#3-4-注册为系统服务并启动" class="headerlink" title="3.4 注册为系统服务并启动"></a>3.4 注册为系统服务并启动</h3><p>每次手敲 <code>mysqld</code> 太麻烦，注册成 Windows 服务，开机它自己就起来了。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 注册服务，服务名默认是 MySQL；重复注册前先执行 mysqld remove</span></span><br><span class="line">mysqld install</span><br><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line">net start MySQL</span><br><span class="line"><span class="comment"># 停掉服务（维护时用）</span></span><br><span class="line">net stop MySQL</span><br></pre></td></tr></table></figure>
 
 <p>服务列表里多出 MySQL 一项，<code>net start MySQL</code> 后进程常驻后台，3306 端口开始监听。如果提示”服务已存在”，先 <code>mysqld remove</code> 再重新安装。</p>
 <h3 id="3-5-首次登录并修改-root-密码"><a href="#3-5-首次登录并修改-root-密码" class="headerlink" title="3.5 首次登录并修改 root 密码"></a>3.5 首次登录并修改 root 密码</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -u 指定用户，-p 表示接下来交互式输入密码</span></span><br><span class="line">mysql -uroot -p</span><br><span class="line"><span class="comment"># 因为用了 --initialize-insecure，提示密码时直接回车即可进入</span></span><br></pre></td></tr></table></figure>
 
-<p>进去之后第一件事就是改密码，空密码的 root 等于把大门敞开。</p>
+<p>进去第一件事是改密码。root 空密码，等于大门敞着还贴了张”欢迎光临”。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 8.0 与 5.7 通用；修改 root 本地登录的密码</span></span><br><span class="line"><span class="keyword">ALTER</span> <span class="keyword">USER</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="keyword">BY</span> <span class="string">&#x27;MyNewPass@123&#x27;</span>;</span><br><span class="line"><span class="comment">-- 让权限变更立即生效（ALTER USER 通常已自动生效，写上更稳妥）</span></span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
 
 <p>退出再 <code>mysql -uroot -p</code>，只有新密码能进去。如果你的旧客户端连 8.0 报加密插件错误，改密时顺便指定老插件：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 把 root 的加密插件切回老版本，兼容旧客户端</span></span><br><span class="line"><span class="keyword">ALTER</span> <span class="keyword">USER</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="keyword">WITH</span> mysql_native_password <span class="keyword">BY</span> <span class="string">&#x27;MyNewPass@123&#x27;</span>;</span><br></pre></td></tr></table></figure>
 
-<h2 id="四、Linux-下安装：包管理器与二进制包两条路线"><a href="#四、Linux-下安装：包管理器与二进制包两条路线" class="headerlink" title="四、Linux 下安装：包管理器与二进制包两条路线"></a>四、Linux 下安装：包管理器与二进制包两条路线</h2><h3 id="4-1-路线一：用-apt-或-yum-安装（最省事）"><a href="#4-1-路线一：用-apt-或-yum-安装（最省事）" class="headerlink" title="4.1 路线一：用 apt 或 yum 安装（最省事）"></a>4.1 路线一：用 apt 或 yum 安装（最省事）</h3><p>Ubuntu&#x2F;Debian 用 apt，CentOS&#x2F;RHEL 用 yum。包名拿不准时先搜一下，别盲目敲星号。</p>
+<h2 id="四、Linux-下安装：包管理器与二进制包两条路线"><a href="#四、Linux-下安装：包管理器与二进制包两条路线" class="headerlink" title="四、Linux 下安装：包管理器与二进制包两条路线"></a>四、Linux 下安装：包管理器与二进制包两条路线</h2><h3 id="4-1-路线一：用-apt-或-yum-安装（最省事）"><a href="#4-1-路线一：用-apt-或-yum-安装（最省事）" class="headerlink" title="4.1 路线一：用 apt 或 yum 安装（最省事）"></a>4.1 路线一：用 apt 或 yum 安装（最省事）</h3><p>Ubuntu&#x2F;Debian 用 apt，CentOS&#x2F;RHEL 用 yum。包名拿不准就先搜，别照着老教程敲 <code>apt install mysql*</code>——它能给你装上一堆用不着的东西。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt search mysql                 <span class="comment"># 先搜，确认包名</span></span><br><span class="line"><span class="built_in">sudo</span> apt install mysql-server         <span class="comment"># 安装服务端；老资料写 apt install mysql* 也能装上</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl start mysql            <span class="comment"># 启动服务</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> mysql           <span class="comment"># 设置开机自启</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl status mysql           <span class="comment"># 查看运行状态</span></span><br></pre></td></tr></table></figure>
 
 <p>yum 环境下把安装命令换成：</p>
@@ -289,7 +354,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> systemctl start mysqld</span><br></pre></td></tr></table></figure>
 
 <p>配置文件位置要看你装的是哪家包：Debian&#x2F;Ubuntu 一般在 <code>/etc/mysql/my.cnf</code>，RHEL&#x2F;CentOS 在 <code>/etc/my.cnf</code>；某个人专用的设置写在 <code>~/.my.cnf</code>。</p>
-<p>临时密码也不是人人都有：只有用 yum 装的官方包才会在启动时生成，位置是 <code>/var/log/mysqld.log</code>，用 <code>grep &#39;temporary password&#39; /var/log/mysqld.log</code> 就能捞出来；Ubuntu 用 apt 装的那个版本，root 默认走 <code>auth_socket</code> 认证，连密码都不需要，<code>sudo mysql</code> 直接进，别在日志里白找半小时。😅 进去之后执行安全向导，按提示回答即可：</p>
+<p>临时密码也不是人人都有：只有用 yum 装的官方包才会在启动时生成，位置是 <code>/var/log/mysqld.log</code>，用 <code>grep &#39;temporary password&#39; /var/log/mysqld.log</code> 就能捞出来；Ubuntu 用 apt 装的那个版本，root 默认走 <code>auth_socket</code> 认证，连密码都不需要，<code>sudo mysql</code> 直接进，别在日志里白找半小时——这一点很多人蹲过。进去之后执行安全向导，按提示回答即可：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> mysql_secure_installation</span><br><span class="line"><span class="comment"># 向导会问是否设置密码强度校验、是否删除匿名用户、是否禁止 root 远程登录等，按需回答 y/n</span></span><br></pre></td></tr></table></figure>
 
 <p>启动、停止、重启、查看状态、设置自启，分别对应 <code>start</code>、<code>stop</code>、<code>restart</code>、<code>status</code>、<code>enable</code>，把上面命令里的动词换掉就行。</p>
@@ -376,8 +441,8 @@
 <td>最重要的性能参数之一</td>
 </tr>
 </tbody></table>
-<p>排错时记住三板斧：看 data 目录是否为空、看 basedir&#x2F;datadir 路径是否正确、看 data 目录属主是否和运行用户一致。绝大多数”服务起不来”都出在这三点上。</p>
-<h2 id="六、图形化客户端（GUI）怎么选"><a href="#六、图形化客户端（GUI）怎么选" class="headerlink" title="六、图形化客户端（GUI）怎么选"></a>六、图形化客户端（GUI）怎么选</h2><p>命令行熟练之后效率很高，但日常浏览数据、设计表结构，图形化工具确实更直观。下面是常见选择：</p>
+<p>服务起不来的时候，按顺序看三样：data 目录是不是空的、basedir 和 datadir 写得对不对、data 目录的属主跟运行用户是不是同一个。九成的启动失败都在这三条里。</p>
+<h2 id="六、图形化客户端（GUI）怎么选"><a href="#六、图形化客户端（GUI）怎么选" class="headerlink" title="六、图形化客户端（GUI）怎么选"></a>六、图形化客户端（GUI）怎么选</h2><p>命令行敲熟了其实更快，但翻数据、看表结构的时候，图形界面确实省眼睛。常见的有这几个：</p>
 <table>
 <thead>
 <tr>
@@ -429,7 +494,8 @@
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Linux 下确认 3306 端口确实在监听</span></span><br><span class="line">ss -lntp | grep 3306</span><br></pre></td></tr></table></figure>
 
-<h2 id="五个动作，安装就通了"><a href="#五个动作，安装就通了" class="headerlink" title="五个动作，安装就通了"></a>五个动作，安装就通了</h2><p>安装 MySQL 的关键不是”点下一步”，而是理解四个动作：写配置告诉它程序和数据各放哪里，初始化生成系统库与 root 账号，注册服务让它长期运行，登录后立刻改掉空密码。Windows 用 ZIP 包时盯紧 my.ini 里的 basedir 和 datadir，Linux 用二进制包时别忘了创建 mysql 用户并给 data 目录授权。版本上优先选 8.0，遇到老客户端再退回 mysql_native_password 插件。把这套流程走通，后面所有的查询、权限和优化才有落脚点。</p>
+<h2 id="四个动作，安装就通了"><a href="#四个动作，安装就通了" class="headerlink" title="四个动作，安装就通了"></a>四个动作，安装就通了</h2><p>安装 MySQL 真正要过的不是”点下一步”，是四件事：写配置告诉它程序和数据放哪，初始化把系统库和 root 建出来，注册服务让它长期在后台，登录后立刻把空密码换掉。</p>
+<p>Windows 用 ZIP 包，盯紧 my.ini 里的 basedir 和 datadir；Linux 用二进制包，别忘了建 mysql 用户、给 data 目录授权。版本优先 8.0，撞上老客户端再退回 mysql_native_password。这套走通了，后面的查询、权限、优化才有地方落脚。</p>
 
 
             <!--

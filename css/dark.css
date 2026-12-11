@@ -1,0 +1,474 @@
+/* =========================================================
+   深色模式
+   ---------------------------------------------------------
+   原 style.css / home.css / toc.css 里的浅色是硬编码的，这里
+   不改动它们，只在 html[data-theme="dark"] 下按选择器覆盖，
+   浅色模式走的仍然是原来那套，出问题也好回退。
+
+   data-theme 由两处维护：
+   1) head.ejs 里那段内联脚本（首屏前执行，避免白屏闪一下）
+   2) js/script.js 底部的「配色切换」控制器（点击 / 系统变化）
+   这里只认最终结果：light 或 dark。
+   ========================================================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #16151a;
+}
+
+html[data-theme="dark"] body {
+    background-color: #16151a;
+    color: #d5d3da;
+}
+
+html[data-theme="dark"] a {
+    color: #d5d3da;
+}
+
+html[data-theme="dark"] a:hover,
+html[data-theme="dark"] a:focus,
+html[data-theme="dark"] a.active {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] hr {
+    border-color: #2a2831;
+}
+
+/*-----------------------------导航------------------------------*/
+/* 手机端下拉菜单：白底黑字要翻过来 */
+html[data-theme="dark"] .navbar-default .navbar-collapse {
+    background: #1f1e24;
+    box-shadow: rgba(0, 0, 0, 0.5) 0 1px 6px, rgba(0, 0, 0, 0.6) 0 1px 4px;
+}
+
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a {
+    color: #cfccd6;
+}
+
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a:hover,
+html[data-theme="dark"] .navbar-default .navbar-nav > li > a:focus {
+    color: rgb(240, 130, 170);
+}
+
+/* 滚动后吸顶的那条：原来是半透明白底 */
+html[data-theme="dark"] .navbar-custom.is-fixed {
+    background-color: rgba(22, 21, 26, 0.92);
+    border-bottom-color: #2a2831;
+}
+
+html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand,
+html[data-theme="dark"] .navbar-custom.is-fixed .nav li a {
+    color: #d5d3da;
+}
+
+html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand:hover,
+html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand:focus,
+html[data-theme="dark"] .navbar-custom.is-fixed .nav li a:hover,
+html[data-theme="dark"] .navbar-custom.is-fixed .nav li a:focus {
+    color: rgb(240, 130, 170);
+}
+
+/* 头图渐变：亮色渐变在深色页面上太刺眼，压暗一档 */
+html[data-theme="dark"] .intro-header {
+    background-color: #2b2340;
+    background-image: linear-gradient(135deg, #43253c 0%, #452a45 38%, #332a4d 72%, #232849 100%);
+}
+
+html[data-theme="dark"] .intro-header.bing-loaded::before {
+    background: rgba(12, 10, 16, 0.42);
+}
+
+/*------------------------------页脚------------------------------*/
+/* Bootstrap 的 .text-muted 是 #777，压在 #16151a 上偏暗 */
+html[data-theme="dark"] .text-muted {
+    color: #8d8a96;
+}
+
+html[data-theme="dark"] footer .copyright a {
+    color: #7aa7d8;
+}
+
+html[data-theme="dark"] footer .copyright a:hover,
+html[data-theme="dark"] footer .copyright a:focus {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .beian-dot {
+    color: #44424e;
+}
+
+html[data-theme="dark"] .beian-values .beian-sep {
+    color: #44424e;
+}
+
+/*--------------------------侧边栏组件--------------------------*/
+/* Bootstrap 的 .panel 默认白底，侧边栏外面套的就是它 */
+html[data-theme="dark"] .panel {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+html[data-theme="dark"] .categoryWidget h3,
+html[data-theme="dark"] .archiveWidget h3,
+html[data-theme="dark"] .bs-docs-sidebar h4 {
+    border-bottom-color: #2a2831;
+}
+
+html[data-theme="dark"] .categoryWidget .category,
+html[data-theme="dark"] .categoryWidget .categoryName {
+    color: #c8c5cf;
+}
+
+html[data-theme="dark"] .categoryWidget .category span i,
+html[data-theme="dark"] .categoryWidget .categoryName span i,
+html[data-theme="dark"] .archiveWidget .arch-toggle {
+    color: #6b6875;
+}
+
+html[data-theme="dark"] .categoryWidget .category:hover,
+html[data-theme="dark"] .categoryWidget .category:focus,
+html[data-theme="dark"] .categoryWidget .category.active,
+html[data-theme="dark"] .categoryWidget .categoryName:hover,
+html[data-theme="dark"] .categoryWidget .categoryName:focus,
+html[data-theme="dark"] .categoryWidget .categoryName.active,
+html[data-theme="dark"] .archiveWidget .arch-toggle:hover,
+html[data-theme="dark"] .archiveWidget .arch-toggle:focus-visible {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .categoryWidget .category:hover span i,
+html[data-theme="dark"] .categoryWidget .category:focus span i,
+html[data-theme="dark"] .categoryWidget .category.active span i,
+html[data-theme="dark"] .categoryWidget .categoryName:hover span i,
+html[data-theme="dark"] .categoryWidget .categoryName:focus span i,
+html[data-theme="dark"] .categoryWidget .categoryName.active span i {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .archiveWidget .arch-posts ul {
+    border-left-color: #2a2831;
+}
+
+html[data-theme="dark"] .archiveWidget .arch-posts a {
+    color: #8d8a96;
+}
+
+html[data-theme="dark"] .archiveWidget .arch-posts a:hover {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .tagWidget a {
+    background: #2b2933;
+    color: #c8c5cf;
+}
+
+html[data-theme="dark"] .tagWidget a:hover,
+html[data-theme="dark"] .tagWidget a.active {
+    color: rgb(240, 130, 170);
+}
+
+/* 目录（toc.css） */
+html[data-theme="dark"] .bs-docs-sidebar .nav > li > a {
+    color: #9a97a3;
+}
+
+html[data-theme="dark"] .bs-docs-sidebar .nav > li > a:hover,
+html[data-theme="dark"] .bs-docs-sidebar .nav > li > a:focus,
+html[data-theme="dark"] .bs-docs-sidebar .nav > .active > a,
+html[data-theme="dark"] .bs-docs-sidebar .nav > .active:hover > a,
+html[data-theme="dark"] .bs-docs-sidebar .nav > .active:focus > a {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .sidebar-scroll {
+    scrollbar-color: #3a3644 transparent;
+}
+
+html[data-theme="dark"] .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #3a3644;
+}
+
+/* 赞赏码：二维码本身是白底的图，只把外框和阴影换掉 */
+html[data-theme="dark"] .rewardWidget img {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+/*---------------------------文章卡片---------------------------*/
+html[data-theme="dark"] .post-preview {
+    background: #1f1e24;
+    border-color: #2a2831;
+    border-bottom-color: #2a2831;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .post-preview:hover {
+    border-color: rgba(230, 97, 140, 0.5);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .post-container .post-preview a,
+html[data-theme="dark"] .post-container .post-list a,
+html[data-theme="dark"] .post-title > a {
+    color: #d5d3da;
+}
+
+html[data-theme="dark"] .post-container .post-preview a:hover,
+html[data-theme="dark"] .post-container .post-preview a:focus,
+html[data-theme="dark"] .post-container .post-list a:hover,
+html[data-theme="dark"] .post-container .post-list a:focus,
+html[data-theme="dark"] .post-preview:hover .post-title {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .post-list {
+    border-bottom-color: #2a2831;
+}
+
+html[data-theme="dark"] .post-meta {
+    color: #8d8a96;
+}
+
+html[data-theme="dark"] .post-preview:hover .post-title .post-meta {
+    color: #8d8a96;
+}
+
+html[data-theme="dark"] .post-excerpt {
+    color: #9a97a3;
+}
+
+html[data-theme="dark"] .post-list .post-list-tags span,
+html[data-theme="dark"] .post-list .post-list-tags a {
+    color: #8d8a96;
+}
+
+/* 标签 chip */
+html[data-theme="dark"] .tags .tag,
+html[data-theme="dark"] .post-container .tag {
+    background: #262430;
+    color: #b3aec0;
+}
+
+html[data-theme="dark"] .tags .tag:hover,
+html[data-theme="dark"] .post-container .tag:hover {
+    background: rgba(230, 97, 140, 0.2);
+    color: rgb(240, 130, 170);
+}
+
+/* 文章头图上的标签是白描边，跟着图片走，不动 */
+html[data-theme="dark"] .post-container .tags a {
+    color: #b3aec0;
+    border-color: #45424f;
+}
+
+html[data-theme="dark"] .post-container .tags a:hover,
+html[data-theme="dark"] .post-container .tags a:active {
+    color: rgb(240, 130, 170);
+    border-color: rgb(240, 130, 170);
+}
+
+/* ----------------------------正文 ----------------------------*/
+html[data-theme="dark"] .post-container a {
+    color: #7aa7d8;
+}
+
+html[data-theme="dark"] .post-container a:hover,
+html[data-theme="dark"] .post-container a:focus {
+    color: rgb(240, 130, 170);
+}
+
+html[data-theme="dark"] .post-container blockquote {
+    background: #221f27;
+    border-left-color: rgba(230, 97, 140, 0.55);
+    color: #b9b4c2;
+}
+
+html[data-theme="dark"] .post-container table th,
+html[data-theme="dark"] .post-container table td {
+    border-color: #2e2c35;
+}
+
+html[data-theme="dark"] .post-container table th {
+    background: #232128;
+}
+
+html[data-theme="dark"] .post-container table tr:hover td {
+    background: #1d1c22;
+}
+
+html[data-theme="dark"] .post-container p code,
+html[data-theme="dark"] .post-container li code {
+    background: #2a2731;
+    color: #f08fb0;
+}
+
+/* 代码块本身是暗色主题（highlight.css），深色模式下只要把外发光收一收 */
+html[data-theme="dark"] .post-container pre,
+html[data-theme="dark"] .post-container .highlight {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .post-container img {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* 上一篇 / 下一篇 */
+html[data-theme="dark"] .pager li > a {
+    background-color: #1f1e24;
+    border-color: #2e2c35;
+    color: #cfccd6;
+}
+
+html[data-theme="dark"] .pager li > a:hover,
+html[data-theme="dark"] .pager li > a:focus {
+    background-color: rgba(230, 97, 140, 0.16);
+    border-color: rgba(230, 97, 140, 0.45);
+    color: rgb(240, 130, 170);
+}
+
+/* 关于页社交图标 */
+html[data-theme="dark"] .social-links .fa-circle {
+    color: #33313b;
+}
+
+html[data-theme="dark"] .social-links .fa-inverse,
+html[data-theme="dark"] .social-links .social-svg {
+    color: #c8c5cf;
+}
+
+/* =========================================================
+   配色开关（桌面端在「主页」左边，手机端在三横线左边）
+   ---------------------------------------------------------
+   三颗小按钮：浅色 / 深色 / 跟随系统。选中态靠 aria-pressed 高亮。
+   颜色随导航栏所处状态走：压在头图上用白，吸顶白底用灰，深色模式反过来。
+   注意 li 的 display 必须带 .nav > 前缀，否则被 Bootstrap 的
+   `.nav > li { display: block }` 压掉，垂直居中会失效（贴顶）。
+   ========================================================= */
+.nav > li.theme-switch-wrap {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 8px 0 10px;
+}
+
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* 手机端那颗默认不出现（必须排在 .theme-switch 之后，否则被它的 display 盖回去） */
+.theme-switch.theme-switch--mobile {
+    display: none;
+}
+
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s ease, color .2s ease;
+}
+
+.theme-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.theme-btn[aria-pressed="true"] {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid rgb(230, 97, 140);
+    outline-offset: 1px;
+}
+
+.theme-btn i {
+    pointer-events: none;
+}
+
+/* 吸顶状态：白底深字 */
+.navbar-custom.is-fixed .theme-switch {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.navbar-custom.is-fixed .theme-btn {
+    color: rgba(64, 64, 64, 0.62);
+}
+
+.navbar-custom.is-fixed .theme-btn:hover {
+    color: rgb(230, 97, 140);
+    background: rgba(230, 97, 140, 0.1);
+}
+
+.navbar-custom.is-fixed .theme-btn[aria-pressed="true"] {
+    color: #fff;
+    background: rgb(230, 97, 140);
+}
+
+/* 深色模式 + 吸顶：深底浅字 */
+html[data-theme="dark"] .navbar-custom.is-fixed .theme-switch {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn {
+    color: rgba(220, 218, 228, 0.68);
+}
+
+html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn:hover {
+    color: rgb(240, 130, 170);
+    background: rgba(230, 97, 140, 0.18);
+}
+
+html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn[aria-pressed="true"] {
+    color: #fff;
+    background: rgb(230, 97, 140);
+}
+
+/* 手机端：菜单里的那颗藏起来，改用三横线左边那颗。
+   它压在头图上，用默认的白图标那套颜色就够了，不跟着下拉菜单的白底走。 */
+@media (max-width: 767px) {
+    .nav > li.theme-switch-wrap {
+        display: none;
+    }
+
+    .navbar-header .theme-switch--mobile {
+        display: flex;
+        align-items: center;
+        float: right;
+        height: 60px;
+        padding: 0 2px;
+        margin-right: 6px;
+    }
+}
+
+/* 手机端太窄时按钮窄一点，别把品牌名挤没了 */
+@media (max-width: 400px) {
+    .navbar-header .theme-btn {
+        width: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-btn {
+        transition: none;
+    }
+}

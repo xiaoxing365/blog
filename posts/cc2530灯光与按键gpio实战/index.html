@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>cc2530灯光与按键gpio实战 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -156,6 +175,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -166,18 +186,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -192,10 +246,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -212,12 +276,20 @@
                 post-container
             ">
 
-            <p>让一盏灯亮起来，是接触任何一块开发板时最让人有成就感的瞬间；而按一下按键就能切换灯的状态，才算真正实现了”人机对话”。这两件事分别对应数字 IO 的两种基本能力——输出和输入。下面就用 CC2530 把这两个能力串起来，顺便把背后绕不开的位运算和寄存器配置讲清楚。</p>
-<h2 id="用宏定义把引脚和器件绑定"><a href="#用宏定义把引脚和器件绑定" class="headerlink" title="用宏定义把引脚和器件绑定"></a>用宏定义把引脚和器件绑定</h2><p>程序里如果到处写 P1_0、P1_3 这样的名字，读起来很费劲，改电路时也容易漏改。C 语言提供了 <code>#define</code> 宏定义，可以给引脚起一个见名知意的名字，之后整个程序都用这个名字操作。</p>
+            <p>让一个小LED亮起来，是接触任何一块开发板时最让人有成就感的瞬间；而按一下按键就能切换灯的状态，才算真正实现了”人机对话”。<br>这两件事分别对应数字 IO 的两种基本能力——输出和输入。</p>
+<h2 id="用宏定义把引脚和器件绑定"><a href="#用宏定义把引脚和器件绑定" class="headerlink" title="用宏定义把引脚和器件绑定"></a>用宏定义把引脚和器件绑定</h2><p>程序里如果到处写 P1_0、P1_3 这样的名字，记起来和写起来都很费劲，改电路时也容易漏改。</p>
+<p>那怎么办？😯</p>
+<p>当然有办法！</p>
+<p>C 语言提供了基础的 <code>#define</code> 宏定义，可以给引脚起一个见名知意的名字，之后整个程序都用这个名字操作。</p>
+<p>所以到底是啥？</p>
+<p><del>说白了就是——起外号！就比如，有人长得比较胖，但是名字你又没记住，那叫他什么？比如叫小胖，但你要让他知道你叫小胖是在叫他，所以要告诉他（当然在现实中你要让他同意才行哦！）</del></p>
+<p>用法就是<code>#define 你想让它叫啥 原来的名字</code></p>
+<p><del>当然，那个你给起的名字不能一会一个一样的，搞得全部的人你都叫他小胖，那就是叫一声，一推人说：“干啥？”。就问你你懵不懵？</del></p>
+<p>所以编译器和电脑也是一样的，看到一样的变量名，它也会不知道怎么办，于是给你一个红色大灯笼<del>（就是报错）</del></p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0       <span class="comment">/* 3 号灯接在 P1_0 */</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED4 P1_1       <span class="comment">/* 4 号灯接在 P1_1 */</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3       <span class="comment">/* 5 号灯接在 P1_3 */</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4       <span class="comment">/* 6 号灯接在 P1_4 */</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> SW1  P1_2       <span class="comment">/* 1 号按键接在 P1_2 */</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> SW2  P0_1       <span class="comment">/* 2 号按键接在 P0_1 */</span></span></span><br></pre></td></tr></table></figure>
 
-<p>注意，具体的引脚编号必须对照开发板的电路原理图来定，不同板子接法可能不同。宏定义本身不占用内存，它在编译前由预处理器直接替换成对应的引脚名。另外有一点要纠正：决定引脚是输入还是输出的寄存器是 <strong>DIR</strong>（0 为输入，1 为输出），SEL 只决定引脚是普通 IO 还是外设功能，这两个寄存器千万别搞混。</p>
-<h2 id="位运算：配置寄存器的基本功"><a href="#位运算：配置寄存器的基本功" class="headerlink" title="位运算：配置寄存器的基本功"></a>位运算：配置寄存器的基本功</h2><p>CC2530 的寄存器是 8 位的，每一位控制一个对象，比如 P1DIR 的 8 位分别对应 P1_0 到 P1_7。实际编程时，我们往往只想修改其中几位，而不能影响其他位，这就要靠位运算。</p>
+<p>这里要注意，具体的引脚编号<strong>必须</strong>对照开发板的电路原理图来定，不同的板接法可能不同。<br>并且宏定义本身不占用内存，它在编译前由预处理器直接替换成对应的引脚名。另外有一点要纠正：决定引脚是输入还是输出的寄存器是 <strong>DIR</strong>（0 为输入，1 为输出），SEL 只决定引脚是普通 IO 还是外设功能，这两个寄存器千万别搞混。至于按键的宏为什么叫 SW1 而不是 SW，电路图上就这么标的，我也没查到出处，照抄就行。</p>
+<h2 id="位运算：配置寄存器的基本功"><a href="#位运算：配置寄存器的基本功" class="headerlink" title="位运算：配置寄存器的基本功"></a>位运算：配置寄存器的基本功</h2><p>CC2530 的寄存器是 8 位的，每一位控制一个，比如 P1DIR 的 8 位分别对应 P1_0 到 P1_7。实际编程时，我们往往只想修改其中几位，而不能影响其他位，这就要靠位运算。</p>
 <table>
 <thead>
 <tr>
@@ -246,15 +318,17 @@
 <td>配合 <code>&amp;</code> 生成”清除掩码”</td>
 </tr>
 </tbody></table>
-<p>以 <code>0x1B</code> 为例，它的二进制是 <code>0001 1011</code>，对应 P1_0、P1_1、P1_3、P1_4 四个位。要把这四位设成普通 IO 并设为输出，通常写成：</p>
+<p>以 <code>0x1B</code> 为例，它的二进制是 <code>0001 1011</code>，从右向左分别对应 P1_0、P1_1、P1_3、P1_4 四个位（看不出来？没有2啊！）。要把这四位设成普通 IO 并设为输出，通常写成：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">P1SEL &amp;= ~<span class="number">0x1B</span>;    <span class="comment">/* ~0x1B = 1110 0100，&amp; 运算把相关位清零 */</span></span><br><span class="line">P1DIR |=  <span class="number">0x1B</span>;    <span class="comment">/* | 运算把相关位置 1 */</span></span><br></pre></td></tr></table></figure>
 
-<p><code>&amp;= ~掩码</code> 是”清零某几位”的固定写法，<code>|= 掩码</code> 是”置 1 某几位”的固定写法。十六进制和二进制的转换可以借助系统计算器，记住 0x1B、0x04、0x40 这几个常用值对应的二进制，配置起来会快很多。还要提醒一句：<code>signed</code> 和 <code>unsigned</code> 的区别在于能否表示负数，<code>unsigned int</code> 的取值范围更大，延时函数的形参通常用 <code>unsigned int</code>。</p>
-<h2 id="输出实战：让-LED-依次亮灭"><a href="#输出实战：让-LED-依次亮灭" class="headerlink" title="输出实战：让 LED 依次亮灭"></a>输出实战：让 LED 依次亮灭</h2><p>光点亮四盏灯太静态，加点动感：P1 口那四盏按顺序轮流亮，跑出流水灯。方向照旧设成输出，剩下的交给一个空循环——它存在的意义就是”浪费”时间，浪费到肉眼能看出停顿。</p>
+<p><code>&amp;= ~掩码</code> 是”清零某几位”的固定写法，<code>|= 掩码</code> 是”置 1 某几位”的固定写法。十六进制和二进制的转换可以借助系统计算器，记住 0x1B、0x04、0x40 这几个常用值对应的二进制，配置起来会快很多。</p>
+<h2 id="输出实战：让-LED-依次亮灭"><a href="#输出实战：让-LED-依次亮灭" class="headerlink" title="输出实战：让 LED 依次亮灭"></a>输出实战：让 LED 依次亮灭</h2><p>光点亮四盏灯太静态，加点动感：P1 口那四盏按顺序轮流亮，跑出流水灯。方向照旧设成输出，剩下的交给一个空循环——它存在的意义就是”浪费”时间，浪费到肉眼能看出停顿。这一段真正费神的不是代码，是宏定义：引脚号一旦和电路图对不上，灯就是不亮，编译还一声不响，只能一个脚一个脚去试。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span>        <span class="comment">/* 芯片寄存器定义 */</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED4 P1_1</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4</span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Delay</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> t)</span>;  <span class="comment">/* 函数声明：main 写在前面时需要 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">run</span><span class="params">(<span class="type">void</span>)</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    initPort();</span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        run();               <span class="comment">/* 主循环反复执行流水灯逻辑 */</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* 延时函数：形参 t 递减到 0 时退出，用来放慢灯的变化速度 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">Delay</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> t)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">while</span> (t--);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x1B</span>;          <span class="comment">/* 0001 1011：相关引脚设为普通 IO */</span></span><br><span class="line">    P1DIR |=  <span class="number">0x1B</span>;          <span class="comment">/* 相关引脚设为输出，用来点灯 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">run</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    LED3 = <span class="number">1</span>; Delay(<span class="number">60000</span>);  <span class="comment">/* 点亮，停一会儿 */</span></span><br><span class="line">    LED4 = <span class="number">1</span>; Delay(<span class="number">60000</span>);</span><br><span class="line">    LED5 = <span class="number">1</span>; Delay(<span class="number">60000</span>);</span><br><span class="line">    LED6 = <span class="number">1</span>; Delay(<span class="number">60000</span>);</span><br><span class="line"></span><br><span class="line">    LED3 = <span class="number">0</span>; Delay(<span class="number">60000</span>);  <span class="comment">/* 熄灭，停一会儿 */</span></span><br><span class="line">    LED4 = <span class="number">0</span>; Delay(<span class="number">60000</span>);</span><br><span class="line">    LED5 = <span class="number">0</span>; Delay(<span class="number">60000</span>);</span><br><span class="line">    LED6 = <span class="number">0</span>; Delay(<span class="number">60000</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>因为 main 函数写在了文件开头，编译器读到它时还不知道下面有哪些自定义函数，所以前面必须有函数声明，否则会报找不到函数的错误。</p>
+<p>这几行函数声明，大概是刚学 C 时最让人困惑的地方：main 里明明已经写了 <code>initPort();</code>，为什么上面还要把名字再抄一遍。<br>原因在于编译器是从上往下读的，读到 main 的时候还没见过下面那两个函数，只能先靠声明告诉编译器知道”有这么个东西”。把它们删掉，编译立刻报找不到函数。</p>
+<p>所以有时候，基本都把自定义函数写在 main 之前，这样就不会有这个问题了，有时候也能省很多。</p>
 <p>四盏 LED 依次点亮、再依次熄灭，周而复始；延时参数越短，流水速度越快。</p>
+<p>顺手记一个省事的写法：想让四盏灯一次全灭，不必写四行 <code>LED3 = 0</code>，一句 <code>P1 &amp;= ~0x1B</code> 就把这四位一起清掉。前者像一件一件去小卖部买，后者是直接去批发——结果一样，敲的字少一截。批量操作一个端口时，这种写法能省下不少重复代码。</p>
 <h2 id="输入实战：上拉、下拉与三态的选择"><a href="#输入实战：上拉、下拉与三态的选择" class="headerlink" title="输入实战：上拉、下拉与三态的选择"></a>输入实战：上拉、下拉与三态的选择</h2><p>要点亮 LED，把 DIR 设为输出、写 1 即可；要读按键，则要把 DIR 设为输入，还要进一步决定引脚的电气模式。CC2530 用 P0INP、P1INP、P2INP 来配置输入模式，三者的关系如下：</p>
 <table>
 <thead>
@@ -284,15 +358,15 @@
 <td>总线复用等特殊场合</td>
 </tr>
 </tbody></table>
-<p>这里有个容易踩坑的地方：<strong>不管是 P0 还是 P1，最终的上拉&#x2F;下拉选择都要通过 P2INP 来确认</strong>。P2INP 的第 7、6、5 位分别对应 P0、P1、P2 端口，置 0 表示上拉，置 1 表示下拉。例如把 P1_2 配成上拉输入，需要先把 P1INP 的对应位清 0，再把 P2INP 的第 6 位清 0：</p>
+<p>这里有个容易跌到的地方：<strong>不管是 P0 还是 P1，最终的上拉&#x2F;下拉选择都要通过 P2INP 来确认</strong>。P2INP 的第 7、6、5 位分别对应 P0、P1、P2 端口，置 0 表示上拉，置 1 表示下拉。最绕的是 P2 自己——它的输入模式同样由 P2INP 决定，等于对着同一个寄存器要配两遍，第一次遇到会以为写重了。例如把 P1_2 配成上拉输入，需要先把 P1INP 的对应位清 0，再把 P2INP 的第 6 位清 0：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">P1DIR &amp;= ~<span class="number">0x04</span>;          <span class="comment">/* 0000 0100：把 P1_2 设为输入 */</span></span><br><span class="line">P1INP &amp;= ~<span class="number">0x04</span>;          <span class="comment">/* 使用上拉或下拉模式 */</span></span><br><span class="line">P2INP &amp;= ~<span class="number">0x40</span>;          <span class="comment">/* 0100 0000 第 6 位清 0：P1 端口选择上拉 */</span></span><br></pre></td></tr></table></figure>
 
 <p>至于三态模式，基础开发中很少用到，它让引脚处于高阻抗状态，相当于断开连接，多用于多路复用的总线系统，避免多个设备同时驱动同一根信号线造成冲突。</p>
-<h2 id="按键防抖与-LED-状态取反"><a href="#按键防抖与-LED-状态取反" class="headerlink" title="按键防抖与 LED 状态取反"></a>按键防抖与 LED 状态取反</h2><p>接下来轮到输入。想按一下就让灯翻个面，可机械按键并不老实：触点闭合、断开那一瞬会抖好几下，只判断一次很可能被当成连按；而按住不放时，又得保证它只翻一次。</p>
+<h2 id="按键防抖与-LED-状态取反"><a href="#按键防抖与-LED-状态取反" class="headerlink" title="按键防抖与 LED 状态取反"></a>按键防抖与 LED 状态取反</h2><p>接下来轮到输入。想按一下就让灯翻个面，可机械按键并不老实：触点闭合、断开那一瞬会抖好几下，只判断一次很可能被当成连按。少写一句 <code>while (SW1 == 0);</code> 的后果很容易碰上——按一下，灯翻了好几次，看着像板子已经坏了。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED4 P1_1</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> SW1  P1_2</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> SW2  P0_1</span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Delay</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> t)</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">run</span><span class="params">(<span class="type">void</span>)</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    initPort();</span><br><span class="line">    run();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Delay</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> t)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">while</span> (t--);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">/* LED 部分：设为普通 IO、输出 */</span></span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x1B</span>;         <span class="comment">/* 0001 1011：P1_0/1/3/4 设为普通 IO */</span></span><br><span class="line">    P1DIR |=  <span class="number">0x1B</span>;         <span class="comment">/* 设为输出 */</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">/* SW1（P1_2）部分：输入 + 上拉 */</span></span><br><span class="line">    P1DIR &amp;= ~<span class="number">0x04</span>;         <span class="comment">/* 0000 0100：P1_2 设为输入 */</span></span><br><span class="line">    P1INP &amp;= ~<span class="number">0x04</span>;         <span class="comment">/* 使用上拉/下拉模式 */</span></span><br><span class="line">    P2INP &amp;= ~<span class="number">0x40</span>;         <span class="comment">/* P1 端口选择上拉 */</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">/* SW2（P0_1）部分：输入 + 上拉 */</span></span><br><span class="line">    P0DIR &amp;= ~<span class="number">0x02</span>;         <span class="comment">/* 0000 0010：P0_1 对应第 1 位，设为输入 */</span></span><br><span class="line">    P0INP &amp;= ~<span class="number">0x02</span>;         <span class="comment">/* 使用上拉/下拉模式 */</span></span><br><span class="line">    P2INP &amp;= ~<span class="number">0x80</span>;         <span class="comment">/* 第 7 位清 0：P0 端口选择上拉 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">run</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    LED3 = <span class="number">0</span>; LED4 = <span class="number">0</span>; LED5 = <span class="number">0</span>; LED6 = <span class="number">0</span>;   <span class="comment">/* 先全部熄灭 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">if</span> (SW1 == <span class="number">0</span>)                 <span class="comment">/* 上拉时按下为低电平 */</span></span><br><span class="line">        &#123;</span><br><span class="line">            Delay(<span class="number">100</span>);               <span class="comment">/* 延时躲过抖动期 */</span></span><br><span class="line">            <span class="keyword">if</span> (SW1 == <span class="number">0</span>)             <span class="comment">/* 二次确认，确实被按下 */</span></span><br><span class="line">            &#123;</span><br><span class="line">                <span class="keyword">while</span> (SW1 == <span class="number">0</span>);     <span class="comment">/* 等待按键松开，避免连触发 */</span></span><br><span class="line">                LED4 = ~LED4;         <span class="comment">/* 取反：亮变灭，灭变亮 */</span></span><br><span class="line">                LED3 = ~LED3;</span><br><span class="line">                LED5 = ~LED5;</span><br><span class="line">                LED6 = ~LED6;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>这段代码有三个关键点。第一，<code>Delay(100)</code> 加二次判断构成软件防抖：第一次检测到低电平后先等一小段时间，避开机械触点的抖动窗口，再判断一次，仍然为低才认为是有效按下。第二，<code>while (SW1 == 0);</code> 让程序一直等到按键松开，这样按住按键时不会反复触发。第三，<code>LED4 = ~LED4</code> 用取反运算符直接翻转引脚状态，一行就代替了”先亮后灭”的两行代码，这是做状态切换时非常好用的技巧。</p>
-<p>试的时候故意按得又快又碎，再按住不放等一会儿，灯都只翻一次，这关才算过。</p>
+<p>这段代码有三个关键点：第一，<code>Delay(100)</code> 加二次判断构成软件防抖：第一次检测到低电平后先等一小段时间，避开机械触点的抖动窗口，再判断一次，仍然为低才认为是有效按下。第二，<code>while (SW1 == 0);</code> 让程序一直等到按键松开，这样按住按键时不会反复触发。第三，<code>LED4 = ~LED4</code> 用取反运算符直接翻转引脚状态，一行就代替了”先亮后灭”的两行代码，这是做状态切换时非常好用的技巧。</p>
+<p>验的时候别只轻按一下：按得又快又碎试一遍，再按住不放停一会儿。两种情况下灯都只翻一次，这一关才算过。</p>
 <p>从”写 1 点灯”到”读按键翻转灯”，GPIO 的输出与输入两条主线就走通了。接下来如果把”按键事件”换成”时间到了”或”信号变化了”这类外部事件，就自然进入中断的世界——那是下一章要解决的问题。</p>
 
 

@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>cc2530开发入门与iar工程搭建 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -156,6 +175,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -166,18 +186,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -192,10 +246,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -213,7 +277,7 @@
             ">
 
             <p>你家里可能有一个温湿度传感器，隔一会儿就把数据发给网关；也可能有一个无线开关，按一下就能控制灯。这些小设备里往往藏着一颗功耗极低的无线主控芯片，CC2530 就是其中最经典的一颗。它把 8051 处理器和 2.4GHz 无线收发器做在同一块硅片上，是 Zigbee 设备最常见的”大脑”。要把想法变成能跑的程序，第一步是认识它的引脚，第二步是把开发环境搭起来。</p>
-<h2 id="认识-CC2530-无线主控芯片"><a href="#认识-CC2530-无线主控芯片" class="headerlink" title="认识 CC2530 无线主控芯片"></a>认识 CC2530 无线主控芯片</h2><p>CC2530 由德州仪器（Texas Instruments，简称 TI）推出，内部是一颗增强型 8051 内核，外加一个符合 IEEE 802.15.4 标准的 2.4GHz 射频收发器。Zigbee 协议的物理层和媒体访问控制层就跑在这颗射频模块上，所以我们常把它叫作”Zigbee 芯片”。</p>
+<h2 id="认识-CC2530-无线主控芯片"><a href="#认识-CC2530-无线主控芯片" class="headerlink" title="认识 CC2530 无线主控芯片"></a>认识 CC2530 无线主控芯片</h2><p>CC2530 由德州仪器（Texas Instruments）推出，内部是一颗增强型 8051 内核，外加一个符合 IEEE 802.15.4 标准的 2.4GHz 射频收发器。Zigbee 协议的物理层和媒体访问控制层就跑在这颗射频模块上，所以我们常把它叫作”Zigbee 芯片”。</p>
 <p>按片内 Flash 容量，CC2530 分为 F32、F64、F128、F256 几个版本，数字代表闪存大小。本系列开发使用的是 <strong>CC2530F256</strong>，也就是 256KB Flash 的版本，空间足够容纳 Zigbee 协议栈和应用程序。芯片运行时以 32MHz 晶振作为主时钟，并配有一颗 32.768kHz 的低频晶振用于休眠计时。</p>
 <p>初学阶段可以先把它当成一个”带无线功能的普通单片机”：写代码控制引脚高低电平、读按键、用定时器计时、通过串口打印信息，这些操作和学 51 单片机时基本一致。等基础打牢，再研究无线收发部分。</p>
 <h2 id="P0、P1、P2-三组通用-IO-端口"><a href="#P0、P1、P2-三组通用-IO-端口" class="headerlink" title="P0、P1、P2 三组通用 IO 端口"></a>P0、P1、P2 三组通用 IO 端口</h2><p>芯片与外部世界打交道，靠的是一个个引脚。CC2530 把引脚分成 P0、P1、P2 三组，每组最多 8 个，命名成 P0_0 到 P0_7 这样的形式。不过并不是所有引脚都能随意使用。</p>
@@ -228,7 +292,7 @@
 <tbody><tr>
 <td>P0</td>
 <td>P0_0 至 P0_7，共 8 个</td>
-<td>全部可作通用 IO，其中个别引脚常与调试功能复用</td>
+<td>全部可作通用 IO，个别引脚常与串口等外设复用</td>
 </tr>
 <tr>
 <td>P1</td>
@@ -278,8 +342,8 @@
 <td>调试配置文件，保存断点、观察变量等调试信息</td>
 </tr>
 </tbody></table>
-<p>日常备份和迁移工程时，这几个文件要放在一起，只拷 .c 文件会导致配置全部丢失。</p>
-<h2 id="SEL、DIR、INP-三个寄存器怎么分工"><a href="#SEL、DIR、INP-三个寄存器怎么分工" class="headerlink" title="SEL、DIR、INP 三个寄存器怎么分工"></a>SEL、DIR、INP 三个寄存器怎么分工</h2><p>端口的行为由一组特殊功能寄存器控制，初学阶段最常打交道的三个是 SEL、DIR、INP。它们分别管”功能、方向、模式”，职责完全不同，一定要分清。</p>
+<p>但是要注意，日常备份或迁移工程时，这几个文件要放在一起，只拷 .c 文件会导致配置全部丢失！！</p>
+<h2 id="SEL、DIR、INP-三个寄存器怎么分工"><a href="#SEL、DIR、INP-三个寄存器怎么分工" class="headerlink" title="SEL、DIR、INP 三个寄存器怎么分工"></a>SEL、DIR、INP 三个寄存器怎么分工</h2><p>端口的要干啥由一组特殊功能寄存器控制，最常打交道的三个是 SEL、DIR、INP。它们分别管”功能、方向、模式”，干的事情完全不同，一定要分清。每个就相当于对应领域的工程师，啥都会，但是要你下命令。</p>
 <table>
 <thead>
 <tr>
@@ -291,7 +355,7 @@
 </thead>
 <tbody><tr>
 <td>SEL</td>
-<td>功能选择</td>
+<td>每个端口的功能选择</td>
 <td>0 &#x3D; 普通 IO，1 &#x3D; 外设功能</td>
 <td>决定引脚是当通用 IO 用，还是交给串口、定时器等外设</td>
 </tr>
@@ -308,13 +372,13 @@
 <td>当引脚作输入时，决定它的电气连接方式</td>
 </tr>
 </tbody></table>
-<p>这里有一个非常常见的误解需要当面纠正：<strong>SEL 不负责输入或输出，它只决定引脚是普通 IO 还是外设功能；真正决定输入方向的寄存器是 DIR。</strong> 有些资料写成”SEL：0 为输入，1 为输出”，这是错误的，如果照着配置，引脚可能根本不会按预期工作。正确记法是：SEL 管”身份”，DIR 管”方向”，INP 管”输入时的电气模式”。</p>
-<p>所以要点亮一盏 LED，需要两步：先把对应引脚通过 SEL 设成普通 IO，再通过 DIR 设成输出，然后往引脚写 1 或 0 控制亮灭；而读取按键时，则要把 DIR 设成输入，并用 INP 配置上拉或下拉。</p>
-<h2 id="第一个-CC2530-点灯程序"><a href="#第一个-CC2530-点灯程序" class="headerlink" title="第一个 CC2530 点灯程序"></a>第一个 CC2530 点灯程序</h2><p>第一个程序别整花活：P1_0、P1_1、P1_3、P1_4 上那四盏 LED 全点亮，一直亮着不灭。走三步——把头文件包进来，给引脚起个看得懂的名字，方向设成输出，最后往电平寄存器写高。</p>
+<p>这里有一个非常常见的误解需要当面纠正：<strong>SEL 不负责输入或输出，它只决定引脚是普通 IO 还是外设功能；真正决定输入方向的寄存器是 DIR。</strong> 有些资料可能写成”SEL：0 为输入，1 为输出”，这是错误的，如果照着配置，引脚可能根本不会按预期工作。正确记法是：SEL 管”身份”，DIR 管”方向”，INP 管”输入时的电气模式”。</p>
+<p>所以要点亮一盏 LED，需要两步：先把对应引脚通过 SEL 设成普通 I&#x2F;O，再通过 DIR 设成输出，然后往引脚写 1 或 0 控制亮灭；而读取按键时，则要把 DIR 设成输入，并用 INP 配置上拉或下拉。</p>
+<h2 id="第一个-CC2530-点灯程序"><a href="#第一个-CC2530-点灯程序" class="headerlink" title="第一个 CC2530 点灯程序"></a>第一个 CC2530 点灯程序</h2><p>第一个程序别整花活：P1_0、P1_1、P1_3、P1_4 上那四盏 LED 全点亮，一直亮着不灭。<br>走三步——把头文件包进来，给引脚起个看得懂的名字，方向设成输出，最后往电平寄存器写高。</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;ioCC2530.h&quot;</span>        <span class="comment">/* 芯片寄存器定义，必须首先包含 */</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 用宏给引脚起一个见名知意的名字 */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED3 P1_0</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED4 P1_1</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED5 P1_3</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LED6 P1_4</span></span><br><span class="line"></span><br><span class="line"><span class="comment">/* 端口初始化：先选功能，再定方向 */</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">initPort</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    P1SEL &amp;= ~<span class="number">0x1B</span>;          <span class="comment">/* 0x1B=0001 1011，清位后把 4 个引脚设为普通 IO */</span></span><br><span class="line">    P1DIR |=  <span class="number">0x1B</span>;          <span class="comment">/* 对应位置 1，把这 4 个引脚设为输出 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    initPort();              <span class="comment">/* 初始化端口 */</span></span><br><span class="line"></span><br><span class="line">    LED3 = <span class="number">1</span>;                <span class="comment">/* 输出高电平，点亮 LED3 */</span></span><br><span class="line">    LED4 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED4 */</span></span><br><span class="line">    LED5 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED5 */</span></span><br><span class="line">    LED6 = <span class="number">1</span>;                <span class="comment">/* 点亮 LED6 */</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="number">1</span>);               <span class="comment">/* 停在这里，保持当前状态 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>代码里 <code>0x1B</code> 的二进制是 <code>0001 1011</code>，正好对应 P1_0、P1_1、P1_3、P1_4 四个位。<code>&amp;= ~0x1B</code> 把这几位清成 0（设为普通 IO），<code>|= 0x1B</code> 把这几位置成 1（设为输出），其余位保持原样不受影响——这种”只动相关位”的写法是嵌入式开发的基本功。另外，标准 C 里 main 通常返回 int，而 8051 这里习惯写成 <code>void main(void)</code>，不带返回值。</p>
-<p>下载下去，四盏灯应当同时亮着不灭。哪盏不亮，先核对宏定义里的引脚号和电路图对不对得上，再看看芯片型号是不是选成了 CC2530F256。</p>
+<p>代码里 <code>0x1B</code> 的二进制是 <code>0001 1011</code>，从右到左正好对应 P1_0、P1_1、P1_3、P1_4 四个位（没有2）。<code>&amp;= ~0x1B</code> 把这几位清成 0（设为普通 IO），<code>|= 0x1B</code> 把这几位置成 1（设为输出），其余位保持原样不受影响——这种”只动相关位”的写法是嵌入式开发的基本功。另外，标准 C 里 main 通常返回 int，而 8051 这里习惯写成 <code>void main(void)</code>，不带返回值。</p>
+<p>下载（烧写）下去，四盏灯应当同时亮着不灭。哪盏不亮，先核对宏定义里的引脚号和电路图对不对得上，再看看芯片型号是不是选成了 CC2530F256。</p>
 <p>把”选功能、定方向、写电平”这三步走通，就已经掌握了 CC2530 端口编程的核心套路。后面的点灯闪烁、按键检测、外部中断，本质上都是在这三步之上叠加延时、读取和中断逻辑，并没有新的难点。</p>
 
 

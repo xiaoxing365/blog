@@ -8,6 +8,22 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="theme-color" content="#667eea">
 
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
 
 
 <title>cc2530串口通信与寄存器速查 | 小兴365的自留地</title>
@@ -68,16 +84,15 @@
 <!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 
-<!-- KaTeX（仅页面含公式时加载，字体同样跟随 CSS 所在目录） -->
+
 
 
 <!-- Analytics -->
-
 <script defer src="https://webanalytics.xiaoxing365.com/script.js" data-website-id="2a001ccc-eb4c-4d11-b566-65d8f100cca4"></script>
 
 
-<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 
+<!-- Google AdSense：这里只是加载器，广告位由 AdSense 后台的「自动广告」或页面里的广告单元决定 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
 
 
@@ -93,6 +108,10 @@
 
 
 <link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
 
 
 
@@ -156,6 +175,7 @@
 
 <!-- Nav -->
 <!-- Navigation -->
+
 <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
@@ -166,18 +186,52 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
             <a class="navbar-brand" href="/">小兴365</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
                     
                     <li><a href="/">主页</a></li>
                     
@@ -192,10 +246,20 @@
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
 
 
 <!-- Content -->
@@ -213,7 +277,8 @@
             ">
 
             <p>设备采集到温湿度、按键状态之后，怎么把数据送到电脑上查看？最常用、也最容易上手的方式就是串口。一根 USB 转 TTL 线，加上几行初始化代码，就能让开发板和电脑”对话”。这一章先把串口通信的原理和配置讲清楚，再把开发中经常要查的寄存器整理成速查表，写程序时随时翻一翻能省不少事。</p>
-<h2 id="并行通信与串行通信"><a href="#并行通信与串行通信" class="headerlink" title="并行通信与串行通信"></a>并行通信与串行通信</h2><p>微控制器和外设之间交换数据，按连线方式分为并行通信和串行通信两种。</p>
+<p>很多人会把串口和VGA搞混，实际上VGA只是串口的一种！这俩是子级关系，包含与被包含关系，而不是相等关系！！！！</p>
+<h2 id="并行通信与串行通信"><a href="#并行通信与串行通信" class="headerlink" title="并行通信与串行通信"></a>并行通信与串行通信</h2><p>微控制器和外设之间交换数据，按连线方式分为并行通信和串行通信两种。<br>并行和串行的区别，就是一个是几十封信一起送，一个是一个一个送。所有并行更快，串行更慢。</p>
 <table>
 <thead>
 <tr>
@@ -308,7 +373,7 @@
 </tr>
 </tbody></table>
 <p>UxCSR 的几个常用位：MODE（第 7 位）为 1 选 UART、为 0 选 SPI；RE（第 6 位）为 1 使能接收；RX_BYTE（第 2 位）为 1 表示收到一个字节。UxDBUF 是双缓冲结构，写入一个字节后硬件立即开始发送，同时允许把下一个字节装入缓冲，因此连续发送时效率较高。</p>
-<h2 id="TTL-与-RS232-电平及波特率"><a href="#TTL-与-RS232-电平及波特率" class="headerlink" title="TTL 与 RS232 电平及波特率"></a>TTL 与 RS232 电平及波特率</h2><p>电脑的串口遵循 RS-232 标准，而 CC2530 的 UART 引脚输出的是 TTL 电平，两者电气规范不同，直接相连会损坏芯片，必须经过电平转换，常用 MAX232 这类芯片完成转换。两种电平的定义如下：</p>
+<h2 id="TTL-与-RS232-电平及波特率"><a href="#TTL-与-RS232-电平及波特率" class="headerlink" title="TTL 与 RS232 电平及波特率"></a>TTL 与 RS232 电平及波特率</h2><p>电脑的串口遵循的标准是 RS-232 ，不知道是啥？把你电脑屏幕后面的VGA线插下来看看就知道了，一模一样，当然有的电脑是HDMI线，那你就网上搜吧，而 CC2530 的 UART 引脚输出的是 TTL 电平，两者电气规范不同，直接相连会损坏芯片，必须经过电平转换，常用 MAX232 这类芯片完成转换。两种电平的定义如下：</p>
 <table>
 <thead>
 <tr>
@@ -328,7 +393,7 @@
 <td>-5V 至 -15V</td>
 </tr>
 </tbody></table>
-<p>另外要注意 DB9 接口的公头和母头引脚排列顺序不同，接线时别接反。</p>
+<p>另外要注意 DB9 接口的两头引脚排列顺序不同，接线时别接反。</p>
 <p>波特率指每秒传送的码元数，通信双方必须设成一致。CC2530 的波特率由 UxBAUD（尾数 BAUD_M）和 UxGCR 的低 5 位（指数 BAUD_E）共同决定，计算关系为：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">波特率 = (256 + BAUD_M) × 2^BAUD_E × 系统时钟频率 / 2^28</span><br></pre></td></tr></table></figure>
 
@@ -632,7 +697,7 @@
 <td>设置外设引脚映射位置</td>
 </tr>
 </tbody></table>
-<p>把这几张表打印出来贴在桌边，调试寄存器时按”先选功能、再定方向、后设参数、最后清标志”的顺序操作，绝大多数串口和端口问题都能快速定位。串口打通之后，设备就能和电脑、NB-IoT 模组乃至云平台交换数据了；下一章以 NB-IoT 模组为例，完整走一遍通过 AT 指令联网拨号的过程。</p>
+<p>调试寄存器时按”先选功能、再定方向、后设参数、最后清标志”的顺序操作，绝大多数串口和端口问题都能快速定位。串口打通之后，设备就能和电脑、NB-IoT 模组乃至云平台交换数据了。</p>
 
 
             <!--
