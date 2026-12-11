@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://xiaoxing365.com/%E5%8F%8B%E9%93%BE/</loc>
+    
+    <lastmod>2026-12-11</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://xiaoxing365.com/about/</loc>
     
     <lastmod>2026-12-11</lastmod>
@@ -12,15 +21,6 @@
   
   <url>
     <loc>https://xiaoxing365.com/privacy/</loc>
-    
-    <lastmod>2026-12-11</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xiaoxing365.com/%E5%8F%8B%E9%93%BE/</loc>
     
     <lastmod>2026-12-11</lastmod>
     
