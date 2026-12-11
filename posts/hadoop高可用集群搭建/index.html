@@ -343,6 +343,18 @@
 <h2 id="HA-究竟多加了什么"><a href="#HA-究竟多加了什么" class="headerlink" title="HA 究竟多加了什么"></a>HA 究竟多加了什么</h2><p>HA 是在基础集群之上叠加了”冗余 + 协调 + 自动切换”三件事：ZooKeeper 负责协调与选主，JournalNode 保证两个 NameNode 元数据一致，ZKFC 配合 sshfence 完成安全的故障转移，YARN 的双 ResourceManager 让计算调度同样不中断。搭建时最需要记住的是两句话：ZooKeeper 要先于 Hadoop 启动；格式化 NameNode 之后、启动集群之前，一定要把元数据同步给另一个 NameNode。做到这些，你的集群就真正具备了对抗单点故障的能力。</p>
 
 
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/hadoop%E4%B8%8Emysql%E4%B8%8Ehive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/">hadoop与mysql与hive三节点搭建</a></li>
+                    
+                </ul>
+            </div>
+            
+
             <!--
                 文章页上一篇 / 下一篇
                 Hexo 按日期倒序排文章，所以：

@@ -511,6 +511,18 @@
 <h2 id="搭完这一套，它能干什么"><a href="#搭完这一套，它能干什么" class="headerlink" title="搭完这一套，它能干什么"></a>搭完这一套，它能干什么</h2><p>到这里，一套完整的三节点大数据环境就搭起来了：三台机器通过主机名和免密登录连成整体，Hadoop 负责分布式存储与计算，MySQL 保管 Hive 元数据，Hive 提供类 SQL 查询，Flume 负责日志采集，几个文本命令完成了数据清洗。回顾整个过程，最容易出错的地方集中在三处——环境变量 PATH、Hadoop 核心配置文件的 XML 结构、以及 MySQL 初始化参数。遇到问题时按”先看进程（<code>jps</code>）、再看日志、最后核对配置”的顺序排查，绝大多数故障都能定位。基础环境准备好之后，想进一步了解如何让集群避免单点故障，可以继续阅读《hadoop高可用集群搭建》一文。</p>
 
 
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/">hadoop高可用集群搭建</a></li>
+                    
+                </ul>
+            </div>
+            
+
             <!--
                 文章页上一篇 / 下一篇
                 Hexo 按日期倒序排文章，所以：

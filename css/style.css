@@ -1210,6 +1210,62 @@ footer .copyright a:focus {
 }
 
 /* 上一篇/下一篇 pager */
+/*-----------------------相关文章-----------------------*/
+/* 文章底部按标签相关性推荐的 4 篇，兼作正文内链，帮爬虫把全站串起来 */
+
+.related-posts {
+    margin: 44px 0 8px;
+    padding-top: 26px;
+    border-top: 1px solid #ededed;
+}
+
+.related-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: #404040;
+}
+
+.related-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.related-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.related-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgb(230, 97, 140);
+}
+
+.related-list a {
+    color: #505050;
+    transition: color .2s ease;
+}
+
+.related-list a:hover {
+    color: rgb(230, 97, 140);
+    text-decoration: none;
+}
+
+@media (max-width: 767px) {
+    .related-posts {
+        margin-top: 34px;
+    }
+}
+
 .pager li > a {
     border-radius: 20px;
     transition: background .2s ease, border-color .2s ease;
