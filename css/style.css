@@ -1085,6 +1085,9 @@ footer .copyright a:focus {
 }
 .post-container table {
     width: 100%;
+    max-width: 100%;
+    /* 列宽按容器等分，不再由内容（长 URL）撑开，表格永远等于正文列宽 */
+    table-layout: fixed;
     border-collapse: collapse;
     margin: 1.6em 0;
     font-size: 14px;
@@ -1093,6 +1096,12 @@ footer .copyright a:focus {
 .post-container table td {
     border: 1px solid #eee;
     padding: 8px 12px;
+}
+/* 单元格里的长链接 / 长代码放不下就在格内折行，不参与撑宽表格 */
+.post-container table a,
+.post-container table code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .post-container table th {
     background: #f9f6fb;

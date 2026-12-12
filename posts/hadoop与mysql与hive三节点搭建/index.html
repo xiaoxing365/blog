@@ -412,7 +412,7 @@
 <h2 id="第七步：Hive-配置与元数据初始化"><a href="#第七步：Hive-配置与元数据初始化" class="headerlink" title="第七步：Hive 配置与元数据初始化"></a>第七步：Hive 配置与元数据初始化</h2><p>进入 Hive 配置目录，复制一份默认配置再修改：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /opt/module/hive/conf</span><br><span class="line"><span class="built_in">cp</span> hive-default.xml.template hive-site.xml   <span class="comment"># 模板文件名带 .template，直接 cp hive-default.xml 会报找不到文件</span></span><br><span class="line">vim hive-site.xml</span><br></pre></td></tr></table></figure>
 
-<p>在 vim 里用搜索定位下面4项并改值：</p>
+<p>在 vim 里用搜索定位下面 4 项并改值：</p>
 <table>
 <thead>
 <tr>

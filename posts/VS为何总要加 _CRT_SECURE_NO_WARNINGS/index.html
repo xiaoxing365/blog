@@ -302,9 +302,9 @@
 <p>所以微软不能“一刀切”，只能走一条渐进路线。</p>
 <h2 id="s的开始"><a href="#s的开始" class="headerlink" title="_s的开始"></a>_s的开始</h2><p>Visual C++ 2005 (也就是大家常说的VC++)是一个关键版本。微软的 C 运行库团队搞了一个叫 “更安全的 CRT” 的计划，做了两件事：</p>
 <ol>
-<li><p>1.提供新工具：给很多老函数配了带 _s 后缀的安全版，比如 <code>strcpy_s</code>、<code>scanf_s</code>。这些新函数要求你告诉它“目标有多大”，相当于给杯子加刻度，倒水前先看容量。</p>
+<li><p>提供新工具：给很多老函数配了带 _s 后缀的安全版，比如 <code>strcpy_s</code>、<code>scanf_s</code>。这些新函数要求你告诉它”目标有多大”，相当于给杯子加刻度，倒水前先看容量。</p>
 </li>
-<li><p>2.给老函数贴“不推荐”标签：注意，<strong>不是删除老函数，只是标记为“已弃用”</strong>。你用了，编译器就发出 C4996 警告，大意是：“这函数可能不安全，建议换 _s 版本。如果你非要关掉这个警告，可以定义 _CRT_SECURE_NO_WARNINGS。”</p>
+<li><p>给老函数贴”不推荐”标签：注意，<strong>不是删除老函数，只是标记为”已弃用”</strong>。你用了，编译器就发出 C4996 警告，大意是：”这函数可能不安全，建议换 _s 版本。如果你非要关掉这个警告，可以定义 _CRT_SECURE_NO_WARNINGS。”</p>
 </li>
 </ol>
 <p>这就像小区物业在每栋楼贴通知：“老式热水器有风险，建议换新的；你要是坚持用，每次进门警报会响，嫌吵可以按这个静音键。”而<code>_CRT_SECURE_NO_WARNINGS</code>就是那个静音键。</p>
@@ -342,11 +342,11 @@
 <p>那么这时，就有人要问了：为什么只有VS需要这个呢？如果使用Mingw+Vscode的方式，根本不会出现这种错啊！</p>
 <h2 id="为什么-MinGW-和-VSCode-看起来“不需要”？"><a href="#为什么-MinGW-和-VSCode-看起来“不需要”？" class="headerlink" title="为什么 MinGW 和 VSCode 看起来“不需要”？"></a>为什么 MinGW 和 VSCode 看起来“不需要”？</h2><p>这里要分清两个东西：编译器和编辑器。</p>
 <ol>
-<li>1.MinGW&#x2F;GCC：另一家“物业”，不装微软的警报器<br><a href="https://baike.baidu.com/item/mingw/1777782" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MinGW</a> 用的是 <a href="https://baike.baidu.com/item/gcc/17570" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">GCC</a> 编译器，它不依赖微软的 C 运行库，而是自己带一套运行库。<br>GCC 主要遵循 ISO C&#x2F;C++ 标准，标准里并没有说 strcpy、scanf 这些函数“已弃用”。</li>
+<li>MinGW&#x2F;GCC：另一家“物业”，不装微软的警报器<br><a href="https://baike.baidu.com/item/mingw/1777782" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MinGW</a> 用的是 <a href="https://baike.baidu.com/item/gcc/17570" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">GCC</a> 编译器，它不依赖微软的 C 运行库，而是自己带一套运行库。<br>GCC 主要遵循 ISO C&#x2F;C++ 标准，标准里并没有说 strcpy、scanf 这些函数“已弃用”。</li>
 </ol>
 <p>所以，微软家的 C4996 警报，在 MinGW 这套体系里根本不存在。不是 MinGW 觉得这些函数绝对安全，而是它不按微软的安全策略发这种警告。你自然不需要 _CRT_SECURE_NO_WARNINGS 这个“微软专用静音键”。</p>
 <ol start="2">
-<li>2.VSCode：它只是“写字台”，不是“物业”<br>VSCode 本身只是编辑器，不负责编译。</li>
+<li>VSCode：它只是“写字台”，不是“物业”<br>VSCode 本身只是编辑器，不负责编译。</li>
 </ol>
 <hr>
 <p>这里拓展下<br>很多人会混淆VSCODE与VS，编辑器与IDE。</p>

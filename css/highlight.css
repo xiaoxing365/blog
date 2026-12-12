@@ -34,6 +34,8 @@
 .post-container .highlight table {
     margin: 0;
     width: auto;
+    /* 正文表格改成了 fixed 布局，代码块这张「行号 + 代码」的表要退回按内容排版 */
+    table-layout: auto;
     border: none;
 }
 .post-container .highlight td {

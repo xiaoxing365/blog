@@ -27,7 +27,7 @@
 
 
 <title>物联网平台部署与故障速查 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
-<meta name="description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
+<meta name="description" content="物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="物联网平台部署与故障速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
-<meta property="og:description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
+<meta property="og:description" content="物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 <meta property="og:url" content="https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">
 <meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="物联网平台部署与故障速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
-<meta name="twitter:description" content="物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
+<meta name="twitter:description" content="物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -121,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "物联网平台部署与故障速查",
-  "description": "物联网平台部署涉及本机 IP、数据库账号、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server sa 账号、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；",
+  "description": "物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；",
   "datePublished": "2025-04-29T14:21:08.000Z",
   "dateModified": "2025-04-29T14:21:08.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
@@ -297,7 +297,7 @@
 </tr>
 <tr>
 <td>SQL Server 账号</td>
-<td>用户名 sa，密码 123456</td>
+<td>用 sa 登录，密码按部署时设定的填，这里不写死</td>
 </tr>
 <tr>
 <td>310S &#x2F; 4150 &#x2F; 4017</td>
@@ -345,7 +345,7 @@
 </tr>
 <tr>
 <td>6. 网页登录</td>
-<td>浏览器打开站点，账号 admin、密码 admin，进入网页版总部，当然他没有程序版</td>
+<td>浏览器打开站点，用管理员账号登录，进入网页版总部，当然他没有程序版</td>
 <td>务必点击浏览器”保存密码”</td>
 </tr>
 <tr>
@@ -365,7 +365,7 @@
 </tr>
 <tr>
 <td>10. 店长登录</td>
-<td>必须用店长身份账号登录程序，admin 账号进不去</td>
+<td>必须用店长身份账号登录程序，管理员账号进不去</td>
 <td>配置正确时退出后会自动进入</td>
 </tr>
 </tbody></table>
@@ -387,10 +387,6 @@
 <tr>
 <td>RTSP 参数</td>
 <td>11</td>
-</tr>
-<tr>
-<td>默认用户名 &#x2F; 密码</td>
-<td>admin &#x2F; admin</td>
 </tr>
 <tr>
 <td>IP 获取方式</td>
@@ -431,7 +427,7 @@
 </tr>
 <tr>
 <td>量程与摄像头</td>
-<td>转速 &#x2F; 浓度范围按实训要求填写，摄像头 RTSP 参数 11、端口 554、账号密码默认 admin</td>
+<td>转速 &#x2F; 浓度范围按实训要求填写，摄像头 RTSP 参数 11、端口 554</td>
 </tr>
 </tbody></table>
 <p>注意一下双刀双掷开关的方向，以前总是因为这个翻车</p>
@@ -483,7 +479,7 @@
 <tr>
 <td>410S 串口服务器</td>
 <td>192.168.0.7</td>
-<td>用户 &#x2F; 密码 admin &#x2F; admin</td>
+<td>网页管理页，本地 57500 &#x2F; 远程 8800</td>
 </tr>
 </tbody></table>
 <p>登录中心网关后要用 Android APP 鉴权；若上报数据已存在，先删除再上传，上传完成后要重启云平台，否则数据为空。</p>
@@ -524,7 +520,7 @@
 <td>配置不正确；退出后能自动进入说明配置正确</td>
 </tr>
 <tr>
-<td>用 admin 进不去程序</td>
+<td>用管理员账号进不去程序</td>
 <td>必须用店长身份账号登录</td>
 </tr>
 <tr>
@@ -572,7 +568,7 @@
 <td>未接入网络，重新检查烧写与组网参数</td>
 </tr>
 </tbody></table>
-<h3 id="网络排查常用命令"><a href="#网络排查常用命令" class="headerlink" title="网络排查常用命令"></a>网络排查常用命令</h3><p>下列命令在（Win+R） CMD 中直接执行，适合定位 DNS、端口与连通性问题。<br>再提一遍，不要再问我win健和R键在哪里了！</p>
+<h3 id="网络排查常用命令"><a href="#网络排查常用命令" class="headerlink" title="网络排查常用命令"></a>网络排查常用命令</h3><p>下列命令在（Win+R） CMD 中直接执行，适合定位 DNS、端口与连通性问题。<br>再提一遍，不要再问我 Win 键和 R 键在哪里了！</p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ipconfig</span> /displaydns          # 查看本地 DNS 缓存内容</span><br><span class="line">nslookup -d 域名              # 连接 DNS 服务器查询域名信息</span><br><span class="line">netstat                       # 显示协议统计与当前 TCP/IP 连接</span><br><span class="line">route                         # 操作网络路由表</span><br><span class="line"><span class="built_in">ping</span> 目标地址                 # 测试网络连通性</span><br><span class="line">mstsc                         # 远程桌面连接，默认端口 <span class="number">3389</span></span><br><span class="line">tasklist                      # 查看当前运行的进程列表</span><br><span class="line"><span class="built_in">taskkill</span> /PID 进程号 /F       # 按 PID 终止进程</span><br></pre></td></tr></table></figure>
 
 <h2 id="术语速查"><a href="#术语速查" class="headerlink" title="术语速查"></a>术语速查</h2><h3 id="LoRa-与-LPWAN"><a href="#LoRa-与-LPWAN" class="headerlink" title="LoRa 与 LPWAN"></a>LoRa 与 LPWAN</h3><table>

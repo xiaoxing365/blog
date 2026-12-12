@@ -27,7 +27,7 @@
 
 
 <title>设备接入与寄存器配置速查 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
-<meta name="description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出账号、IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+<meta name="description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="设备接入与寄存器配置速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
-<meta property="og:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出账号、IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+<meta property="og:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
 <meta property="og:url" content="https://xiaoxing365.com/posts/%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%85%8D%E7%BD%AE%E9%80%9F%E6%9F%A5/">
 <meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="设备接入与寄存器配置速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
-<meta name="twitter:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出账号、IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+<meta name="twitter:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -121,7 +121,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "设备接入与寄存器配置速查",
-  "description": "设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出账号、IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；",
+  "description": "设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；",
   "datePublished": "2025-04-20T12:55:01.000Z",
   "dateModified": "2025-04-20T12:55:01.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
@@ -274,82 +274,8 @@
                 post-container
             ">
 
-            <p>物联网设备接入网关时最常查的是寄存器起始地址、功能码、数据长度和采样公式，其次是账号、IP 与端口。下面几张表按现场顺序排：先认设备，再看接线和参数，接着是寄存器，最后落到具体配置值。同类设备横向并在一张表里，站在机柜前也能直接对照。</p>
-<h2 id="平台与网关接入基线"><a href="#平台与网关接入基线" class="headerlink" title="平台与网关接入基线"></a>平台与网关接入基线</h2><h3 id="默认账号密码速查"><a href="#默认账号密码速查" class="headerlink" title="默认账号密码速查"></a>默认账号密码速查</h3><table>
-<thead>
-<tr>
-<th>平台 &#x2F; 设备</th>
-<th>账号</th>
-<th>密码</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>智慧工厂</td>
-<td>admin</td>
-<td>1</td>
-</tr>
-<tr>
-<td>智能市政</td>
-<td>admin</td>
-<td>123</td>
-</tr>
-<tr>
-<td>新零售门店网页端</td>
-<td>admin</td>
-<td>admin</td>
-</tr>
-<tr>
-<td>摄像头网页版</td>
-<td>admin</td>
-<td>admin</td>
-</tr>
-<tr>
-<td>中心网关 &#x2F; 边缘中心网关</td>
-<td>newland</td>
-<td>newland</td>
-</tr>
-<tr>
-<td>Ubuntu Linux</td>
-<td>newland</td>
-<td>newland</td>
-</tr>
-<tr>
-<td>SQL Server</td>
-<td>sa</td>
-<td>123456</td>
-</tr>
-<tr>
-<td>UWB 网关</td>
-<td>root</td>
-<td>000997</td>
-</tr>
-<tr>
-<td>4G 通讯终端</td>
-<td>root</td>
-<td>000997</td>
-</tr>
-<tr>
-<td>4G 终端平台配置页</td>
-<td>newland</td>
-<td>newland</td>
-</tr>
-<tr>
-<td>大华模块</td>
-<td>admin</td>
-<td>Newland123</td>
-</tr>
-<tr>
-<td>小条屏（LCD）</td>
-<td>—</td>
-<td>88888</td>
-</tr>
-<tr>
-<td>LEDCenter 硬件参数</td>
-<td>—</td>
-<td>888</td>
-</tr>
-</tbody></table>
-<h3 id="默认-IP-与端口速查"><a href="#默认-IP-与端口速查" class="headerlink" title="默认 IP 与端口速查"></a>默认 IP 与端口速查</h3><table>
+            <p>物联网设备接入网关时最常查的是寄存器起始地址、功能码、数据长度和采样公式，其次是 IP 与端口。下面几张表按现场顺序排：先认设备，再看接线和参数，接着是寄存器，最后落到具体配置值。同类设备横向并在一张表里，站在机柜前也能直接对照。</p>
+<h2 id="平台与网关接入基线"><a href="#平台与网关接入基线" class="headerlink" title="平台与网关接入基线"></a>平台与网关接入基线</h2><h3 id="默认-IP-与端口速查"><a href="#默认-IP-与端口速查" class="headerlink" title="默认 IP 与端口速查"></a>默认 IP 与端口速查</h3><table>
 <thead>
 <tr>
 <th>设备</th>
@@ -360,7 +286,7 @@
 <tbody><tr>
 <td>中心网关</td>
 <td>192.168.1.100</td>
-<td>newland &#x2F; newland</td>
+<td>Web 管理页</td>
 </tr>
 <tr>
 <td>IOT 物联网采集器</td>
@@ -370,7 +296,7 @@
 <tr>
 <td>410S 串口服务器</td>
 <td>192.168.0.7</td>
-<td>admin &#x2F; admin；本地 57500，远程 8800</td>
+<td>本地 57500，远程 8800</td>
 </tr>
 <tr>
 <td>串口服务器（通用）</td>
@@ -380,17 +306,17 @@
 <tr>
 <td>UWB 网关</td>
 <td>192.168.14.200（部分资料记为 192.168.10.200）</td>
-<td>57500，root &#x2F; 000997</td>
+<td>57500</td>
 </tr>
 <tr>
 <td>4G 模块</td>
 <td>192.168.14.200</td>
-<td>8400，root &#x2F; 000997</td>
+<td>8400</td>
 </tr>
 <tr>
 <td>大华模块</td>
 <td>lan1 192.168.1.108；lan2 192.168.2.108</td>
-<td>端口 3777，admin &#x2F; Newland123</td>
+<td>端口 3777</td>
 </tr>
 <tr>
 <td>路由器</td>
@@ -398,6 +324,7 @@
 <td>普联科技域名 tplogin.cn</td>
 </tr>
 </tbody></table>
+<p>这张表只记地址和端口。登录用的账号密码不放在这里 —— 同一型号不同批次的出厂值对不上，写死了反而误导人，现场翻设备标签或交付资料更靠得住。</p>
 <p>常用波特率：LED 显示屏 115200；灯带、UHF 读写器、ZigBee、多合一、北斗、超声波、直流电机、UWB 均为 9600；但水浸传感器为 4800。</p>
 <h3 id="云平台接入参数"><a href="#云平台接入参数" class="headerlink" title="云平台接入参数"></a>云平台接入参数</h3><table>
 <thead>
@@ -433,7 +360,7 @@
 </tbody></table>
 <p>如果你要直接输入网址，而不是搜索或点击上面的链接，一定要记得加上www，我第一次，以为不加也行，然后回车后看到无法打开，也不是404啥的，搞得我以为断网了，又查了半天网络，却发现就这一个打不开，搜索引擎也照样打开，后来才发现要加上www。。。</p>
 <p>鉴权分两种：把平台个人中心生成的 32 位 SecretKey （我记得显示的是API，很大的字）直接作为 key；或者安全方式计算 token。</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">token = device &amp; projectId &amp; method &amp; timestamp &amp; sign</span><br><span class="line">method 支持 md5 / sha1 / sha256</span><br><span class="line">sign = sha256(&quot;mydevice50023sha2561566276142807a5528869647040b4a88bb61dcb566eee&quot;)</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">token = device &amp; projectId &amp; method &amp; timestamp &amp; sign</span><br><span class="line">method 支持 md5 / sha1 / sha256</span><br><span class="line">sign = sha256(&quot;&lt;device&gt;&lt;projectId&gt;&lt;method&gt;&lt;timestamp&gt;&lt;key&gt;&quot;)</span><br></pre></td></tr></table></figure>
 
 <p>timestamp 为访问过期时间戳，过期后平台拒绝访问；sign 由五个参数按固定顺序拼接后加签。</p>
 <h2 id="传感器接入与寄存器速查"><a href="#传感器接入与寄存器速查" class="headerlink" title="传感器接入与寄存器速查"></a>传感器接入与寄存器速查</h2><h3 id="IOT-网络数据采集器（nld-edu）"><a href="#IOT-网络数据采集器（nld-edu）" class="headerlink" title="IOT 网络数据采集器（nld-edu）"></a>IOT 网络数据采集器（nld-edu）</h3><p>网线先连接到路由器（不能直连电脑），访问 <code>http://nld-edu/</code>注意这里没有s，非加密通道！ 查看分配的 IP，关闭 DHCP、设静态 IP 后保存重启；端口 502，绿灯为网络指示灯。网关侧连接类型选 Modbus over TCP，modbus 类型选 NLE MODBUS COMMON。</p>
@@ -617,7 +544,7 @@
 </tr>
 <tr>
 <td>UWB 定位</td>
-<td>IP 192.168.14.200，root &#x2F; 000997；WAN 改静态，端口转发 TCP 外部 57500 &#x2F; 内部 57500</td>
+<td>IP 192.168.14.200；WAN 改静态，端口转发 TCP 外部 57500 &#x2F; 内部 57500</td>
 <td>连接器 NLE SERIAL-BUS NL-UWB，串口 9600，IP 填 WAN 口 IP；宽&#x3D;左右定位器间距，高&#x3D;上下间距</td>
 </tr>
 <tr>
@@ -627,17 +554,17 @@
 </tr>
 <tr>
 <td>LED 显示屏</td>
-<td>新屏波特率 115200，小条屏工具密码 88888</td>
-<td>连接器 LEDSCREEN FOUR LINE，序列号 1，LEDCenter 硬件参数密码 888</td>
+<td>新屏波特率 115200</td>
+<td>连接器 LEDSCREEN FOUR LINE，序列号 1</td>
 </tr>
 <tr>
 <td>摄像头</td>
 <td>IP 用 Search Tool 查询，RTSP 端口 554、参数 11</td>
-<td>添加网关选 IPC（不是 Camera），账号密码默认 admin</td>
+<td>添加网关选 IPC（不是 Camera）</td>
 </tr>
 </tbody></table>
 <p>UWBSETTING 参数需与标签一致：PANID 两字节、信道号一字节、设备号两字节（0000~0003，0000 逆时针摆放），标签的 PANID 与信道号写死。</p>
-<h3 id="串口服务器与继电器（410S-404D）"><a href="#串口服务器与继电器（410S-404D）" class="headerlink" title="串口服务器与继电器（410S &#x2F; 404D）"></a>串口服务器与继电器（410S &#x2F; 404D）</h3><p>410S 默认 IP 192.168.0.7、admin &#x2F; admin；RS485 设为 TCP Client，远程服务器填网关地址，本地&#x2F;远程端口 57500 &#x2F; 8800，注册类型选 MAC 注册包。网关侧加网络设备，连接器 NLE_MODBUS-RTU，端口 8800，采集间隔 3 秒，MAC 地址取 410S 配置界面。按 RGB 方式接入时连接器选 MODBUS-RTU、端口 6002、从机 07、公式 value。</p>
+<h3 id="串口服务器与继电器（410S-404D）"><a href="#串口服务器与继电器（410S-404D）" class="headerlink" title="串口服务器与继电器（410S &#x2F; 404D）"></a>串口服务器与继电器（410S &#x2F; 404D）</h3><p>410S 默认 IP 192.168.0.7；RS485 设为 TCP Client，远程服务器填网关地址，本地&#x2F;远程端口 57500 &#x2F; 8800，注册类型选 MAC 注册包。网关侧加网络设备，连接器 NLE_MODBUS-RTU，端口 8800，采集间隔 3 秒，MAC 地址取 410S 配置界面。按 RGB 方式接入时连接器选 MODBUS-RTU、端口 6002、从机 07、公式 value。</p>
 <p>404D 拨码 1~5 对应 1、2、4、8、16，全 ON 为 31、全 OFF 为 0。</p>
 <table>
 <thead>
@@ -672,7 +599,7 @@
 </tr>
 <tr>
 <td>大华模块</td>
-<td>lan1 192.168.1.108、lan2 192.168.2.108，admin &#x2F; Newland123；改 IP 报错加 IPv6 DNS <code>2400::6001</code>；连接器 ADAHUA ALARM，设备类型大华 8 路报警控制器，端口 3777，通道号按接线选</td>
+<td>lan1 192.168.1.108、lan2 192.168.2.108；改 IP 报错加 IPv6 DNS <code>2400::6001</code>；连接器 ADAHUA ALARM，设备类型大华 8 路报警控制器，端口 3777，通道号按接线选</td>
 </tr>
 </tbody></table>
 <p>4G 排障：SIM 卡异常多为未插卡；基站无法连接通常是机卡绑定失败或信号弱。</p>

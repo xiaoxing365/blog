@@ -271,7 +271,8 @@
                 post-container
             ">
 
-            <p>因为umami的免费版只有一个网站可以添加，而我又有本站与<a href="xiaoxing365.top">工具站</a>两个站点，属于是熊掌与鱼————不可兼得了，于是便萌生出自己部署的想法。<br>但是又由于穷大学生，只能是另寻他处。在不断的问AI与搜索后，发现了netlify+supabase的方法。</p>
+            <p>因为umami的免费版只有一个网站可以添加，而我又有本站与<a href="https://xiaoxing365.top/">工具站</a>两个站点，属于是熊掌与鱼————不可兼得了，于是便萌生出自己部署的想法。</p>
+<p>但是又由于穷大学生，只能是另寻他处。在不断的问AI与搜索后，发现了netlify+supabase的方法。</p>
 <blockquote>
 <p>本教程默认有GitHub账号，若无请先去注册。</p>
 </blockquote>
@@ -279,44 +280,85 @@
 <h2 id="netlify："><a href="#netlify：" class="headerlink" title="netlify："></a>netlify：</h2><p><a href="https://zhuanlan.zhihu.com/p/1957052788736500127" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">netlify</a>是一个专为现代web项目的自动化构建、部署和持续托管而设计的平台，就相当于是一个支持后端动态版的github pages.</p>
 <h2 id="supabase"><a href="#supabase" class="headerlink" title="supabase:"></a>supabase:</h2><p><a href="https://zhuanlan.zhihu.com/p/652080031" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">supabase</a>是一个开源免费版的动态postgresql数据库,被认为是世界上最稳定、最先进的数据库之一,对标Firebase.</p>
 <p>好了，止步于此，接下来说下我在他两个上面栽的跟头，一步步来。</p>
-<h2 id="官网"><a href="#官网" class="headerlink" title="官网"></a>官网</h2><p><a href="netlify.com">netlify</a></p>
-<p><a href="supabase.com">supabase</a><br>这里要分清楚supabase.ai与supabase.com，两个是不一样的平台，不一样的作用，我们要用的是com顶级域的这个。</p>
-<h2 id="1-fork-umami官网仓库"><a href="#1-fork-umami官网仓库" class="headerlink" title="1. fork umami官网仓库"></a>1. fork umami官网仓库</h2><p><a href="https://github.com/umami-software/umami" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">点此前往</a><br>点击右上角的fork，可以看到已经有40.6K的star了<br><img width="670" height="523" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/start.png" alt="image"></p>
+<h2 id="官网"><a href="#官网" class="headerlink" title="官网"></a>官网</h2><p><a href="https://www.netlify.com/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">netlify</a></p>
+<p><a href="https://supabase.com/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">supabase</a></p>
+<p>这里要分清楚supabase.ai与supabase.com，两个是不一样的平台，不一样的作用，我们要用的是com顶级域的这个。</p>
+<h2 id="1-fork-umami官网仓库"><a href="#1-fork-umami官网仓库" class="headerlink" title="1. fork umami官网仓库"></a>1. fork umami官网仓库</h2><p><a href="https://github.com/umami-software/umami" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">点此前往</a><br>点击右上角的fork，可以看到已经有40.6K的star了</p>
+<p><img decoding="async" width="670" height="523" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/start.png" alt="umami 的 GitHub 仓库首页，右上角是 Fork 按钮，star 数已到 40.6K"></p>
 <p>点击之后想的话改个名字，只要你等会能找得到，建议啥都不要动，直接确认。</p>
-<h2 id="2-注册netlify"><a href="#2-注册netlify" class="headerlink" title="2. 注册netlify"></a>2. 注册netlify</h2><p><a href="#%E5%AE%98%E7%BD%91">官网网址</a><br>打开后的界面可能和你的不一样，按钮应该是一样的。<br>点击右上角的注册<br><img width="2328" height="1372" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg.png" alt="image"></p>
-<p>推荐GitHub注册，当然你也可以选其他的。<br><img width="1074" height="905" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg2.png" alt="image"></p>
-<p>注册完之后，我是这个页面:<br><img width="2064" height="1145" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifymain.png" alt="image"></p>
+<h2 id="2-注册netlify"><a href="#2-注册netlify" class="headerlink" title="2. 注册netlify"></a>2. 注册netlify</h2><p><a href="#%E5%AE%98%E7%BD%91">官网网址</a><br>打开后的界面可能和你的不一样，按钮应该是一样的。<br>点击右上角的注册</p>
+<p><img loading="lazy" decoding="async" width="2328" height="1372" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg.png" alt="Netlify 官网首页右上角的注册入口"></p>
+<p>推荐GitHub注册，当然你也可以选其他的。</p>
+<p><img loading="lazy" decoding="async" width="1074" height="905" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyreg2.png" alt="Netlify 注册页，选 GitHub 账号注册"></p>
+<p>注册完之后，我是这个页面:</p>
+<p><img loading="lazy" decoding="async" width="2064" height="1145" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifymain.png" alt="注册完成后进入的 Netlify 控制台首页"></p>
 <h2 id="git-导入"><a href="#git-导入" class="headerlink" title="git 导入"></a>git 导入</h2><p>点击右下角的”import from git”<br>然后授权你的GitHub</p>
 <p>接下来我忘记截图了，又无法二次，大家凑合看文字。☺️</p>
 <p>现在你要问，为什么刚刚注册的时候已经授权了，现在为什么还要授权的话，答案就是：授权的不是一个东西。刚刚授权的是账号访问权限，现在授权的是仓库操作权限。<br>举个例子，你请人家到你家来，你把门开了，给了他一个钥匙或门卡，这时账号授权；但你没说让人家看电视或者其他的，这就是仓库授权。</p>
 <p>这里的仓库授权你可以选授权所有或授权其中一个（select one），我是只授权了那个刚刚fork的仓库。</p>
 <p>选择好后，就可以参考一下<a href="https://docs.umami.is/docs/guides/running-on-netlify" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">官方文档</a>，我认为这里是够清楚的。</p>
-<p>然后导入：<br><img width="1128" height="1222" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyimport.png" alt="image"><br>这里尽量什么都不要动，点击下面的 start a build.</p>
-<p>进入项目后，差不多是这样的：<br><img width="2312" height="1363" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifydashboard.png" alt="image"></p>
+<p>然后导入：</p>
+<p><img loading="lazy" decoding="async" width="1128" height="1222" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifyimport.png" alt="从 Git 导入仓库的页面，选中刚 fork 的 umami 仓库"></p>
+<p>这里尽量什么都不要动，点击下面的 start a build.</p>
+<p>进入项目后，差不多是这样的：</p>
+<p><img loading="lazy" decoding="async" width="2312" height="1363" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/netlifydashboard.png" alt="Netlify 项目面板，第一次自动构建的状态"></p>
 <p>进入后，他会直接开始一个项目构建，应该是会报错，不用管。</p>
 <p>然后回到你刚刚fork的GitHub仓库，找到package.json</p>
-<p>加入第一个箭头指着的:<code>&quot;packageManager&quot;: &quot;pnpm@12.3.4&quot;,</code><br><img width="1647" height="986" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/packagejson.png" alt="image"><br>这里要注意,<br><code>&quot;packageManager&quot;: &quot;pnpm@12.3.4&quot;</code><br>中的<code>12.3.4</code>要与下面第二行（图中第二个箭头指着的）<br><code>&quot;pnpm&quot;: &quot;12.3.4&quot;</code>中的版本一样。</p>
+<p>加入第一个箭头指着的:<code>&quot;packageManager&quot;: &quot;pnpm@12.3.4&quot;,</code></p>
+<p><img loading="lazy" decoding="async" width="1647" height="986" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/packagejson.png" alt="package.json 里需要补 packageManager 字段的位置，第二处是 pnpm 版本号"></p>
+<p>这里要注意,<br><code>&quot;packageManager&quot;: &quot;pnpm@12.3.4&quot;</code><br>中的<code>12.3.4</code>要与下面第二行（图中第二个箭头指着的）<br><code>&quot;pnpm&quot;: &quot;12.3.4&quot;</code>中的版本一样。</p>
 <p>然后后续就要使用supabase了</p>
 <h2 id="注册supabase"><a href="#注册supabase" class="headerlink" title="注册supabase"></a>注册supabase</h2><p><a href="#%E5%AE%98%E7%BD%91">官网网址</a></p>
-<p>仍然，你的界面有可能与我的不一样。<br><img width="1723" height="1200" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabase.png" alt="image"><br>仍然建议GitHub，当然你也可用其他的。<br><img width="749" height="958" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasereg.png" alt="image"><br>由于我已然忘记截图，只能说注册完后的了。<br>登录之后差不多是这个界面：<br><img width="2325" height="1360" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasedashboard.png" alt="image"></p>
-<h2 id="创建组织"><a href="#创建组织" class="headerlink" title="创建组织"></a>创建组织</h2><p>点击右上方的New organization<br><img width="1009" height="878" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasecreateorg.png" alt="image"><br>name自己填一个就好，什么都行，第二个费用选Free<br>下面的三个问题可填可不填，相当于一个问卷，可以收起来，也可以不理，点击create</p>
-<h2 id="创建项目"><a href="#创建项目" class="headerlink" title="创建项目"></a>创建项目</h2><p><img width="1223" height="792" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreateproj.png" alt="image"><br>点击创建新项目<br><img width="1023" height="1183" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreatedatabase.png" alt="image"><br>接下来的如图所示。<strong>上方图片打错字了，是最近不是最新</strong><br>当然，数据库密码以后是可以自行更改的。</p>
-<h2 id="测试数据库"><a href="#测试数据库" class="headerlink" title="测试数据库"></a>测试数据库</h2><p>当然这里你想的话，可以测试一下数据库能不能连接。我用的是<a href="https://github.com/t8y2/dbx" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">DBX</a>，你也可以用navicat或者dbweaver一类的。<br>打开后左上角选择链接，postgresql，就是那个大象。<br><img width="1160" height="1226" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/testbase.png" alt="image"><br>把第二个箭头指向的postgresql链接复制上，复制到DBX<br><img width="980" height="876" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/contestbase.png" alt="image"><br>然后点击旁边的链接图标。下面的密码就是刚刚创建项目时设置的。忘记的话去刚刚复制链接的地方重置。<br>这里也可以自己创建一个其他的数据库，不要用Postgre系统自带的。</p>
+<p>仍然，你的界面有可能与我的不一样。</p>
+<p><img loading="lazy" decoding="async" width="1723" height="1200" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabase.png" alt="Supabase 官网首页"></p>
+<p>仍然建议GitHub，当然你也可用其他的。</p>
+<p><img loading="lazy" decoding="async" width="749" height="958" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasereg.png" alt="Supabase 注册页，同样可以用 GitHub 登录"></p>
+<p>由于我已然忘记截图，只能说注册完后的了。<br>登录之后差不多是这个界面：</p>
+<p><img loading="lazy" decoding="async" width="2325" height="1360" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasedashboard.png" alt="Supabase 控制台，还没建任何项目时的界面"></p>
+<h2 id="创建组织"><a href="#创建组织" class="headerlink" title="创建组织"></a>创建组织</h2><p>点击右上方的New organization</p>
+<p><img loading="lazy" decoding="async" width="1009" height="878" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supabasecreateorg.png" alt="控制台右上角的 New organization 按钮"></p>
+<p>name自己填一个就好，什么都行，第二个费用选Free<br>下面的三个问题可填可不填，相当于一个问卷，可以收起来，也可以不理，点击create</p>
+<h2 id="创建项目"><a href="#创建项目" class="headerlink" title="创建项目"></a>创建项目</h2><p><img loading="lazy" decoding="async" width="1223" height="792" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreateproj.png" alt="组织页面里的 New project 入口"></p>
+<p>点击创建新项目</p>
+<p><img loading="lazy" decoding="async" width="1023" height="1183" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/supacreatedatabase.png" alt="新建数据库表单：项目名、数据库密码、区域三项；图里「最新」是「最近」的笔误"></p>
+<p>接下来的如图所示。<strong>上方图片打错字了，是最近不是最新</strong><br>当然，数据库密码以后是可以自行更改的。</p>
+<h2 id="测试数据库"><a href="#测试数据库" class="headerlink" title="测试数据库"></a>测试数据库</h2><p>当然这里你想的话，可以测试一下数据库能不能连接。我用的是<a href="https://github.com/t8y2/dbx" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">DBX</a>，你也可以用navicat或者dbweaver一类的。<br>打开后左上角选择链接，postgresql，就是那个大象。</p>
+<p><img loading="lazy" decoding="async" width="1160" height="1226" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/testbase.png" alt="DBX 里新建连接，类型选 PostgreSQL"></p>
+<p>把第二个箭头指向的postgresql链接复制上，复制到DBX</p>
+<p><img loading="lazy" decoding="async" width="980" height="876" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/contestbase.png" alt="Supabase 项目里那串 postgresql 连接串所在的位置"></p>
+<p>然后点击旁边的链接图标。下面的密码就是刚刚创建项目时设置的。忘记的话去刚刚复制链接的地方重置。<br>这里也可以自己创建一个其他的数据库，不要用Postgre系统自带的。</p>
 <h2 id="supabase与netlify互联"><a href="#supabase与netlify互联" class="headerlink" title="supabase与netlify互联"></a>supabase与netlify互联</h2><p>接下来就是本篇的重点，把我混了半天。<br>自理解能力强的可以直接去看<a href="https://docs.umami.is/docs/guides/running-on-supabase" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">umami官文</a></p>
-<p>到supabase，点击上方的connect<br><img width="226" height="74" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/conn.png" alt="image"><br>选择Direct<br><img width="1160" height="804" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/basecon.png" alt="image"><br>图中箭头指向的是咱们要用的，记住Type是URI，但是第二个箭头指向的Direct Connection是容易混淆的，因为一会咱们会用到<code>DIRECT_DATABASE_URL</code>变量，对应的不是这个！！！这也是把我绕晕的地方。</p>
-<p>回到netlify，点击右上角的manage<br><img width="1267" height="611" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/manage.png" alt="image"><br>往下翻一些，找到keys and secrets<br><img width="1441" height="1274" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/key.png" alt="image"></p>
+<p>到supabase，点击上方的connect</p>
+<p><img loading="lazy" decoding="async" width="226" height="74" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/conn.png" alt="Supabase 顶部的 Connect 按钮"></p>
+<p>选择Direct</p>
+<p><img loading="lazy" decoding="async" width="1160" height="804" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/basecon.png" alt="连接面板里的 Direct 和 Session Pooler 两个选项卡"></p>
+<p>图中箭头指向的是咱们要用的，记住Type是URI，但是第二个箭头指向的Direct Connection是容易混淆的，因为一会咱们会用到<code>DIRECT_DATABASE_URL</code>变量，对应的不是这个！！！这也是把我绕晕的地方。</p>
+<p>回到netlify，点击右上角的manage</p>
+<p><img loading="lazy" decoding="async" width="1267" height="611" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/manage.png" alt="Netlify 项目页右上角的 Manage 入口"></p>
+<p>往下翻一些，找到keys and secrets</p>
+<p><img loading="lazy" decoding="async" width="1441" height="1274" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/key.png" alt="左侧菜单里的 Keys and secrets"></p>
 <p>进去后，点击<code>Import .env</code>添加三个参数，但如果你不用supabase的话是两个：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">DATABASE_URL:</span><br><span class="line">DIRECT_DATABASE_URL:</span><br><span class="line">APP_SECRET:</span><br></pre></td></tr></table></figure>
-<p>DATABASE_URL,是回到supabase，选择Session Pooler，然后<strong>复制</strong>数据库连接链接<br><img width="1187" height="1099" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/conbase.png" alt="image"><br>输入到刚刚<code>Import .env</code>的地方。<br>注意它的格式是<br><code>DATABASE_URL=postgresql://[db-user].[project-ref]:[db-password]@aws-0-[aws-region].pooler.supabase.com:6543/[db-name]?pgbouncer=true&amp;connection_limit=1</code></p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">DATABASE_URL:</span><br><span class="line">DIRECT_DATABASE_URL:</span><br><span class="line">APP_SECRET:</span><br></pre></td></tr></table></figure>
+<p>DATABASE_URL,是回到supabase，选择Session Pooler，然后<strong>复制</strong>数据库连接链接</p>
+<p><img loading="lazy" decoding="async" width="1187" height="1099" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/conbase.png" alt="Session Pooler 下的连接串，端口要手动改成 6543"></p>
+<p>输入到刚刚<code>Import .env</code>的地方。<br>注意它的格式是<br><code>DATABASE_URL=postgresql://[db-user].[project-ref]:[db-password]@aws-0-[aws-region].pooler.supabase.com:6543/[db-name]?pgbouncer=true&amp;connection_limit=1</code></p>
 <p>这里要把端口号改成6543，而不是原本复制上的5432！！！<br>还有链接中的数据库密码要替换掉。<br>如果你刚刚重新创建了数据库，记得把复制的链接末尾的postgre换掉，也就是<code>[db-name]</code>。<br>如果你不嫌麻烦的话，也可以一个词一个词地核对。</p>
 <p>然后就轮到了DIRECT_DATABASE_URL，记住，不要用Direct Connection的选项，依然要用Session Pooler！<br>但是端口是默认的5432，格式为:<br><code>DIRECT_DATABASE_URL=postgresql://[db-user].[project-ref]:[db-password]@aws-0-[aws-region].pooler.supabase.com:5432/[db-name]</code><br>这里依然，如果你刚刚创建了新数据库，要把末尾的postgre改掉，也就是<code>[db-name]</code>。也当然，不要忘记把密码换掉。</p>
 <p>然后是APP_SECRET，最简单的一个，打开你电脑的ps1(powershell)，输入<code>openssl rand -hex 32</code>，得到的一串长码就是。</p>
 <p>填完后注意一下，如果你不确定，等会可能要改，就要把输入框下面的对应对勾去掉，否则你等会提交后是找不到的，只能删除一条重新导入。</p>
-<p>然后，按照umami官方的说法，要把构建方式改为：<code> pnpm build</code><br><img width="1427" height="801" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/build.png" alt="image"><br><img width="939" height="459" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/builds.png" alt="image"><br>改为下图：<br><img width="1387" height="174" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/changebuild.png" alt="image"></p>
-<p>之后开始构建，<br>右上角Activity<br><img width="942" height="126" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/act.png" alt="image"><br>点击下面的Deploy-&gt;右边deploy</p>
+<p>然后，按照umami官方的说法，要把构建方式改为：<code> pnpm build</code></p>
+<p><img loading="lazy" decoding="async" width="1427" height="801" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/build.png" alt="Netlify 项目设置里的构建命令一栏"></p>
+<p><img loading="lazy" decoding="async" width="939" height="459" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/builds.png" alt="构建命令的编辑入口"></p>
+<p>改为下图：</p>
+<p><img loading="lazy" decoding="async" width="1387" height="174" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/changebuild.png" alt="把构建命令改成 pnpm build 之后的样子"></p>
+<p>之后开始构建，<br>右上角Activity</p>
+<p><img loading="lazy" decoding="async" width="942" height="126" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/act.png" alt="右上角的 Activity 面板，可以看到每次部署"></p>
+<p>点击下面的Deploy-&gt;右边deploy</p>
 <p>构建完成后，就可以查看umami后台了<br>网址在manager下的Name and address。<br>账号密码默认为admin与umami,高版本的默认登录进去后强制改密码。</p>
 <p>然后剩下的就与网页版一样了，添加网站、拿到分析地址，添加到真实网站和<code>&lt;head&gt;</code>之间。</p>
-<p>但是，这时，除你以外，其他人，包括浏览器，要看到的话还需要登录（包括浏览器访问分析js地址），所以要设为public<br><img width="1379" height="514" loading="lazy" decoding="async" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/publicsee.png" alt="image"><br>把他改为public即可。</p>
+<p>但是，这时，除你以外，其他人，包括浏览器，要看到的话还需要登录（包括浏览器访问分析js地址），所以要设为public</p>
+<p><img loading="lazy" decoding="async" width="1379" height="514" src="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/publicsee.png" alt="umami 后台的站点设置，把访问权限从私有改成 public"></p>
+<p>把他改为public即可。</p>
 <h2 id="自定义域名"><a href="#自定义域名" class="headerlink" title="自定义域名"></a>自定义域名</h2><p>当然，如果想要自己的二级域名，而不是他给分配的<br>可以到刚刚拿到后台地址的地方，点击右边的change，输入你想要改的，点击确认后，再输入一遍，然后他会要你确认这是你的域名，要添加一个TXT的DNS地址，可以到自己的DNS解析商那里，回来后，如果有验证按钮就点一下，没有的话就刷新两遍。<br>变成Points to Netlify就说明完成了。</p>
 
 

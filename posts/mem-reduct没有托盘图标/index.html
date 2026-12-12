@@ -273,12 +273,21 @@
 
             <p>我电脑内存不大，又不想一直开着任务管理器，就装了个 Mem Reduct 帮我看着内存。</p>
 <p>结果前段时间发现它图标不见了 —— 我要的不就是这个图标吗？🙃 重装了一遍，还是不出来。行吧，开始翻资料。</p>
-<p>最后在 GitHub 一个跟 Mem Reduct 八竿子打不着的 issue 里找到了解决办法，只能说网友的力量是无穷的。</p>
+<h2 id="图标为什么会不见"><a href="#图标为什么会不见" class="headerlink" title="图标为什么会不见"></a>图标为什么会不见</h2><p>翻资料的时候顺带看到几种说法，按试错成本从低到高排：</p>
+<ul>
+<li><strong>被系统折叠了</strong>。任务栏那个向上箭头点开看一眼，不少「图标不见了」其实是躲进了隐藏区。</li>
+<li><strong>通知区域缓存坏了</strong>。Windows 把托盘图标的历史记录缓存在注册表里，条目一多容易串位，图标就变成透明方块或者干脆不画。</li>
+<li><strong>explorer.exe 重启过</strong>。资源管理器崩一次，或者被系统更新踢一次，第三方软件注册的托盘图标有时候就没再注册回来。</li>
+<li><strong>软件升级后路径变了</strong>。开机自启项还指着旧版本的 exe，进程起来了，托盘那一步却失败了。</li>
+</ul>
+<p>前两条自己动手就能排掉，后两条得去启动项和安装目录里核对。</p>
+<p>我这几条全试过，都没用 —— 连重装都没用，说明问题不在 Mem Reduct 自己，在 Windows 那边的托盘缓存。最后在 GitHub 一个跟 Mem Reduct 八竿子打不着的 issue 里找到了解决办法，只能说网友的力量是无穷的。</p>
 <blockquote>
 <p>原 issue：<a href="https://github.com/henrypp/simplewall/issues/1695" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://github.com/henrypp/simplewall/issues/1695</a></p>
 <hr>
 <p>修复工具下载：<a href="https://wwrd.lanzoum.com/is1kS37dlkza" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://wwrd.lanzoum.com/is1kS37dlkza</a></p>
 </blockquote>
+<h2 id="那个-bat-做了什么"><a href="#那个-bat-做了什么" class="headerlink" title="那个 bat 做了什么"></a>那个 bat 做了什么</h2><p>从现象上看，它是把托盘图标的缓存清掉，再让资源管理器重新加载一遍 —— 这也是中间屏幕会黑一下的原因。整个过程不碰你的文件，也不改 Mem Reduct 的设置，回来之后图标在、配置也在。</p>
 <p>解压之后里面是一个批处理文件。运行之前，重要的事情说三遍：</p>
 <p><strong>保存并关闭所有你现在开着的程序！！！</strong><br><strong>保存并关闭所有你现在开着的程序！！！</strong><br><strong>保存并关闭所有你现在开着的程序！！！</strong></p>
 <p>稳妥起见，各类安全管家也先退出，不然它可能半路被拦下来。</p>
@@ -289,7 +298,7 @@
 <li>等一分钟半左右，屏幕会黑一下，桌面在重启，黑屏是正常的，别慌。</li>
 </ol>
 <p>等桌面回来，图标就出现了。</p>
-<p><img width="355" height="40" decoding="async" src="/posts/mem-reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/1.png" alt="image"></p>
+<p><img decoding="async" width="355" height="40" src="/posts/mem-reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/1.png" alt="Mem Reduct 的托盘图标重新出现在任务栏通知区域"></p>
 
 
             
