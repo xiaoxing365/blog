@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://xiaoxing365.com/privacy/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://xiaoxing365.com/%E5%8F%8B%E9%93%BE/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -13,16 +22,7 @@
   <url>
     <loc>https://xiaoxing365.com/about/</loc>
     
-    <lastmod>2026-12-11</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://xiaoxing365.com/privacy/</loc>
-    
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -389,13 +389,6 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/Hadoop/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%BB%9C/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -411,6 +404,13 @@
   
   <url>
     <loc>https://xiaoxing365.com/tags/Linux/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xiaoxing365.com/tags/Hadoop/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -452,14 +452,14 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/%E8%BF%90%E7%BB%B4/</loc>
+    <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%AB%99/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%AB%99/</loc>
+    <loc>https://xiaoxing365.com/tags/%E8%BF%90%E7%BB%B4/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -482,13 +482,6 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/categories/%E5%A4%A7%E6%95%B0%E6%8D%AE/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://xiaoxing365.com/categories/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -497,6 +490,13 @@
   
   <url>
     <loc>https://xiaoxing365.com/categories/Linux/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xiaoxing365.com/categories/%E5%A4%A7%E6%95%B0%E6%8D%AE/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

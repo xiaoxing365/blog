@@ -490,7 +490,7 @@
 <p><strong>按非贪婪方式抓标签内容</strong>：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">re.findall(<span class="string">r&#x27;&lt;title&gt;(.*?)&lt;/title&gt;&#x27;</span>, <span class="string">&#x27;&lt;title&gt;A&lt;/title&gt;&lt;title&gt;B&lt;/title&gt;&#x27;</span>)</span><br><span class="line"><span class="comment"># [&#x27;A&#x27;, &#x27;B&#x27;]</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="七、常见坑与练习建议"><a href="#七、常见坑与练习建议" class="headerlink" title="七、常见坑与练习建议"></a>七、常见坑与练习建议</h2><p>写正则时新手最容易踩三个坑：</p>
+<h2 id="七、常见坑与练习建议"><a href="#七、常见坑与练习建议" class="headerlink" title="七、常见坑与练习建议"></a>七、常见坑与练习建议</h2><p>写正则时新手最容易踩的三个坑：</p>
 <ol>
 <li><strong>忘记用原始字符串</strong>。<code>r&#39;\d+&#39;</code> 和 <code>&#39;\d+&#39;</code> 在多数情况下结果相同，但碰到 <code>\b</code>、<code>\1</code> 这类写法时，普通字符串会先被 Python 解释一次，导致匹配失败。养成加 <code>r</code> 前缀的习惯，能省掉很多莫名其妙的问题。</li>
 <li><strong>贪婪匹配切得太多</strong>。用 <code>.*</code> 提取成对标签时，往往一路匹配到最后一个结束标签。先问自己要”最长”还是”最短”，要最短就加 <code>?</code>。</li>
