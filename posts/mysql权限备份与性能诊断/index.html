@@ -416,7 +416,7 @@
 </tr>
 </tbody></table>
 <p>还有三个特殊点值得单独记住：Usage 是所有用户天然自带的”仅能连接”权限；ALL 表示管理员身份的绝大多数权限，但<strong>不包含 Grant option</strong>；Grant option 必须单独授予，是 root 把转授权能力交给别人的开关。</p>
-<p>完整权限清单（包括各类服务器管理、复制、审计、加密相关权限）内容很多，本文不逐一罗列，请以 MySQL 官方文档为准：<a href="https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html" target="_blank" rel="noopener external nofollow noreferrer">https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html</a> 。</p>
+<p>完整权限清单（包括各类服务器管理、复制、审计、加密相关权限）内容很多，本文不逐一罗列，请以 MySQL 官方文档为准：<a href="https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html</a> 。</p>
 <h3 id="3-5-回收权限-REVOKE"><a href="#3-5-回收权限-REVOKE" class="headerlink" title="3.5 回收权限 REVOKE"></a>3.5 回收权限 REVOKE</h3><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 撤销 test01 对所有库表的查询权</span></span><br><span class="line"><span class="keyword">REVOKE</span> <span class="keyword">SELECT</span> <span class="keyword">ON</span> <span class="operator">*</span>.<span class="operator">*</span> <span class="keyword">FROM</span> <span class="string">&#x27;test01&#x27;</span>@<span class="string">&#x27;%&#x27;</span>;</span><br></pre></td></tr></table></figure>
 
 <p>库名和表名都可以用 <code>*</code> 通配，写法与 GRANT 一致。<code>REVOKE ALL PRIVILEGES</code> 可以一次性收回全部权限。</p>
@@ -550,10 +550,10 @@
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 找出使用了全表扫描的语句，全表扫描是常见性能杀手</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.statements_with_full_table_scans;</span><br><span class="line"><span class="comment">-- 找出冗余索引：浪费空间且拖慢写入</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.schema_redundant_indexes;</span><br><span class="line"><span class="comment">-- 找出从未被使用的索引：纯累赘，可考虑删除</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.schema_unused_indexes;</span><br><span class="line"><span class="comment">-- 看每个用户消耗了多少资源</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.user_summary;</span><br><span class="line"><span class="comment">-- 看哪张表占用的缓冲池最大，了解内存热点</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.innodb_buffer_stats_by_table <span class="keyword">ORDER</span> <span class="keyword">BY</span> allocated <span class="keyword">DESC</span> LIMIT <span class="number">10</span>;</span><br><span class="line"><span class="comment">-- 查看正在等待元数据锁的会话，诊断长事务导致的阻塞</span></span><br><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> sys.schema_table_lock_waits;</span><br></pre></td></tr></table></figure>
 
 <p>不必手写那些绕人的 performance_schema 联表，问题的方向就能先定下来。比如第一条结果里出现了某条 SELECT，就优先考虑为它的 WHERE 条件建索引。</p>
-<h3 id="7-3-使用前提与性能开销"><a href="#7-3-使用前提与性能开销" class="headerlink" title="7.3 使用前提与性能开销"></a>7.3 使用前提与性能开销</h3><p>sys 的数据来自 performance_schema，因此要确保 <code>performance_schema=ON</code>，这是现代 MySQL 的默认设置。sys 视图本身是只读的，查询开销很小；但底层 performance_schema 开启后要持续收集大量性能数据，有资料提到可能带来约 10% 的性能影响。考虑到它带来的可观测性，这点开销在多数场景下是值得的。详细内容可参考 MySQL 5.7 官方手册：<a href="https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html" target="_blank" rel="noopener external nofollow noreferrer">https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html</a> 。</p>
+<h3 id="7-3-使用前提与性能开销"><a href="#7-3-使用前提与性能开销" class="headerlink" title="7.3 使用前提与性能开销"></a>7.3 使用前提与性能开销</h3><p>sys 的数据来自 performance_schema，因此要确保 <code>performance_schema=ON</code>，这是现代 MySQL 的默认设置。sys 视图本身是只读的，查询开销很小；但底层 performance_schema 开启后要持续收集大量性能数据，有资料提到可能带来约 10% 的性能影响。考虑到它带来的可观测性，这点开销在多数场景下是值得的。详细内容可参考 MySQL 5.7 官方手册：<a href="https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html</a> 。</p>
 <h2 id="权限、备份、诊断，三根柱子"><a href="#权限、备份、诊断，三根柱子" class="headerlink" title="权限、备份、诊断，三根柱子"></a>权限、备份、诊断，三根柱子</h2><p>权限、备份、诊断是数据库稳定运行的三根支柱。用户用 <code>&#39;用户名&#39;@&#39;主机&#39;</code> 精确界定身份，8.0 的角色让批量授权变得轻松；GRANT 与 REVOKE 负责权限的收放，核心权限表覆盖了日常绝大多数需求，完整清单查官方文档。数据层面用 mysqldump 做逻辑备份，配合 source 或 LOAD DATA LOCAL INFILE 恢复。万一忘记 root 密码，跳过权限校验登录后按版本改密即可，但要记得限制连接方式。最后，遇到性能问题别急着瞎调参数，先用 sys Schema 把慢 SQL、冗余索引和锁等待找出来，再针对性优化。</p>
 <blockquote>
-<p>参考来源：用户与权限管理相关内容参考了 huangSir-devops 在博客园发表的文章《MySQL中用户及权限管理（mysql8.0版本）》<a href="https://www.cnblogs.com/huangSir-devops/p/18856928" target="_blank" rel="noopener external nofollow noreferrer">https://www.cnblogs.com/huangSir-devops/p/18856928</a> ，本文已按要求改写重述并精简为常用权限表，完整权限清单以 MySQL 官方文档 <a href="https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html" target="_blank" rel="noopener external nofollow noreferrer">https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html</a> 为准；sys Schema 部分参考 MySQL 5.7 官方参考手册 <a href="https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html" target="_blank" rel="noopener external nofollow noreferrer">https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html</a> 。</p>
+<p>参考来源：用户与权限管理相关内容参考了 huangSir-devops 在博客园发表的文章《MySQL中用户及权限管理（mysql8.0版本）》<a href="https://www.cnblogs.com/huangSir-devops/p/18856928" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.cnblogs.com/huangSir-devops/p/18856928</a> ，本文已按要求改写重述并精简为常用权限表，完整权限清单以 MySQL 官方文档 <a href="https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html</a> 为准；sys Schema 部分参考 MySQL 5.7 官方参考手册 <a href="https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html</a> 。</p>
 </blockquote>
 
 
@@ -623,7 +623,7 @@
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow noreferrer">Bean Tech</a>
+                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
                     <span style="display: inline-block; margin: 0 5px;">
                         <i class="fa fa-heart"></i>
                     </span>
@@ -638,7 +638,7 @@
 
 <div class="beian beian-meta">
 
-    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow noreferrer">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow noreferrer">茶ICP备2026120425号</a></p>
+    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">茶ICP备2026120425号</a></p>
 
 </div>
 
@@ -651,15 +651,15 @@
 <div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
     
     
-    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow noreferrer" title="空间穿梭 - 随机访问 BlogsClub 成员博客"><img src="https://www.blogsclub.org/images/shuttle_1.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="https://www.blogsclub.org/images/shuttle_1.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
     
     
     
-    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow noreferrer" title="博客汇：万博汇聚 一源知新"><img src="https://bloghui.com/assets/brand/logo.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="https://bloghui.com/assets/brand/logo.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
     
     
     
-    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow noreferrer" title="虫洞 · 随机访问十年之约成员博客"><img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
     
     
 </div>
