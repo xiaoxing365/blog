@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160" role="img" aria-labelledby="title desc">
+ <title id="title">博客汇</title><desc id="desc">万博汇聚 一源知新</desc>
+ <g transform="translate(16 16) scale(.5)"><rect width="256" height="256" rx="64" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="24"><path d="M32 128a96 96 0 0 1 96 96"/><path d="M32 48a176 176 0 0 1 176 176"/></g><circle cx="44" cy="216" r="14" fill="#fff"/></g>
+ <text x="180" y="77" fill="#111827" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif" font-size="48" font-weight="750">博客汇</text>
+ <text x="182" y="116" fill="#667085" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif" font-size="20" letter-spacing="4">万博汇聚 一源知新</text>
+</svg>
