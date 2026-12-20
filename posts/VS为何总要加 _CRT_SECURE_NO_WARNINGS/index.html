@@ -277,6 +277,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>相信各位初学C&#x2F;C++的同学们在刚开始使用VS（Visualstudio）时，都遇到过一个问题：<code>_CRT_SECURE_NO_WARNINGS</code>。那这是个什么东西？为什么需要它(ο´･д･)??它的作用是什么？今天，就让我们掀开它神秘的面纱~~~</p>
 <h2 id="C语言根源问题"><a href="#C语言根源问题" class="headerlink" title="C语言根源问题"></a>C语言根源问题</h2><p>C 语言诞生很早，那时候大家更信任程序员。很多标准库函数，比如 <code>strcpy</code>、<code>strcat</code>、<code>sprintf</code>、<code>gets</code>、<code>scanf</code>，有一个共同特点：</p>
 <blockquote>

@@ -268,6 +268,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>这个实验前后花了两个多小时：写代码 26 分钟，剩下一个半小时都在研究这些东西。所以标题里「中断系统」四个字听着唬人，说白了就一句话——教开发板遇上意外该怎么办。</p>
 <p>先分清两件事。内核和外设打交道只有两条路：轮询和中断。轮询就是一个一个问，你按了没？你按了没？问到自己都烦；中断是不问，你按下去它自己喊人。CC2530 走的是后一条：主程序照常跑自己的，按键一按下，硬件把 CPU 拽过来先处理这件事，处理完再放它回去接着跑。</p>
 <h2 id="轮询是挨个问，中断是它喊你"><a href="#轮询是挨个问，中断是它喊你" class="headerlink" title="轮询是挨个问，中断是它喊你"></a>轮询是挨个问，中断是它喊你</h2><p>轮询的写法很朴素，主循环里反复读某个标志位，看事件来了没有。好写，但 CPU 得一直盯着，事件半天不出现也不能歇，时间全花在「看一眼」上。中断反过来：事情发生了，硬件置标志、通知 CPU，CPU 停下正在做的事，跳到一段专门的函数里处理，完事原路返回。</p>

@@ -268,6 +268,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>你家里可能有一个温湿度传感器，隔一会儿就把数据发给网关；也可能有一个无线开关，按一下就能控制灯。这些小设备里往往藏着一颗功耗极低的无线主控芯片，CC2530 就是其中最经典的一颗。它把 8051 处理器和 2.4GHz 无线收发器做在同一块硅片上，是 Zigbee 设备最常见的”大脑”。要把想法变成能跑的程序，第一步是认识它的引脚，第二步是把开发环境搭起来。</p>
 <h2 id="认识-CC2530-无线主控芯片"><a href="#认识-CC2530-无线主控芯片" class="headerlink" title="认识 CC2530 无线主控芯片"></a>认识 CC2530 无线主控芯片</h2><p>CC2530 由德州仪器（Texas Instruments）推出，内部是一颗增强型 8051 内核，外加一个符合 IEEE 802.15.4 标准的 2.4GHz 射频收发器。Zigbee 协议的物理层和媒体访问控制层就跑在这颗射频模块上，所以我们常把它叫作”Zigbee 芯片”。</p>
 <p>按片内 Flash 容量，CC2530 分为 F32、F64、F128、F256 几个版本，数字代表闪存大小。本系列开发使用的是 <strong>CC2530F256</strong>，也就是 256KB Flash 的版本，空间足够容纳 Zigbee 协议栈和应用程序。芯片运行时以 32MHz 晶振作为主时钟，并配有一颗 32.768kHz 的低频晶振用于休眠计时。</p>

@@ -262,6 +262,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>普通三节点 Hadoop 集群里，NameNode 和 ResourceManager 都只有一个，一旦这台机器宕机，整个集群就停止服务，这就是”单点故障”。HA（High Availability，高可用）的思路很简单：给关键角色各配一个”替补”，主角色出问题时替补自动顶上。基础环境搭建见《hadoop与mysql与hive三节点搭建》一文，本文只讲从普通集群升级到 HA 需要新增的部分。</p>
 <blockquote>
 <p><strong>版本说明</strong>：本文的目录与命令按 Hadoop 2.x 写——从节点清单叫 <code>slaves</code>、守护进程用 <code>hadoop-daemon.sh</code>、NameNode 的 RPC 与 Web 端口是 9000 和 50070。如果你装的是 3.x（也就是基础环境那篇用的版本），对应换成 <code>workers</code> 清单、<code>hdfs --daemon start journalnode</code>、端口 8020 和 9870 即可，XML 里的属性名两版完全一样，不用改。</p>

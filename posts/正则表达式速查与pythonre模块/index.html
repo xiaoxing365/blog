@@ -265,6 +265,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>在一大段文字里找出所有手机号、把日志里的 IP 全部提取出来、把重复空格压缩成一个——这些活靠手工做又慢又容易漏，正则表达式就是专门干这个的。它看起来像一串”天书”，但拆开看只有元字符、量词、分组等几个零件。先上速查表，再用 Python 的 <code>re</code> 把每个用法真跑一遍，看它到底吐出什么。</p>
 <h2 id="一、元字符速查表"><a href="#一、元字符速查表" class="headerlink" title="一、元字符速查表"></a>一、元字符速查表</h2><p>元字符是正则表达式里有特殊含义的字符。记住这张表，就看懂了一大半：</p>
 <table>

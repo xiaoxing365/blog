@@ -265,6 +265,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>想学 Linux，最省事的办法是在虚拟机里装一套 Ubuntu：不折腾分区、不影响现有系统，出问题删掉重建就行。往后一路无非”装 → 配 → 装软件 → 敲命令”四步，新手最容易卡的地方都在这条线上。</p>
 <h2 id="一、用-VirtualBox-安装-Ubuntu"><a href="#一、用-VirtualBox-安装-Ubuntu" class="headerlink" title="一、用 VirtualBox 安装 Ubuntu"></a>一、用 VirtualBox 安装 Ubuntu</h2><p>VirtualBox 是 Oracle 开源的虚拟机软件，能在 Windows、Linux、macOS 上跨平台运行。Ubuntu 是流行的 GNU&#x2F;Linux 发行版，桌面版每两年发布一个 LTS 长期支持版本，例如 24.04 LTS，适合学习和日常使用。</p>
 <p>安装步骤：</p>

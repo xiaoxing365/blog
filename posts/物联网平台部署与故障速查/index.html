@@ -265,6 +265,37 @@
                 post-container
             ">
 
+            <!-- 文章顶部广告：头图下面、正文第一段上面。
+                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
+                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
+            <div class="post-top-ad">
+                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
+                <script>
+                    (function () {
+                        var slot = document.getElementById('post-top-ad-slot');
+                        if (!slot) return;
+                        var wide = window.matchMedia('(min-width: 1200px)').matches;
+                        var key = wide
+                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
+                            : '095f18903970f9e9015a20776a449014';
+                        window.atOptions = {
+                            key: key,
+                            format: 'iframe',
+                            height: wide ? 90 : 50,
+                            width: wide ? 728 : 320,
+                            params: {}
+                        };
+                        var s = document.createElement('script');
+                        s.async = true;
+                        s.setAttribute('data-cfasync', 'false');
+                        s.src = 'https://bauval.org/22/' + key;
+                        slot.appendChild(s);
+                    })();
+                </script>
+                <hr>
+                <p class="post-ad-label">上方为广告</p>
+            </div>
+
             <p>物联网平台部署看似只是”装软件、填参数”，实际牵扯本机 IP、数据库账号、IIS 站点、云端域名与端口等多处配置，任何一处填错都会表现为登录失败或数据不通。部署步骤、排障路径、基础术语都整理成了能直接对照的表，实训课上或者蹲在机房里都能随手翻。</p>
 <h2 id="平台部署速查"><a href="#平台部署速查" class="headerlink" title="平台部署速查"></a>平台部署速查</h2><h3 id="部署前的网络与账号基线"><a href="#部署前的网络与账号基线" class="headerlink" title="部署前的网络与账号基线"></a>部署前的网络与账号基线</h3><p>进入任何设备或平台前，先把网络基线设好。所有网络设备接入后的第一件事就是修改 IP，避免默认地址冲突。</p>
 <table>
