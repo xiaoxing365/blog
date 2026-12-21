@@ -86,7 +86,28 @@
 
 
 
-<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
 
 
 <!-- Custom CSS -->
@@ -127,7 +148,7 @@
 					
 					<h1>分类</h1>
 					<span class="subheading">Coding Create Life.</span>
-					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;夜深了，早点睡</span>
+					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;上午好</span>
 				</div>
 				
             </div>
