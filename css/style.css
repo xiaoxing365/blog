@@ -1533,3 +1533,99 @@ footer .copyright a:focus {
         line-height: 1.55;
     }
 }
+
+/* 右上角「所有弹窗均为广告」提示框 */
+.ad-notice-pop {
+    position: fixed;
+    top: 72px;
+    right: 16px;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 220px;
+    padding: 8px 10px 8px 14px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #e5e5e5;
+    border-left: 3px solid rgb(230, 97, 140);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.ad-notice-pop-close {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #999;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ad-notice-pop-close:hover {
+    color: #333;
+}
+
+@media (max-width: 767px) {
+    .ad-notice-pop {
+        top: 64px;
+        right: 10px;
+        max-width: 190px;
+        padding: 7px 8px 7px 12px;
+        font-size: 12px;
+    }
+}
+
+/* 右上角「所有弹窗均为广告」提示框 */
+.ad-notice-pop {
+    position: fixed;
+    top: 72px;
+    right: 16px;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 220px;
+    padding: 8px 10px 8px 14px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #e5e5e5;
+    border-left: 3px solid rgb(230, 97, 140);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.ad-notice-pop-close {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #999;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ad-notice-pop-close:hover {
+    color: #333;
+}
+
+@media (max-width: 767px) {
+    .ad-notice-pop {
+        top: 64px;
+        right: 10px;
+        max-width: 190px;
+        padding: 7px 8px 7px 12px;
+        font-size: 12px;
+    }
+}

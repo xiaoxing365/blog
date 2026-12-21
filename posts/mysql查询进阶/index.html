@@ -734,5 +734,27 @@
 
 
 
+<!-- 右上角提示：本站弹窗均为广告（全站显示，关闭后本次会话不再出现） -->
+<div class="ad-notice-pop" id="ad-notice-pop" role="note">
+    <span>所有弹窗均为广告</span>
+    <button type="button" class="ad-notice-pop-close" aria-label="关闭提示">&times;</button>
+</div>
+<script>
+(function () {
+    var el = document.getElementById('ad-notice-pop');
+    if (!el) return;
+    try {
+        if (sessionStorage.getItem('adNoticeClosed') === '1') {
+            el.parentNode.removeChild(el);
+            return;
+        }
+    } catch (e) {}
+    el.querySelector('.ad-notice-pop-close').addEventListener('click', function () {
+        el.parentNode.removeChild(el);
+        try { sessionStorage.setItem('adNoticeClosed', '1'); } catch (e) {}
+    });
+})();
+</script>
+
 </body>
 </html>
