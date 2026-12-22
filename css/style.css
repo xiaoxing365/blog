@@ -1269,6 +1269,15 @@ footer .copyright a:focus {
     text-decoration: none;
 }
 
+/* 文章底部广告上方的提示小字 */
+.post-ad-label {
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #999;
+    text-align: center;
+}
+
 @media (max-width: 767px) {
     .related-posts {
         margin-top: 34px;
