@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>Ubuntu安装与日常运维配置 | 小兴365的自留地</title>
+<meta name="description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
+
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ubuntu安装与日常运维配置 | 小兴365的自留地">
+<meta property="og:description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
+<meta property="og:url" content="https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ubuntu安装与日常运维配置 | 小兴365的自留地">
+<meta name="twitter:description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+<meta property="article:published_time" content="2024-11-29T15:07:41.000Z">
+<meta property="article:modified_time" content="2024-11-29T15:07:41.000Z">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+
+
+<!-- Custom CSS -->
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ubuntu安装与日常运维配置",
+  "description": "Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…",
+  "datePublished": "2024-11-29T15:07:41.000Z",
+  "dateModified": "2024-11-29T15:07:41.000Z",
+  "author": { "@type": "Person", "name": "小兴365" },
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" }
+}
+</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/Linux/"
+                           title="Linux">Linux</a>
+                        
+                        <a class="tag" href="/tags/%E8%BF%90%E7%BB%B4/"
+                           title="运维">运维</a>
+                        
+                    </div>
+                    <h1>Ubuntu安装与日常运维配置</h1>
+                    <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
+                    <span class="meta">
+                            Posted by 小兴365 on
+                        2024-11-29
+                        </span>
+                </div>
+                <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li><a href="/archives/">归档</a></li>
+                    
+                    <li><a href="/tags/">标签</a></li>
+                    
+                    <li><a href="/about/">关于我</a></li>
+                    
+                    <li><a href="/%E5%8F%8B%E9%93%BE/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+
+
+<!-- Content -->
+<!-- Content -->
+<div class="container">
+    <div class="row">
+        <!-- Post container -->
+
+        <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            <p>想学 Linux，最省事的办法是在虚拟机里装一套 Ubuntu：不折腾分区、不影响现有系统，出问题删掉重建就行。往后一路无非”装 → 配 → 装软件 → 敲命令”四步，新手最容易卡的地方都在这条线上。</p>
+<h2 id="一、用-VirtualBox-安装-Ubuntu"><a href="#一、用-VirtualBox-安装-Ubuntu" class="headerlink" title="一、用 VirtualBox 安装 Ubuntu"></a>一、用 VirtualBox 安装 Ubuntu</h2><p>VirtualBox 是 Oracle 开源的虚拟机软件，能在 Windows、Linux、macOS 上跨平台运行。Ubuntu 是流行的 GNU&#x2F;Linux 发行版，桌面版每两年发布一个 LTS 长期支持版本，例如 24.04 LTS，适合学习和日常使用。</p>
+<p>安装步骤：</p>
+<ol>
+<li>到官网下载 VirtualBox 和 Ubuntu 的 ISO 镜像。</li>
+<li>打开 VirtualBox，点击”新建”，自定义名称，选择类型为 Linux，版本选对应的 Ubuntu 位数。</li>
+<li>分配内存，一般 2~4 GB，视宿主机器配置而定。</li>
+<li>创建虚拟硬盘，选择 <strong>VDI（VirtualBox 磁盘映像）</strong>，分配方式选<strong>动态分配</strong>，容量给 60 GB 左右即可。</li>
+<li>在虚拟机设置里挂载 Ubuntu ISO 镜像，启动后进入安装界面。</li>
+<li>选择”中文（简体）”，点击安装，键盘布局用默认，填写用户名和密码后等待自动安装完成。</li>
+</ol>
+<blockquote>
+<p>ISO 是光盘镜像。网上还有 GHO 镜像，但这类多为第三方修改版，可能预装软件或精简功能，学习用途建议用官网原版 ISO。</p>
+</blockquote>
+<h3 id="1-1-宿主机与虚拟机共享文件夹"><a href="#1-1-宿主机与虚拟机共享文件夹" class="headerlink" title="1.1 宿主机与虚拟机共享文件夹"></a>1.1 宿主机与虚拟机共享文件夹</h3><p>要让 Windows 和 Ubuntu 之间传文件，常见做法是：</p>
+<ul>
+<li>先在 Windows 里把某个文件夹设为共享；</li>
+<li>在 VirtualBox 中开启该文件夹的共享功能，并安装<strong>增强功能插件（Guest Additions）</strong>；</li>
+<li>在 Ubuntu 中访问挂载点即可读写共享目录。</li>
+</ul>
+<p>如果用的是 VMware，通常可以直接把文件拖拽进虚拟机，更省事。这几种方式的前提都是虚拟机里装了增强功能（VirtualBox 叫 Guest Additions，VMware 叫 VMware Tools），跟两台机器是不是同一个网段没有关系，别被网上的说法绕进去。</p>
+<h2 id="二、基础配置：时区、IP、防火墙、密码策略"><a href="#二、基础配置：时区、IP、防火墙、密码策略" class="headerlink" title="二、基础配置：时区、IP、防火墙、密码策略"></a>二、基础配置：时区、IP、防火墙、密码策略</h2><h3 id="2-1-设置时区"><a href="#2-1-设置时区" class="headerlink" title="2.1 设置时区"></a>2.1 设置时区</h3><p>交互式设置用 <code>tzselect</code>，按提示选数字即可：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tzselect</span><br><span class="line"><span class="comment"># 依次输入：4（亚洲）→ 9（中国）→ 1（北京）→ 1（确认）</span></span><br></pre></td></tr></table></figure>
+
+<p>如果想直接指定，也可以复制时区文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /usr/share/zoneinfo/Asia/Shanghai /etc/localtime   <span class="comment"># 设置为上海时区</span></span><br><span class="line"><span class="built_in">sudo</span> hwclock --systohc                                     <span class="comment"># 把系统时间写入硬件时钟</span></span><br><span class="line"><span class="built_in">date</span>                                                       <span class="comment"># 查看当前时间确认</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-2-修改-IP-地址"><a href="#2-2-修改-IP-地址" class="headerlink" title="2.2 修改 IP 地址"></a>2.2 修改 IP 地址</h3><p><strong>方法一：改配置文件</strong>。Ubuntu 从 17.10 起就把网络交给 <code>netplan</code> 管了，<code>/etc/network/interfaces</code> 这个文件在 22.04、24.04 上已经不起作用。很多老教程还在写它，照着改完重启会发现 IP 一动不动，然后开始怀疑人生。😅</p>
+<p>先看看 <code>/etc/netplan/</code> 下有哪些文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> /etc/netplan/</span><br><span class="line"><span class="built_in">sudo</span> vim /etc/netplan/01-netcfg.yaml</span><br></pre></td></tr></table></figure>
+
+<p>改成静态地址，以网卡 <code>enp0s3</code> 为例（YAML 只能用空格缩进，用 Tab 会直接报错）：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">network:</span></span><br><span class="line">  <span class="attr">version:</span> <span class="number">2</span></span><br><span class="line">  <span class="attr">renderer:</span> <span class="string">networkd</span></span><br><span class="line">  <span class="attr">ethernets:</span></span><br><span class="line">    <span class="attr">enp0s3:</span></span><br><span class="line">      <span class="attr">dhcp4:</span> <span class="literal">no</span></span><br><span class="line">      <span class="attr">addresses:</span> [<span class="number">192.168</span><span class="number">.1</span><span class="number">.17</span><span class="string">/24</span>]</span><br><span class="line">      <span class="attr">routes:</span></span><br><span class="line">        <span class="bullet">-</span> <span class="attr">to:</span> <span class="string">default</span></span><br><span class="line">          <span class="attr">via:</span> <span class="number">192.168</span><span class="number">.1</span><span class="number">.1</span></span><br><span class="line">      <span class="attr">nameservers:</span></span><br><span class="line">        <span class="attr">addresses:</span> [<span class="number">223.5</span><span class="number">.5</span><span class="number">.5</span>, <span class="number">8.8</span><span class="number">.8</span><span class="number">.8</span>]</span><br></pre></td></tr></table></figure>
+
+<p>保存后执行 <code>sudo netplan apply</code> 让配置生效，再用 <code>ip addr</code> 核对结果。</p>
+<blockquote>
+<p>只有 16.04 及更早的版本才是改 <code>/etc/network/interfaces</code>，改完还要 <code>sudo systemctl restart networking</code>。版本对不上就别硬套。</p>
+</blockquote>
+<p><strong>方法二：图形界面修改</strong>。点击右上角网络图标 → 有线设置 → 齿轮图标 → IPv4 → 选择”手动”，填入地址、网关和掩码，点击”应用”即可。两种方式设置的是同一份配置，按习惯选择就行。</p>
+<h3 id="2-3-ufw-防火墙"><a href="#2-3-ufw-防火墙" class="headerlink" title="2.3 ufw 防火墙"></a>2.3 ufw 防火墙</h3><p><code>ufw</code> 是 Ubuntu 上简化版的防火墙管理工具，命令很好记：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw <span class="built_in">enable</span>                  <span class="comment"># 开启防火墙</span></span><br><span class="line"><span class="built_in">sudo</span> ufw <span class="built_in">disable</span>                 <span class="comment"># 关闭防火墙</span></span><br><span class="line"><span class="built_in">sudo</span> ufw status                  <span class="comment"># 查看状态与已放行的规则</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow from 127.0.0.1     <span class="comment"># 允许本机访问</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow from 192.168.0.200 <span class="comment"># 允许指定 IP 的主机访问</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3306/tcp          <span class="comment"># 放行 TCP 协议的 3306 端口</span></span><br></pre></td></tr></table></figure>
+
+<p>放行规则要遵循”最小必要”原则：只开确实要用的端口，避免把数据库端口直接暴露给所有人。</p>
+<h3 id="2-4-密码有效期与系统信息"><a href="#2-4-密码有效期与系统信息" class="headerlink" title="2.4 密码有效期与系统信息"></a>2.4 密码有效期与系统信息</h3><p>修改用户密码有效期，编辑 <code>/etc/login.defs</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nano /etc/login.defs</span><br></pre></td></tr></table></figure>
+
+<p>关键参数：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PASS_MAX_DAYS   30    # 密码最长使用天数</span><br><span class="line">PASS_MIN_DAYS   1     # 两次修改之间的最小间隔</span><br><span class="line">PASS_WARN_AGE   3     # 过期前多少天提醒</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>这几项是全局默认值，<strong>只对之后新建的用户生效</strong>。已经存在的账号要单独改，比如 <code>sudo chage -M 30 用户名</code>，在 login.defs 里改是没用的。</p>
+</blockquote>
+<p>查看系统信息的几条命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">uname</span> -a          <span class="comment"># 查看内核版本与系统信息</span></span><br><span class="line"><span class="built_in">cat</span> /etc/lsb-release   <span class="comment"># 查看发行版版本</span></span><br><span class="line">apt-cache stats        <span class="comment"># 查看本机软件包统计信息</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="三、包管理：APT-与-Snap"><a href="#三、包管理：APT-与-Snap" class="headerlink" title="三、包管理：APT 与 Snap"></a>三、包管理：APT 与 Snap</h2><p>Ubuntu 上主要有两套包管理工具，设计理念差别很大：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>APT</th>
+<th>Snap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>包格式</td>
+<td><code>.deb</code></td>
+<td><code>.snap</code></td>
+</tr>
+<tr>
+<td>依赖处理</td>
+<td>依赖系统共享库</td>
+<td>应用连同依赖一起打包</td>
+</tr>
+<tr>
+<td>安装速度 &#x2F; 体积</td>
+<td>快、占用小</td>
+<td>首次较慢、体积较大</td>
+</tr>
+<tr>
+<td>更新方式</td>
+<td>手动 <code>apt update</code> + <code>apt upgrade</code></td>
+<td>自动更新，可配置关闭</td>
+</tr>
+<tr>
+<td>跨发行版</td>
+<td>仅 Debian 系</td>
+<td>Ubuntu、Fedora、Arch 等</td>
+</tr>
+<tr>
+<td>隔离性</td>
+<td>低，与系统深度集成</td>
+<td>高，类似容器</td>
+</tr>
+<tr>
+<td>依赖冲突</td>
+<td>可能出现”依赖地狱”</td>
+<td>独立打包，基本避免</td>
+</tr>
+<tr>
+<td>版本回滚</td>
+<td>不方便</td>
+<td>支持快照回滚</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>系统组件、服务器软件</td>
+<td>桌面应用、开发工具</td>
+</tr>
+</tbody></table>
+<p><strong>APT 更适合管理系统级软件</strong>，例如 <code>sudo apt install nginx</code>；<strong>Snap 适合需要频繁更新的桌面应用</strong>，例如 <code>sudo snap install firefox</code>。</p>
+<p>一个常见现象：Ubuntu 22.04 默认用 Snap 安装 Firefox，即便你用 apt 命令安装，也只会装上一个指向官方 Snap 的空包，最终还是 Snap 版本。</p>
+<h3 id="3-1-apt-与-apt-get-的区别"><a href="#3-1-apt-与-apt-get-的区别" class="headerlink" title="3.1 apt 与 apt-get 的区别"></a>3.1 apt 与 apt-get 的区别</h3><p><code>apt</code> 是较新的命令，目的是取代 <code>apt-get</code> 和 <code>apt-cache</code>，交互更友好、输出更简洁；<code>apt-get</code> 更底层，能精细控制安装与卸载过程。实际上 <code>apt</code> 包含了 <code>apt-get</code>，日常交互式操作推荐用 <code>apt</code>，写脚本时 <code>apt-get</code> 的行为更稳定可预期。</p>
+<h3 id="3-2-包缓存与清理"><a href="#3-2-包缓存与清理" class="headerlink" title="3.2 包缓存与清理"></a>3.2 包缓存与清理</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> /var/cache/apt/archives/   <span class="comment"># 查看下载包的临时存放目录</span></span><br><span class="line"><span class="built_in">sudo</span> apt-get autoclean        <span class="comment"># 清理过期缓存</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-3-Snap-卸载与快照"><a href="#3-3-Snap-卸载与快照" class="headerlink" title="3.3 Snap 卸载与快照"></a>3.3 Snap 卸载与快照</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> snap remove 包名              <span class="comment"># 卸载但保留快照</span></span><br><span class="line"><span class="built_in">sudo</span> snap remove 包名 --purge      <span class="comment"># 彻底卸载，连用户数据和配置一起删除</span></span><br></pre></td></tr></table></figure>
+
+<p><code>--purge</code> 的作用是卸载时不生成快照。不加这个参数时，Snap 会保存该包的用户数据和配置，日后重装能自动恢复到卸载前的状态。</p>
+<h2 id="四、特殊权限：s、t、i、a"><a href="#四、特殊权限：s、t、i、a" class="headerlink" title="四、特殊权限：s、t、i、a"></a>四、特殊权限：s、t、i、a</h2><p>除了常见的 <code>rwx</code>（读、写、执行），Linux 还有四种特殊权限，看到 <code>rwt</code>、<code>rws</code> 这类组合时别慌：</p>
+<table>
+<thead>
+<tr>
+<th>权限</th>
+<th>名称</th>
+<th>作用</th>
+<th>设置方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>s</td>
+<td>setuid &#x2F; setgid</td>
+<td>setuid：以文件<strong>所有者</strong>身份执行；setgid：以文件<strong>所属组</strong>身份执行</td>
+<td><code>chmod u+s 文件</code> &#x2F; <code>chmod g+s 文件</code></td>
+</tr>
+<tr>
+<td>t</td>
+<td>粘滞位</td>
+<td>只有所有者或 root 能删除，即使权限是 777</td>
+<td><code>chmod +t 目录</code></td>
+</tr>
+<tr>
+<td>i</td>
+<td>不可修改</td>
+<td>连 root 都不能改，要先去掉才能修改</td>
+<td><code>chattr +i 文件</code></td>
+</tr>
+<tr>
+<td>a</td>
+<td>只追加</td>
+<td>只能往末尾追加，不能删除，适合日志</td>
+<td><code>chattr +a 文件</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>setgid 加在<strong>目录</strong>上还有另一个作用：目录里新建的文件会自动继承该目录的属组，团队共享目录经常这么做。</p>
+</blockquote>
+<p>几个要点：</p>
+<ul>
+<li>设置 <code>s</code> 权限前必须先有 <code>x</code> 权限，否则不生效。未生效时显示为大写 <code>S</code>，生效时为小写 <code>s</code>。</li>
+<li><code>t</code> 一般出现在权限末尾（其他用户位），典型目录是 <code>/tmp</code>。</li>
+<li>查看 <code>i</code>、<code>a</code> 属性要用 <code>lsattr</code>，普通 <code>ls -l</code> 看不到。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> u+s /usr/bin/program     <span class="comment"># 给程序加 setuid</span></span><br><span class="line"><span class="built_in">chmod</span> +t /shared               <span class="comment"># 给共享目录加粘滞位</span></span><br><span class="line">chattr +i /etc/important.conf  <span class="comment"># 锁定文件不可修改</span></span><br><span class="line">lsattr /etc/important.conf     <span class="comment"># 查看特殊属性</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="五、vi-与-vim"><a href="#五、vi-与-vim" class="headerlink" title="五、vi 与 vim"></a>五、vi 与 vim</h2><p>vi 是 Linux 系统自带的轻量编辑器，vim 是它的增强版，通常需要额外安装。两者的主要差别：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>vi</th>
+<th>vim</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>获取方式</td>
+<td>系统自带</td>
+<td>需安装</td>
+</tr>
+<tr>
+<td>脚本扩展</td>
+<td>不支持 VimScript</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>外部命令交互</td>
+<td>支持但功能有限</td>
+<td>支持 <code>:!</code>、<code>:r !</code> 等完整用法</td>
+</tr>
+<tr>
+<td>图形界面</td>
+<td>无</td>
+<td>有 gVim</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>资源受限、简单编辑</td>
+<td>复杂编辑、插件扩展</td>
+</tr>
+</tbody></table>
+<p>基本操作是一套：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">i         进入输入模式（insert）</span><br><span class="line">Esc       退出输入模式，回到命令模式</span><br><span class="line">:w        保存（write）</span><br><span class="line">:q        退出（quit）</span><br><span class="line">:wq       保存并退出</span><br><span class="line">:q!       强制退出且不保存</span><br></pre></td></tr></table></figure>
+
+<p>命令模式下的光标移动键是 <code>h</code>（左）、<code>j</code>（下）、<code>k</code>（上）、<code>l</code>（右），这也是 vim 的特色之一。记住”先 Esc 再输冒号命令”这个节奏，就不会被困在编辑器里出不来。</p>
+<h2 id="六、常用命令分类速查"><a href="#六、常用命令分类速查" class="headerlink" title="六、常用命令分类速查"></a>六、常用命令分类速查</h2><p>按用途把高频命令分个类，查起来更快：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>进程与系统</td>
+<td><code>ps</code>、<code>top</code>、<code>kill</code>、<code>free</code>、<code>date</code>、<code>w</code></td>
+</tr>
+<tr>
+<td>备份压缩</td>
+<td><code>tar</code>、<code>zip</code></td>
+</tr>
+<tr>
+<td>磁盘与目录</td>
+<td><code>ls</code>、<code>pwd</code>、<code>cd</code>、<code>mkdir</code>、<code>rmdir</code>、<code>df</code>、<code>du</code>、<code>tree</code></td>
+</tr>
+<tr>
+<td>文档处理</td>
+<td><code>grep</code>、<code>wc</code>、<code>touch</code>、<code>tail</code></td>
+</tr>
+<tr>
+<td>网络通信</td>
+<td><code>ping</code>、<code>ifconfig</code>、<code>netstat</code></td>
+</tr>
+<tr>
+<td>包查询</td>
+<td><code>dpkg</code>、<code>apt-cache</code></td>
+</tr>
+</tbody></table>
+<p>几个实用例子：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">tree /home/user &gt; dir.txt        <span class="comment"># 生成目录树并保存到文件</span></span><br><span class="line">find . -name <span class="string">&quot;*.log&quot;</span>             <span class="comment"># 递归查找日志文件</span></span><br><span class="line">tar -zxvf demo.tar.gz            <span class="comment"># 解压 tar.gz</span></span><br><span class="line">tar -zcvf demo.tar.gz aaa bbb    <span class="comment"># 把多个文件打包压缩</span></span><br><span class="line"><span class="built_in">du</span> -sh /var/log                  <span class="comment"># 查看目录总大小（-s 汇总，-h 易读格式）</span></span><br><span class="line"><span class="built_in">df</span> -h                            <span class="comment"># 查看磁盘使用情况</span></span><br><span class="line">dpkg -l                          <span class="comment"># 查询已安装的包</span></span><br><span class="line">ps aux --<span class="built_in">sort</span>=-%cpu              <span class="comment"># 按 CPU 使用率降序排列进程</span></span><br><span class="line">w                                <span class="comment"># 查看当前登录用户信息</span></span><br><span class="line">ethtool enp0s3                   <span class="comment"># 查看网卡详细状态（默认未安装）</span></span><br></pre></td></tr></table></figure>
+
+<p>如果需要按端口放行流量，也可以用更底层的 iptables：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> iptables -A INPUT -p tcp --dport 80 -j ACCEPT   <span class="comment"># 允许 TCP 80 端口入站</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="最短的一条上手路径"><a href="#最短的一条上手路径" class="headerlink" title="最短的一条上手路径"></a>最短的一条上手路径</h2><p>Ubuntu 上手的关键路径是：先用 VirtualBox 装好系统并打通共享文件夹，再用 <code>tzselect</code>、静态 IP、<code>ufw</code> 完成基础配置，然后理解 APT 与 Snap 各自的适用场景，最后按类别积累常用命令。权限部分重点记住 <code>s</code>（提权执行）、<code>t</code>（防误删）、<code>i</code>（不可改）、<code>a</code>（只追加）这四个特殊标记，排查文件”改不了、删不掉”时就能想到它们。命令不用死记，按分类建份自己的速查表，用得多了自然熟练。</p>
+
+
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/">在Netlify和Supabase中部署Umami</a></li>
+                    
+                    <li><a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">物联网平台部署与故障速查</a></li>
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">Linux文本处理与系统管理</a></li>
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">Linux文件系统与权限</a></li>
+                    
+                </ul>
+            </div>
+            
+
+            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
+            <hr>
+            <div class="post-bottom-ad">
+                <p class="post-ad-label">下面为广告</p>
+                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
+                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
+            </div>
+
+            <!--
+                文章页上一篇 / 下一篇
+                Hexo 按日期倒序排文章，所以：
+                  page.prev —— 更新的那篇（左边，←）
+                  page.next —— 更早的那篇（右边，→）
+            -->
+            <ul class="pager">
+                
+                <li class="previous">
+                    <a href="/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" >&larr; Newer Post</a>
+                </li>
+                
+                
+                <li class="next">
+                    <a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/" >Older Post &rarr;</a>
+                </li>
+                
+            </ul>
+
+
+
+        </div>
+        <!-- Sidebar container-->
+        <div class="
+    col-lg-3 col-lg-offset-0
+    col-md-3 col-md-offset-0
+    col-sm-12
+    col-xs-12
+    sidebar-container
+">
+            <!-- toc -->
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+                <h4><i class="fa fa-bookmark"></i> Catalog</h4>
+                <ul class="nav bs-docs-sidenav">
+
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p class="copyright text-muted">
+                    Copyright &copy; 小兴365 2026
+                    <br>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
+                    
+                    <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
+                    
+                </p>
+
+        <!-- 备案号（ICP / 公安 / 萌备），没填就整段消失 -->
+        
+
+<div class="beian beian-meta">
+
+    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+
+        <!-- 页脚徽章 / 第三方短链：整行铺开，不受上面文字宽度限制 -->
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+
+        <!-- 社会主义核心价值观：永远压在页脚最后一行 -->
+        
+
+
+<div class="beian beian-values-wrap">
+    <p class="beian-values"><span style="color: #e74c3c">富强</span><span class="beian-sep">|</span><span style="color: #e67e22">民主</span><span class="beian-sep">|</span><span style="color: #bf9500">文明</span><span class="beian-sep">|</span><span style="color: #27ae60">和谐</span><span class="beian-sep">|</span><span style="color: #16a085">自由</span><span class="beian-sep">|</span><span style="color: #2980b9">平等</span><span class="beian-sep">|</span><span style="color: #8e44ad">公正</span><span class="beian-sep">|</span><span style="color: #e74c3c">法治</span><span class="beian-sep">|</span><span style="color: #e67e22">爱国</span><span class="beian-sep">|</span><span style="color: #bf9500">敬业</span><span class="beian-sep">|</span><span style="color: #27ae60">诚信</span><span class="beian-sep">|</span><span style="color: #16a085">友善</span></p>
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<!-- jQuery -->
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+<!-- 每日一言句子池（必须在 script.js 之前） -->
+
+<script src="/js/quotes.js"></script>
+
+
+<!-- Custom Theme JavaScript -->
+
+<script src="/js/script.js"></script>
+
+
+
+<!-- 右上角提示：本站弹窗均为广告（全站显示，关闭后本次会话不再出现） -->
+<div class="ad-notice-pop" id="ad-notice-pop" role="note">
+    <span>所有弹窗均为广告</span>
+    <button type="button" class="ad-notice-pop-close" aria-label="关闭提示">&times;</button>
+</div>
+<script>
+(function () {
+    var el = document.getElementById('ad-notice-pop');
+    if (!el) return;
+    try {
+        if (sessionStorage.getItem('adNoticeClosed') === '1') {
+            el.parentNode.removeChild(el);
+            return;
+        }
+    } catch (e) {}
+    el.querySelector('.ad-notice-pop-close').addEventListener('click', function () {
+        el.parentNode.removeChild(el);
+        try { sessionStorage.setItem('adNoticeClosed', '1'); } catch (e) {}
+    });
+})();
+</script>
+
+</body>
+</html>

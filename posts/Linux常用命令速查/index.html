@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>Linux常用命令速查 | 小兴365的自留地</title>
+<meta name="description" content="这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…">
+
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux常用命令速查 | 小兴365的自留地">
+<meta property="og:description" content="这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…">
+<meta property="og:url" content="https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Linux常用命令速查 | 小兴365的自留地">
+<meta name="twitter:description" content="这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+<meta property="article:published_time" content="2024-11-06T13:06:20.000Z">
+<meta property="article:modified_time" content="2024-11-06T13:06:20.000Z">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+
+
+<!-- Custom CSS -->
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Linux常用命令速查",
+  "description": "这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…",
+  "datePublished": "2024-11-06T13:06:20.000Z",
+  "dateModified": "2024-11-06T13:06:20.000Z",
+  "author": { "@type": "Person", "name": "小兴365" },
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/" }
+}
+</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/Linux/"
+                           title="Linux">Linux</a>
+                        
+                        <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/"
+                           title="系统">系统</a>
+                        
+                    </div>
+                    <h1>Linux常用命令速查</h1>
+                    <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
+                    <span class="meta">
+                            Posted by 小兴365 on
+                        2024-11-06
+                        </span>
+                </div>
+                <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li><a href="/archives/">归档</a></li>
+                    
+                    <li><a href="/tags/">标签</a></li>
+                    
+                    <li><a href="/about/">关于我</a></li>
+                    
+                    <li><a href="/%E5%8F%8B%E9%93%BE/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+
+
+<!-- Content -->
+<!-- Content -->
+<div class="container">
+    <div class="row">
+        <!-- Post container -->
+
+        <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            <p>这份东西最早是我自己用的。学 Linux 那阵子命令记不住，每次都得在浏览器里翻三四个网页，翻到最后连查到哪条都忘了，索性按场景抄成一份，忘了就翻。</p>
+<p>下面按场景分组，每条给语法、常用参数和一个能直接抄的例子。参数不用背，知道有这么个东西就够了，真用的时候回来找。</p>
+<h2 id="文件与目录操作"><a href="#文件与目录操作" class="headerlink" title="文件与目录操作"></a>文件与目录操作</h2><p>每天都在重复的几个动作：看位置、列目录、切目录、建、删、复制、改名。先认个脸：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pwd</code></td>
+<td>显示当前所在目录</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>列出目录内容</td>
+<td><code>-l</code> 详细、<code>-a</code> 含隐藏、<code>-h</code> 易读大小、<code>-t</code> 按时间排序</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>切换目录</td>
+<td><code>..</code> 上一级、<code>~</code> 家目录、<code>-</code> 上一个目录</td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>创建目录</td>
+<td><code>-p</code> 递归创建多级目录</td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>删除空目录</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>rm</code></td>
+<td>删除文件或目录</td>
+<td><code>-r</code> 递归、<code>-f</code> 强制、<code>-i</code> 删除前确认</td>
+</tr>
+<tr>
+<td><code>cp</code></td>
+<td>复制文件或目录</td>
+<td><code>-r</code> 递归、<code>-p</code> 保留属性、<code>-a</code> 归档模式</td>
+</tr>
+<tr>
+<td><code>mv</code></td>
+<td>移动或重命名</td>
+<td>无常用参数</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>创建空文件或更新时间戳</td>
+<td><code>-t</code> 指定时间</td>
+</tr>
+</tbody></table>
+<p>换台新机器，第一件事是把地盘划出来：建目录、把文件搬过去、顺手改个名。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">pwd</span>                          <span class="comment"># 先看自己在哪，输出如 /home/alice</span></span><br><span class="line"><span class="built_in">mkdir</span> -p project/src/docs    <span class="comment"># 递归创建多级目录，父目录不存在也没关系</span></span><br><span class="line"><span class="built_in">cd</span> project                    <span class="comment"># 进入刚建的目录</span></span><br><span class="line"><span class="built_in">touch</span> src/main.py            <span class="comment"># 创建一个空的源文件</span></span><br><span class="line"><span class="built_in">cp</span> -a src main_backup         <span class="comment"># 归档模式复制整个目录，保留所有属性</span></span><br><span class="line"><span class="built_in">mv</span> main_backup src_old        <span class="comment"># 把目录改名</span></span><br><span class="line"><span class="built_in">ls</span> -lah                       <span class="comment"># 详细列出，含隐藏文件，大小显示为 K/M/G</span></span><br></pre></td></tr></table></figure>
+
+<p>这里有两个容易踩坑的地方。<code>rm -rf</code> 表示强制递归删除，威力很大且不会二次确认，执行前务必确认路径写对；<code>cp -a</code> 相当于 <code>-dR --preserve=all</code>，会保留权限、时间戳、链接等全部属性，做备份时比单纯的 <code>-r</code> 更合适。这一串敲下来，目录就搭好了。唯一要留心的是 <code>rm</code>，它不问第二遍。</p>
+<h2 id="文件内容查看"><a href="#文件内容查看" class="headerlink" title="文件内容查看"></a>文件内容查看</h2><p>小文件直接吐出来，大文件分页看，日志只关心头尾。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cat</code></td>
+<td>连接并显示文件内容</td>
+<td><code>-n</code> 显示行号</td>
+</tr>
+<tr>
+<td><code>more</code></td>
+<td>分页显示，只能向下翻</td>
+<td>空格翻页、<code>q</code> 退出</td>
+</tr>
+<tr>
+<td><code>less</code></td>
+<td>分页显示，可上下翻</td>
+<td><code>b</code> 上翻、<code>/关键词</code> 搜索、<code>q</code> 退出</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>显示文件开头</td>
+<td><code>-n 20</code> 指定行数</td>
+</tr>
+<tr>
+<td><code>tail</code></td>
+<td>显示文件结尾</td>
+<td><code>-n 20</code> 指定行数、<code>-f</code> 实时跟踪</td>
+</tr>
+</tbody></table>
+<p>几千行的日志从头翻是自找苦吃。先跳到末尾看最新那条，再让它自己滚。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> -n config.txt            <span class="comment"># 显示小文件并带行号</span></span><br><span class="line">less /var/log/syslog          <span class="comment"># 分页查看大日志，按 / 搜关键词，按 q 退出</span></span><br><span class="line"><span class="built_in">head</span> -n 20 access.log        <span class="comment"># 看前 20 行</span></span><br><span class="line"><span class="built_in">tail</span> -n 50 error.log         <span class="comment"># 看最后 50 行</span></span><br><span class="line"><span class="built_in">tail</span> -f access.log           <span class="comment"># 实时跟踪新写入的日志，排障时非常好用</span></span><br></pre></td></tr></table></figure>
+
+<p><code>less</code> 比 <code>more</code> 更灵活，能前后翻页也能搜索，日常优先用它。<code>tail -f</code> 是排查运行故障的利器：日志一有新内容，终端就立刻显示出来。出问题的时候，我要的往往就是最后那几十行。</p>
+<h2 id="查找与搜索"><a href="#查找与搜索" class="headerlink" title="查找与搜索"></a>查找与搜索</h2><p>“文件放哪了”和”内容在哪一行”是两个不同问题，分别用 <code>find</code> 和 <code>grep</code>。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>find</code></td>
+<td>按名称、类型、大小、时间、用户查找文件</td>
+<td><code>-name</code>、<code>-type</code>、<code>-size</code>、<code>-mtime</code>、<code>-user</code></td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>在内容里搜索匹配的行</td>
+<td><code>-r</code> 递归、<code>-i</code> 忽略大小写、<code>-n</code> 显示行号、<code>-v</code> 反向匹配</td>
+</tr>
+</tbody></table>
+<p>举几个我常敲的：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">find /home -name <span class="string">&quot;*.txt&quot;</span>          <span class="comment"># 按文件名查找</span></span><br><span class="line">find /var -<span class="built_in">type</span> f -size +1M       <span class="comment"># 查找大于 1MB 的普通文件</span></span><br><span class="line">find . -mtime -7                  <span class="comment"># 查找 7 天内修改过的文件</span></span><br><span class="line">find /tmp -user root              <span class="comment"># 按所属用户查找</span></span><br><span class="line">grep -rn <span class="string">&quot;error&quot;</span> /var/log         <span class="comment"># 递归搜索并显示行号</span></span><br><span class="line">grep -i <span class="string">&quot;warning&quot;</span> app.log         <span class="comment"># 忽略大小写搜索</span></span><br><span class="line">grep -v <span class="string">&quot;^#&quot;</span> config.conf          <span class="comment"># 排除以 # 开头的注释行</span></span><br></pre></td></tr></table></figure>
+
+<p><code>find</code> 的条件可以组合，<code>-type f</code> 限定只找文件、<code>-size +1M</code> 表示大于 1MB、<code>-mtime -7</code> 表示 7 天内。<code>grep</code> 的 <code>-v</code> 是反向匹配，上面最后一条就常用来过滤掉注释和空行。<code>grep -rn</code> 带上关键词，几秒钟就能定位到哪一行在报错，比肉眼翻文件快得多。</p>
+<h2 id="压缩与解压"><a href="#压缩与解压" class="headerlink" title="压缩与解压"></a>压缩与解压</h2><p>压缩格式有好几种，日常就两个：tar 包和 zip 包。tar 是服务器之间的通用货币，zip 方便发给用 Windows 的人。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tar</code></td>
+<td>打包与解包</td>
+<td><code>-c</code> 创建、<code>-x</code> 解包、<code>-z</code> 用 gzip、<code>-v</code> 显示过程、<code>-f</code> 指定文件名、<code>-t</code> 查看内容</td>
+</tr>
+<tr>
+<td><code>gzip</code> &#x2F; <code>gunzip</code></td>
+<td>压缩 &#x2F; 解压单个文件</td>
+<td>生成 <code>.gz</code> 文件</td>
+</tr>
+<tr>
+<td><code>zip</code> &#x2F; <code>unzip</code></td>
+<td>创建 &#x2F; 解压 zip 包</td>
+<td>跨平台通用</td>
+</tr>
+</tbody></table>
+<p>项目要搬家，或者想留个备份，打个包，用的时候原样解开。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">tar -czvf archive.tar.gz project/   <span class="comment"># 打包并用 gzip 压缩，-v 会列出过程</span></span><br><span class="line">tar -tzvf archive.tar.gz            <span class="comment"># 只看压缩包里有什么，不解压</span></span><br><span class="line">tar -xzvf archive.tar.gz            <span class="comment"># 解压到当前目录</span></span><br><span class="line"></span><br><span class="line">gzip access.log                     <span class="comment"># 压缩成 access.log.gz</span></span><br><span class="line">gunzip access.log.gz                <span class="comment"># 解压回去</span></span><br><span class="line"></span><br><span class="line">zip site.zip index.html style.css   <span class="comment"># 打包成 zip</span></span><br><span class="line">unzip site.zip                      <span class="comment"># 解压 zip</span></span><br></pre></td></tr></table></figure>
+
+<p>tar 的参数看起来多，其实记住”c 创建、x 解压、z 用 gzip、f 跟文件名”这一组就够了，<code>-czvf</code> 和 <code>-xzvf</code> 是一对最常用的组合。需要保留权限做完整备份时，也可以加上 <code>-p</code>。一条命令出一个压缩包，回头原样解开，目录层级和权限都纹丝不动。</p>
+<h2 id="系统信息查看"><a href="#系统信息查看" class="headerlink" title="系统信息查看"></a>系统信息查看</h2><p>机器卡了、磁盘满了、内存不够了，先看这几条。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uname</code></td>
+<td>显示系统信息</td>
+<td><code>-a</code> 全部、<code>-r</code> 内核版本、<code>-m</code> 机器架构</td>
+</tr>
+<tr>
+<td><code>df</code></td>
+<td>查看磁盘剩余空间</td>
+<td><code>-h</code> 易读格式、<code>-i</code> inode 使用情况</td>
+</tr>
+<tr>
+<td><code>du</code></td>
+<td>查看目录&#x2F;文件占用空间</td>
+<td><code>-sh</code> 显示总和、<code>-ah</code> 列出所有</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>查看内存使用</td>
+<td><code>-h</code> 易读格式</td>
+</tr>
+<tr>
+<td><code>top</code> &#x2F; <code>htop</code></td>
+<td>动态监控进程与资源</td>
+<td><code>htop</code> 是增强版，需额外安装</td>
+</tr>
+</tbody></table>
+<p>磁盘满是最烦的一种，因为它不报错，只是什么都写不进去。先看哪个分区撑不住，再顺着找是哪个目录在吃。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">uname</span> -a                 <span class="comment"># 显示完整系统信息</span></span><br><span class="line"><span class="built_in">df</span> -h                    <span class="comment"># 各分区使用情况，以 G/M 显示</span></span><br><span class="line"><span class="built_in">du</span> -sh /var/log          <span class="comment"># 看某个目录总共占多少</span></span><br><span class="line"><span class="built_in">du</span> -ah /home | <span class="built_in">sort</span> -rh | <span class="built_in">head</span> -n 10   <span class="comment"># 列出最大的 10 个文件/目录</span></span><br><span class="line"></span><br><span class="line">free -h                  <span class="comment"># 内存使用情况</span></span><br><span class="line">top                      <span class="comment"># 动态查看，按 q 退出</span></span><br></pre></td></tr></table></figure>
+
+<p><code>df</code> 看的是”整个分区”的余量，<code>du</code> 算的是”某个目录”实际占了多大，两者配合才能定位空间去哪了。<code>top</code> 打开后能看到 CPU、内存占用最高的进程，按 <code>q</code> 退出。如果 <code>df</code> 显示满了、<code>du</code> 加起来却差很多，多半是 inode 用光了，这时候删小文件才有用。</p>
+<h2 id="进程管理"><a href="#进程管理" class="headerlink" title="进程管理"></a>进程管理</h2><p>程序卡死、风扇狂转，就得从命令行把它揪出来。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ps</code></td>
+<td>显示进程快照</td>
+<td><code>aux</code> 详细信息、<code>-ef</code> 完整格式、<code>-u</code> 指定用户</td>
+</tr>
+<tr>
+<td><code>kill</code></td>
+<td>按 PID 终止进程</td>
+<td><code>-9</code> 强制终止</td>
+</tr>
+<tr>
+<td><code>killall</code></td>
+<td>按名称终止一类进程</td>
+<td>直接跟进程名</td>
+</tr>
+<tr>
+<td><code>pkill</code></td>
+<td>按名称匹配终止进程</td>
+<td>支持模式匹配</td>
+</tr>
+</tbody></table>
+<p>浏览器卡成白屏，关也关不掉——那就从命令行把它找出来，直接了结。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ps aux | grep chrome      <span class="comment"># 找到目标进程，记下第二列的 PID</span></span><br><span class="line"><span class="built_in">kill</span> 12345                <span class="comment"># 正常终止 PID 为 12345 的进程</span></span><br><span class="line"><span class="built_in">kill</span> -9 12345             <span class="comment"># 进程无响应时强制终止</span></span><br><span class="line">pkill chrome              <span class="comment"># 按进程名终止所有同名进程</span></span><br></pre></td></tr></table></figure>
+
+<p><code>kill</code> 默认发送的是”请求退出”信号，给进程留出清理的机会；<code>kill -9</code> 是强制杀死，可能导致数据没来得及保存，应作为最后手段。<code>ps aux</code> 的输出里，第二列就是 PID。卡住的那个进程没了，被它占着的资源也回来了。</p>
+<p>键盘上还有几个组合键，用熟了能少按很多次方向键：<code>Ctrl + C</code> 中断当前正在跑的命令，等于不去找 PID 直接喊停；<code>Ctrl + Z</code> 把当前任务挂到后台，需要时用 <code>fg</code> 叫回来；<code>Ctrl + A</code> 跳到行首、<code>Ctrl + E</code> 跳到行尾，改一条长命令时特别好用；<code>Ctrl + R</code> 反向搜索历史命令，前几天敲过的长串 <code>tar</code>、<code>find</code> 不用重打一遍；<code>Ctrl + D</code> 发送 EOF，在空行按就是退出当前 shell。</p>
+<h2 id="网络相关命令"><a href="#网络相关命令" class="headerlink" title="网络相关命令"></a>网络相关命令</h2><p>网络不通就三件事：本机地址对不对、外面通不通、端口有没有在听。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>常用参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ping</code></td>
+<td>测试主机连通性</td>
+<td><code>-c 4</code> 只发 4 个包</td>
+</tr>
+<tr>
+<td><code>ifconfig</code></td>
+<td>查看网卡信息（较老）</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>ip</code></td>
+<td>新一代网络配置工具</td>
+<td><code>addr</code> 看地址、<code>route</code> 看路由</td>
+</tr>
+<tr>
+<td><code>netstat</code></td>
+<td>查看网络连接与端口</td>
+<td><code>-tuln</code> 看监听端口、<code>-r</code> 看路由</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>socket 统计，推荐替代 netstat</td>
+<td><code>-tuln</code> 看监听端口</td>
+</tr>
+</tbody></table>
+<p>按这个顺序敲：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ping -c 4 baidu.com       <span class="comment"># 发 4 个包测试连通性，避免无限继续</span></span><br><span class="line">ip addr                    <span class="comment"># 查看所有网卡的 IP 地址</span></span><br><span class="line">ip route                   <span class="comment"># 查看路由表，确认网关</span></span><br><span class="line">ss -tuln                   <span class="comment"># 列出正在监听的 TCP/UDP 端口</span></span><br></pre></td></tr></table></figure>
+
+<p>新系统里 <code>ifconfig</code> 和 <code>netstat</code> 逐渐被 <code>ip</code> 和 <code>ss</code> 取代，功能更强、输出更清晰。比如要确认 Nginx 是否真的在 80 端口监听，用 <code>ss -tuln | grep :80</code> 一眼就能看出来。下次网络不通，能一层层剥下去——是 DNS 没解析、路由走错，还是服务根本没起来。</p>
+<h2 id="软件包管理"><a href="#软件包管理" class="headerlink" title="软件包管理"></a>软件包管理</h2><p>装软件先看包管理器，依赖它自己会处理。两个阵营的工具不一样，别拿 CentOS 的命令往 Ubuntu 上敲。</p>
+<p><strong>CentOS &#x2F; RHEL 系列（yum &#x2F; dnf）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">yum update                    <span class="comment"># 更新所有软件包</span></span><br><span class="line">yum install vim               <span class="comment"># 安装 vim</span></span><br><span class="line">yum remove vim                <span class="comment"># 卸载 vim</span></span><br><span class="line">yum search keyword            <span class="comment"># 搜索软件包</span></span><br><span class="line">yum list installed            <span class="comment"># 列出已安装的包</span></span><br><span class="line">yum -y install vim            <span class="comment"># -y 自动确认，适合脚本里使用</span></span><br><span class="line">dnf install vim               <span class="comment"># dnf 是 yum 的继任者，CentOS 8+ 推荐</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>Ubuntu &#x2F; Debian 系列（apt）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update               <span class="comment"># 更新软件包索引，安装前通常先执行</span></span><br><span class="line"><span class="built_in">sudo</span> apt upgrade              <span class="comment"># 升级已安装的包</span></span><br><span class="line"><span class="built_in">sudo</span> apt install vim          <span class="comment"># 安装 vim</span></span><br><span class="line"><span class="built_in">sudo</span> apt remove vim           <span class="comment"># 卸载 vim</span></span><br><span class="line"><span class="built_in">sudo</span> apt search keyword       <span class="comment"># 搜索软件包</span></span><br><span class="line"><span class="built_in">sudo</span> apt list --installed     <span class="comment"># 列出已安装的包</span></span><br></pre></td></tr></table></figure>
+
+<p>一个常见疑问：为什么 <code>apt</code> 前要加 <code>sudo</code>？因为安装软件需要往系统目录写文件，必须临时提权。另外 <code>apt update</code> 只是刷新”软件清单”，真正升级要用 <code>apt upgrade</code>，两步别搞混。装完直接能用，依赖它顺手补齐了。</p>
+<h2 id="踩坑小贴士：PATH-配错后的恢复"><a href="#踩坑小贴士：PATH-配错后的恢复" class="headerlink" title="踩坑小贴士：PATH 配错后的恢复"></a>踩坑小贴士：PATH 配错后的恢复</h2><p>这个坑我自己踩过。改环境变量时手一抖把 <code>PATH</code> 覆盖了，回车之后整个终端就废了——<code>ls</code>、<code>vi</code>、<code>sudo</code> 全部 <code>command not found</code>，可这些命令明明都还在硬盘上。</p>
+<p>别急着重装。<code>PATH</code> 只是告诉系统”去哪找命令”，拼一条对的回去就能救活。</p>
+<p>先救急，拼回一条能用的搜索路径：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</span><br></pre></td></tr></table></figure>
+
+<p>这条命令把几个标准目录重新拼成 PATH：<code>/bin</code>、<code>/sbin</code> 放系统基础命令，<code>/usr/bin</code>、<code>/usr/sbin</code> 放常规程序，<code>/usr/local/bin</code>、<code>/usr/local/sbin</code> 放本地安装的软件。执行后，常用命令立刻就能找到了。</p>
+<p>这里要提醒两点。第一，这是<strong>临时</strong>恢复，只对当前终端会话有效，关掉窗口就失效；要永久生效，得把正确配置写进 <code>~/.bashrc</code> 或 <code>~/.profile</code>，写之前一定先备份。第二，配置 PATH 时建议用 <code>$PATH</code> 追加而不是整体覆盖，比如 <code>export PATH=$PATH:/your/new/path</code>，这样就不会把系统原有路径弄丢。这条记下来，真遇到的时候能省一次重装。</p>
+<p>这份东西我一直放在手边，忘了就翻，翻多了自然记住。命令不用背，关键是知道”这类问题该找谁”。等这些敲顺了，再去看文本处理和 shell，会轻松很多。</p>
+
+
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">Linux文本处理与系统管理</a></li>
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">Linux文件系统与权限</a></li>
+                    
+                    <li><a href="/posts/Linux%E5%85%A5%E9%97%A8%E4%B8%8EWindows%E5%8C%BA%E5%88%AB/">Linux入门与Windows区别</a></li>
+                    
+                    <li><a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">VS为何总要加 _CRT_SECURE_NO_WARNINGS？</a></li>
+                    
+                </ul>
+            </div>
+            
+
+            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
+            <hr>
+            <div class="post-bottom-ad">
+                <p class="post-ad-label">下面为广告</p>
+                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
+                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
+            </div>
+
+            <!--
+                文章页上一篇 / 下一篇
+                Hexo 按日期倒序排文章，所以：
+                  page.prev —— 更新的那篇（左边，←）
+                  page.next —— 更早的那篇（右边，→）
+            -->
+            <ul class="pager">
+                
+                <li class="previous">
+                    <a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/" >&larr; Newer Post</a>
+                </li>
+                
+                
+                <li class="next">
+                    <a href="/posts/Linux%E5%85%A5%E9%97%A8%E4%B8%8EWindows%E5%8C%BA%E5%88%AB/" >Older Post &rarr;</a>
+                </li>
+                
+            </ul>
+
+
+
+        </div>
+        <!-- Sidebar container-->
+        <div class="
+    col-lg-3 col-lg-offset-0
+    col-md-3 col-md-offset-0
+    col-sm-12
+    col-xs-12
+    sidebar-container
+">
+            <!-- toc -->
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+                <h4><i class="fa fa-bookmark"></i> Catalog</h4>
+                <ul class="nav bs-docs-sidenav">
+
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p class="copyright text-muted">
+                    Copyright &copy; 小兴365 2026
+                    <br>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
+                    
+                    <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
+                    
+                </p>
+
+        <!-- 备案号（ICP / 公安 / 萌备），没填就整段消失 -->
+        
+
+<div class="beian beian-meta">
+
+    <p class="beian-row"><a href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">萌ICP备20261365号</a><span class="beian-dot">&middot;</span><a href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+
+        <!-- 页脚徽章 / 第三方短链：整行铺开，不受上面文字宽度限制 -->
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+
+        <!-- 社会主义核心价值观：永远压在页脚最后一行 -->
+        
+
+
+<div class="beian beian-values-wrap">
+    <p class="beian-values"><span style="color: #e74c3c">富强</span><span class="beian-sep">|</span><span style="color: #e67e22">民主</span><span class="beian-sep">|</span><span style="color: #bf9500">文明</span><span class="beian-sep">|</span><span style="color: #27ae60">和谐</span><span class="beian-sep">|</span><span style="color: #16a085">自由</span><span class="beian-sep">|</span><span style="color: #2980b9">平等</span><span class="beian-sep">|</span><span style="color: #8e44ad">公正</span><span class="beian-sep">|</span><span style="color: #e74c3c">法治</span><span class="beian-sep">|</span><span style="color: #e67e22">爱国</span><span class="beian-sep">|</span><span style="color: #bf9500">敬业</span><span class="beian-sep">|</span><span style="color: #27ae60">诚信</span><span class="beian-sep">|</span><span style="color: #16a085">友善</span></p>
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<!-- jQuery -->
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+<!-- 每日一言句子池（必须在 script.js 之前） -->
+
+<script src="/js/quotes.js"></script>
+
+
+<!-- Custom Theme JavaScript -->
+
+<script src="/js/script.js"></script>
+
+
+
+<!-- 右上角提示：本站弹窗均为广告（全站显示，关闭后本次会话不再出现） -->
+<div class="ad-notice-pop" id="ad-notice-pop" role="note">
+    <span>所有弹窗均为广告</span>
+    <button type="button" class="ad-notice-pop-close" aria-label="关闭提示">&times;</button>
+</div>
+<script>
+(function () {
+    var el = document.getElementById('ad-notice-pop');
+    if (!el) return;
+    try {
+        if (sessionStorage.getItem('adNoticeClosed') === '1') {
+            el.parentNode.removeChild(el);
+            return;
+        }
+    } catch (e) {}
+    el.querySelector('.ad-notice-pop-close').addEventListener('click', function () {
+        el.parentNode.removeChild(el);
+        try { sessionStorage.setItem('adNoticeClosed', '1'); } catch (e) {}
+    });
+})();
+</script>
+
+</body>
+</html>
