@@ -377,14 +377,14 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/%E5%8D%95%E7%89%87%E6%9C%BA/</loc>
+    <loc>https://xiaoxing365.com/tags/%E7%A1%AC%E4%BB%B6/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/%E7%A1%AC%E4%BB%B6/</loc>
+    <loc>https://xiaoxing365.com/tags/%E5%8D%95%E7%89%87%E6%9C%BA/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -398,13 +398,6 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/Linux/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%BB%9C/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -412,7 +405,7 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE/</loc>
+    <loc>https://xiaoxing365.com/tags/Linux/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -460,13 +453,6 @@
     <priority>0.2</priority>
   </url>
   
-  <url>
-    <loc>https://xiaoxing365.com/tags/%E7%BD%91%E7%AB%99/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
 
   
   <url>
@@ -491,14 +477,14 @@
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/categories/Linux/</loc>
+    <loc>https://xiaoxing365.com/categories/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://xiaoxing365.com/categories/%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/</loc>
+    <loc>https://xiaoxing365.com/categories/Linux/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
