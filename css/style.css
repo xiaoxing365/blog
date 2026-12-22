@@ -678,7 +678,7 @@ footer .copyright a:focus {
     transition: color .2s;
 }
 
-.categoryWidget .category h5 {
+.categoryWidget .category h4 {
     display: inline-block;
     margin: 0 0 0 6px;
     font-size: 14px;
@@ -718,7 +718,7 @@ footer .copyright a:focus {
     transition: color .2s;
 }
 
-.categoryWidget .categoryName h5 {
+.categoryWidget .categoryName h4 {
     display: inline-block;
     margin: 0 0 0 6px;
     font-size: 14px;
@@ -763,6 +763,16 @@ footer .copyright a:focus {
 .archiveWidget .archiveName {
     display: inline-block;
     margin-left: 5px;
+}
+
+/* 侧栏条目标题从 h5 改成 h4 后保持原来的 14px 字号（Bootstrap 的 h4 是 18px） */
+.archiveWidget .archiveName h4 {
+    font-size: 14px;
+}
+
+/* 侧栏条目标题从 h5 改成 h4 后保持原来的 14px 字号（Bootstrap 的 h4 是 18px） */
+.archiveWidget .archiveName h4 {
+    font-size: 14px;
 }
 
 .archiveWidget .archiveCount {

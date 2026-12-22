@@ -26,30 +26,30 @@
 
 
 
-<title>nbiot模组at指令联网 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
+<title>NB-IoT模组AT指令联网实战 | 小兴365的自留地</title>
 <meta name="description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…">
 
 <meta name="robots" content="index,follow">
 
-<link rel="canonical" href="https://xiaoxing365.com/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/">
+<link rel="canonical" href="https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/">
 
 
 <!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
-<link rel="alternate" type="application/atom+xml" title="小兴365的自留地 | 编程、系统与踩坑笔记" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
 
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="nbiot模组at指令联网 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:title" content="NB-IoT模组AT指令联网实战 | 小兴365的自留地">
 <meta property="og:description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…">
-<meta property="og:url" content="https://xiaoxing365.com/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/">
-<meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:url" content="https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="nbiot模组at指令联网 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta name="twitter:title" content="NB-IoT模组AT指令联网实战 | 小兴365的自留地">
 <meta name="twitter:description" content="NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -141,13 +141,13 @@ s.parentNode.insertBefore(hm, s);
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "nbiot模组at指令联网",
+  "headline": "NB-IoT模组AT指令联网实战",
   "description": "NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…",
   "datePublished": "2025-04-15T13:38:54.000Z",
   "dateModified": "2025-04-15T13:38:54.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地 | 编程、系统与踩坑笔记" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/" }
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/" }
 }
 </script>
 
@@ -176,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                            title="物联网">物联网</a>
                         
                     </div>
-                    <h1>nbiot模组at指令联网</h1>
+                    <h1>NB-IoT模组AT指令联网实战</h1>
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
@@ -224,7 +224,7 @@ s.parentNode.insertBefore(hm, s);
                 </button>
                 
             </div>
-            <a class="navbar-brand" href="/">小兴365</a>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
         </div>
 
         <div id="huxblog_navbar">
@@ -506,9 +506,9 @@ s.parentNode.insertBefore(hm, s);
                     
                     <li><a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">物联网平台部署与故障速查</a></li>
                     
-                    <li><a href="/posts/tcpip%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">tcpip协议与网络安全</a></li>
+                    <li><a href="/posts/TCP-IP%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">TCP/IP协议与网络安全</a></li>
                     
-                    <li><a href="/posts/ip%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86cidr/">ip地址与子网划分cidr</a></li>
+                    <li><a href="/posts/IP%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86CIDR/">IP地址与子网划分CIDR</a></li>
                     
                 </ul>
             </div>
@@ -536,7 +536,7 @@ s.parentNode.insertBefore(hm, s);
                 
                 
                 <li class="next">
-                    <a href="/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" >Older Post &rarr;</a>
+                    <a href="/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -572,11 +572,7 @@ s.parentNode.insertBefore(hm, s);
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
-                    <span style="display: inline-block; margin: 0 5px;">
-                        <i class="fa fa-heart"></i>
-                    </span>
-                    Ported by <a href="https://xiaoxing365.com">小兴365</a>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
                     
                     <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
                     

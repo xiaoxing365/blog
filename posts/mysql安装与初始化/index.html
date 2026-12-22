@@ -26,30 +26,30 @@
 
 
 
-<title>mysql安装与初始化 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
+<title>MySQL安装与初始化 | 小兴365的自留地</title>
 <meta name="description" content="MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整…">
 
 <meta name="robots" content="index,follow">
 
-<link rel="canonical" href="https://xiaoxing365.com/posts/mysql%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/">
+<link rel="canonical" href="https://xiaoxing365.com/posts/MySQL%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/">
 
 
 <!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
-<link rel="alternate" type="application/atom+xml" title="小兴365的自留地 | 编程、系统与踩坑笔记" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
 
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="mysql安装与初始化 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:title" content="MySQL安装与初始化 | 小兴365的自留地">
 <meta property="og:description" content="MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整…">
-<meta property="og:url" content="https://xiaoxing365.com/posts/mysql%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/">
-<meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:url" content="https://xiaoxing365.com/posts/MySQL%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="mysql安装与初始化 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta name="twitter:title" content="MySQL安装与初始化 | 小兴365的自留地">
 <meta name="twitter:description" content="MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整…">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -141,13 +141,13 @@ s.parentNode.insertBefore(hm, s);
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "mysql安装与初始化",
+  "headline": "MySQL安装与初始化",
   "description": "MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整…",
   "datePublished": "2025-01-17T13:59:30.000Z",
   "dateModified": "2025-01-17T13:59:30.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地 | 编程、系统与踩坑笔记" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/mysql%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/" }
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/MySQL%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/" }
 }
 </script>
 
@@ -176,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                            title="数据库">数据库</a>
                         
                     </div>
-                    <h1>mysql安装与初始化</h1>
+                    <h1>MySQL安装与初始化</h1>
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
@@ -224,7 +224,7 @@ s.parentNode.insertBefore(hm, s);
                 </button>
                 
             </div>
-            <a class="navbar-brand" href="/">小兴365</a>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
         </div>
 
         <div id="huxblog_navbar">
@@ -296,7 +296,7 @@ s.parentNode.insertBefore(hm, s);
             ">
 
             <blockquote>
-<p>本内容默认你会一些Linux基本命令与根目录下不同文件夹的作用，若不懂请先去看：<a href="/posts/linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">linux常用命令速查</a>与<a href="/posts/linux%E5%85%A5%E9%97%A8%E4%B8%8Ewindows%E5%8C%BA%E5%88%AB">linux入门与windows区别</a></p>
+<p>本内容默认你会一些Linux基本命令与根目录下不同文件夹的作用，若不懂请先去看：<a href="/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/">Linux常用命令速查</a>与<a href="/posts/Linux%E5%85%A5%E9%97%A8%E4%B8%8EWindows%E5%8C%BA%E5%88%AB/">Linux入门与Windows区别</a></p>
 </blockquote>
 <h2 id="一、MySQL-到底要”装”什么"><a href="#一、MySQL-到底要”装”什么" class="headerlink" title="一、MySQL 到底要”装”什么"></a>一、MySQL 到底要”装”什么</h2><p>第一次装 MySQL 的人，十个里有八个卡在同一个地方：解压完了，双击找不到登录窗口，不知道下一步该点哪儿。这不是操作问题，是没弄清 MySQL 要装的东西其实有五件。</p>
 <p>程序本体是一间水泵房，data 目录是储水罐，my.ini 或 my.cnf 是施工图纸，初始化是第一次通水前把罐子清空、放好管理员钥匙，注册服务就是给它接上电、允许开机自己转。这五件事分开看，装崩了才知道该去查哪儿。</p>
@@ -530,11 +530,11 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
-                    <li><a href="/posts/mysql%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/">mysql权限备份与性能诊断</a></li>
+                    <li><a href="/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/">MySQL权限备份与性能诊断</a></li>
                     
-                    <li><a href="/posts/mysql%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/">mysql函数与视图</a></li>
+                    <li><a href="/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/">MySQL函数与视图</a></li>
                     
-                    <li><a href="/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/">mysql查询进阶</a></li>
+                    <li><a href="/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/">MySQL查询进阶</a></li>
                     
                 </ul>
             </div>
@@ -557,12 +557,12 @@ s.parentNode.insertBefore(hm, s);
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/mysql%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" >&larr; Newer Post</a>
+                    <a href="/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E9%80%9F%E6%9F%A5%E4%B8%8Epythonre%E6%A8%A1%E5%9D%97/" >Older Post &rarr;</a>
+                    <a href="/posts/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E9%80%9F%E6%9F%A5%E4%B8%8EPython%20re%E6%A8%A1%E5%9D%97/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -598,11 +598,7 @@ s.parentNode.insertBefore(hm, s);
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
-                    <span style="display: inline-block; margin: 0 5px;">
-                        <i class="fa fa-heart"></i>
-                    </span>
-                    Ported by <a href="https://xiaoxing365.com">小兴365</a>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
                     
                     <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
                     

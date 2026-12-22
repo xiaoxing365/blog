@@ -26,30 +26,30 @@
 
 
 
-<title>windows网络命令与远程连接 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
+<title>Windows网络命令与远程连接 | 小兴365的自留地</title>
 <meta name="description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件…">
 
 <meta name="robots" content="index,follow">
 
-<link rel="canonical" href="https://xiaoxing365.com/posts/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">
+<link rel="canonical" href="https://xiaoxing365.com/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">
 
 
 <!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
-<link rel="alternate" type="application/atom+xml" title="小兴365的自留地 | 编程、系统与踩坑笔记" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
 
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="windows网络命令与远程连接 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:title" content="Windows网络命令与远程连接 | 小兴365的自留地">
 <meta property="og:description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件…">
-<meta property="og:url" content="https://xiaoxing365.com/posts/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">
-<meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:url" content="https://xiaoxing365.com/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="windows网络命令与远程连接 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta name="twitter:title" content="Windows网络命令与远程连接 | 小兴365的自留地">
 <meta name="twitter:description" content="Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件…">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -141,13 +141,13 @@ s.parentNode.insertBefore(hm, s);
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "windows网络命令与远程连接",
+  "headline": "Windows网络命令与远程连接",
   "description": "Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件…",
   "datePublished": "2024-12-05T12:52:48.000Z",
   "dateModified": "2024-12-05T12:52:48.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地 | 编程、系统与踩坑笔记" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" }
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" }
 }
 </script>
 
@@ -169,14 +169,14 @@ s.parentNode.insertBefore(hm, s);
                 <div class="post-heading">
                     <div class="tags">
                         
-                        <a class="tag" href="/tags/Windows/"
-                           title="Windows">Windows</a>
-                        
                         <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C/"
                            title="网络">网络</a>
                         
+                        <a class="tag" href="/tags/Windows/"
+                           title="Windows">Windows</a>
+                        
                     </div>
-                    <h1>windows网络命令与远程连接</h1>
+                    <h1>Windows网络命令与远程连接</h1>
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
@@ -224,7 +224,7 @@ s.parentNode.insertBefore(hm, s);
                 </button>
                 
             </div>
-            <a class="navbar-brand" href="/">小兴365</a>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
         </div>
 
         <div id="huxblog_navbar">
@@ -530,9 +530,9 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
-                    <li><a href="/posts/tcpip%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">tcpip协议与网络安全</a></li>
+                    <li><a href="/posts/TCP-IP%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">TCP/IP协议与网络安全</a></li>
                     
-                    <li><a href="/posts/ip%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86cidr/">ip地址与子网划分cidr</a></li>
+                    <li><a href="/posts/IP%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86CIDR/">IP地址与子网划分CIDR</a></li>
                     
                     <li><a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">VS为何总要加 _CRT_SECURE_NO_WARNINGS？</a></li>
                     
@@ -559,12 +559,12 @@ s.parentNode.insertBefore(hm, s);
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/ip%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86cidr/" >&larr; Newer Post</a>
+                    <a href="/posts/IP%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86CIDR/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" >Older Post &rarr;</a>
+                    <a href="/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -600,11 +600,7 @@ s.parentNode.insertBefore(hm, s);
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
-                    <span style="display: inline-block; margin: 0 5px;">
-                        <i class="fa fa-heart"></i>
-                    </span>
-                    Ported by <a href="https://xiaoxing365.com">小兴365</a>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
                     
                     <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
                     

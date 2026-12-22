@@ -26,30 +26,30 @@
 
 
 
-<title>cc2530串口通信与寄存器速查 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
+<title>CC2530串口通信与寄存器速查 | 小兴365的自留地</title>
 <meta name="description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用…">
 
 <meta name="robots" content="index,follow">
 
-<link rel="canonical" href="https://xiaoxing365.com/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
+<link rel="canonical" href="https://xiaoxing365.com/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
 
 
 <!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
-<link rel="alternate" type="application/atom+xml" title="小兴365的自留地 | 编程、系统与踩坑笔记" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
 
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="cc2530串口通信与寄存器速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:title" content="CC2530串口通信与寄存器速查 | 小兴365的自留地">
 <meta property="og:description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用…">
-<meta property="og:url" content="https://xiaoxing365.com/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
-<meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:url" content="https://xiaoxing365.com/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="cc2530串口通信与寄存器速查 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta name="twitter:title" content="CC2530串口通信与寄存器速查 | 小兴365的自留地">
 <meta name="twitter:description" content="CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用…">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -141,13 +141,13 @@ s.parentNode.insertBefore(hm, s);
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "cc2530串口通信与寄存器速查",
+  "headline": "CC2530串口通信与寄存器速查",
   "description": "CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用…",
   "datePublished": "2025-04-07T11:29:47.000Z",
   "dateModified": "2025-04-07T11:29:47.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地 | 编程、系统与踩坑笔记" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/cc2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" }
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/" }
 }
 </script>
 
@@ -179,7 +179,7 @@ s.parentNode.insertBefore(hm, s);
                            title="单片机">单片机</a>
                         
                     </div>
-                    <h1>cc2530串口通信与寄存器速查</h1>
+                    <h1>CC2530串口通信与寄存器速查</h1>
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
@@ -227,7 +227,7 @@ s.parentNode.insertBefore(hm, s);
                 </button>
                 
             </div>
-            <a class="navbar-brand" href="/">小兴365</a>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
         </div>
 
         <div id="huxblog_navbar">
@@ -728,13 +728,13 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
-                    <li><a href="/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/">cc2530定时器与定时器中断</a></li>
+                    <li><a href="/posts/CC2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/">CC2530定时器与定时器中断</a></li>
                     
-                    <li><a href="/posts/cc2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/">cc2530中断系统与外部中断</a></li>
+                    <li><a href="/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/">CC2530中断系统与外部中断</a></li>
                     
-                    <li><a href="/posts/cc2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEgpio%E5%AE%9E%E6%88%98/">cc2530灯光与按键gpio实战</a></li>
+                    <li><a href="/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/">CC2530灯光与按键GPIO实战</a></li>
                     
-                    <li><a href="/posts/cc2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8Eiar%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/">cc2530开发入门与iar工程搭建</a></li>
+                    <li><a href="/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/">CC2530开发入门与IAR工程搭建</a></li>
                     
                 </ul>
             </div>
@@ -757,12 +757,12 @@ s.parentNode.insertBefore(hm, s);
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/nbiot%E6%A8%A1%E7%BB%84at%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91/" >&larr; Newer Post</a>
+                    <a href="/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/cc2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/" >Older Post &rarr;</a>
+                    <a href="/posts/CC2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -798,11 +798,7 @@ s.parentNode.insertBefore(hm, s);
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
-                    <span style="display: inline-block; margin: 0 5px;">
-                        <i class="fa fa-heart"></i>
-                    </span>
-                    Ported by <a href="https://xiaoxing365.com">小兴365</a>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
                     
                     <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
                     

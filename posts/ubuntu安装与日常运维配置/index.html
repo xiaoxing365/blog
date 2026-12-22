@@ -26,30 +26,30 @@
 
 
 
-<title>ubuntu安装与日常运维配置 | 小兴365的自留地 | 编程、系统与踩坑笔记</title>
+<title>Ubuntu安装与日常运维配置 | 小兴365的自留地</title>
 <meta name="description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
 
 <meta name="robots" content="index,follow">
 
-<link rel="canonical" href="https://xiaoxing365.com/posts/ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
+<link rel="canonical" href="https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
 
 
 <!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
-<link rel="alternate" type="application/atom+xml" title="小兴365的自留地 | 编程、系统与踩坑笔记" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
 
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="ubuntu安装与日常运维配置 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:title" content="Ubuntu安装与日常运维配置 | 小兴365的自留地">
 <meta property="og:description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
-<meta property="og:url" content="https://xiaoxing365.com/posts/ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
-<meta property="og:site_name" content="小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta property="og:url" content="https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/">
+<meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
 
 <meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ubuntu安装与日常运维配置 | 小兴365的自留地 | 编程、系统与踩坑笔记">
+<meta name="twitter:title" content="Ubuntu安装与日常运维配置 | 小兴365的自留地">
 <meta name="twitter:description" content="Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
@@ -141,13 +141,13 @@ s.parentNode.insertBefore(hm, s);
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "ubuntu安装与日常运维配置",
+  "headline": "Ubuntu安装与日常运维配置",
   "description": "Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖…",
   "datePublished": "2024-11-29T15:07:41.000Z",
   "dateModified": "2024-11-29T15:07:41.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地 | 编程、系统与踩坑笔记" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" }
+  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/" }
 }
 </script>
 
@@ -176,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                            title="运维">运维</a>
                         
                     </div>
-                    <h1>ubuntu安装与日常运维配置</h1>
+                    <h1>Ubuntu安装与日常运维配置</h1>
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
@@ -224,7 +224,7 @@ s.parentNode.insertBefore(hm, s);
                 </button>
                 
             </div>
-            <a class="navbar-brand" href="/">小兴365</a>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
         </div>
 
         <div id="huxblog_navbar">
@@ -546,13 +546,13 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
-                    <li><a href="/posts/%E5%9C%A8netlify%E5%92%8Csupabase%E4%B8%AD%E9%83%A8%E7%BD%B2umami/">在netlify和supabase中部署umami</a></li>
+                    <li><a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/">在Netlify和Supabase中部署Umami</a></li>
                     
                     <li><a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">物联网平台部署与故障速查</a></li>
                     
-                    <li><a href="/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">linux文本处理与系统管理</a></li>
+                    <li><a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">Linux文本处理与系统管理</a></li>
                     
-                    <li><a href="/posts/linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">linux文件系统与权限</a></li>
+                    <li><a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">Linux文件系统与权限</a></li>
                     
                 </ul>
             </div>
@@ -575,12 +575,12 @@ s.parentNode.insertBefore(hm, s);
             <ul class="pager">
                 
                 <li class="previous">
-                    <a href="/posts/windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" >&larr; Newer Post</a>
+                    <a href="/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" >&larr; Newer Post</a>
                 </li>
                 
                 
                 <li class="next">
-                    <a href="/posts/linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/" >Older Post &rarr;</a>
+                    <a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/" >Older Post &rarr;</a>
                 </li>
                 
             </ul>
@@ -616,11 +616,7 @@ s.parentNode.insertBefore(hm, s);
         <p class="copyright text-muted">
                     Copyright &copy; 小兴365 2026
                     <br>
-                    Theme by <a href="https://beantech.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Bean Tech</a>
-                    <span style="display: inline-block; margin: 0 5px;">
-                        <i class="fa fa-heart"></i>
-                    </span>
-                    Ported by <a href="https://xiaoxing365.com">小兴365</a>
+                    <a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">hexo</a> &amp; <a href="https://xiaoxing365.com">小兴365</a>
                     
                     <span class="footer-rss">&middot; <a href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss"></i> RSS</a></span>
                     
