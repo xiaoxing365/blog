@@ -110,7 +110,7 @@
   }
 })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 
 <!-- Custom CSS -->
@@ -290,37 +290,6 @@
                 post-container
             ">
 
-            <!-- 文章顶部广告：头图下面、正文第一段上面。
-                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
-                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
-            <div class="post-top-ad">
-                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
-                <script>
-                    (function () {
-                        var slot = document.getElementById('post-top-ad-slot');
-                        if (!slot) return;
-                        var wide = window.matchMedia('(min-width: 1200px)').matches;
-                        var key = wide
-                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
-                            : '095f18903970f9e9015a20776a449014';
-                        window.atOptions = {
-                            key: key,
-                            format: 'iframe',
-                            height: wide ? 90 : 50,
-                            width: wide ? 728 : 320,
-                            params: {}
-                        };
-                        var s = document.createElement('script');
-                        s.async = true;
-                        s.setAttribute('data-cfasync', 'false');
-                        s.src = 'https://bauval.org/22/' + key;
-                        slot.appendChild(s);
-                    })();
-                </script>
-                <hr>
-                <p class="post-ad-label">上方为广告</p>
-            </div>
-
             <p>掌握了基础语法之后，下一步是让 Python 真正”干活”：把数据存进文件、把程序拆成模块、把逻辑封装成对象，最后把结果画成图给人看。四个层次依次铺开：文件与序列化、模块与装饰器、面向对象、数据库与可视化。每个例子都尽量给能直接跑的代码，省得你对着片段猜上下文。</p>
 <blockquote>
 <p><strong>小贴士：pip 换源。</strong> 安装第三方库时，默认源在国外，网络不稳定。可以加国内镜像：Linux 下创建 <code>~/.pip/pip.conf</code>，Windows 下在用户目录建 <code>pip/pip.ini</code>，写入 <code>[global]</code> 与 <code>index-url = https://pypi.tuna.tsinghua.edu.cn/simple/</code>。阿里云、网易、中科大也有对应镜像地址，任选其一即可。</p>
@@ -464,14 +433,6 @@
                 </ul>
             </div>
             
-
-            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
-            <hr>
-            <div class="post-bottom-ad">
-                <p class="post-ad-label">下面为广告</p>
-                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
-                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
-            </div>
 
             <!--
                 文章页上一篇 / 下一篇

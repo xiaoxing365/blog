@@ -110,7 +110,7 @@
   }
 })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 
 <!-- Custom CSS -->
@@ -289,37 +289,6 @@
                 col-xs-12
                 post-container
             ">
-
-            <!-- 文章顶部广告：头图下面、正文第一段上面。
-                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
-                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
-            <div class="post-top-ad">
-                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
-                <script>
-                    (function () {
-                        var slot = document.getElementById('post-top-ad-slot');
-                        if (!slot) return;
-                        var wide = window.matchMedia('(min-width: 1200px)').matches;
-                        var key = wide
-                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
-                            : '095f18903970f9e9015a20776a449014';
-                        window.atOptions = {
-                            key: key,
-                            format: 'iframe',
-                            height: wide ? 90 : 50,
-                            width: wide ? 728 : 320,
-                            params: {}
-                        };
-                        var s = document.createElement('script');
-                        s.async = true;
-                        s.setAttribute('data-cfasync', 'false');
-                        s.src = 'https://bauval.org/22/' + key;
-                        slot.appendChild(s);
-                    })();
-                </script>
-                <hr>
-                <p class="post-ad-label">上方为广告</p>
-            </div>
 
             <p>SELECT 能查出数据，但业务上真正要的数往往得先算一遍：这个月卖了多少、每个客户排第几、手机号要打码。这类活儿交给函数，比自己写程序遍历省事得多。这篇按用途分成三块：聚合与窗口函数负责算，字符串函数负责改，视图负责把一长串查询封装成一张”能直接查的表”。全部用同一张销售流水表演示，建表语句在第一节。</p>
 <h2 id="一、聚合函数：一条语句算出一组数据的统计值"><a href="#一、聚合函数：一条语句算出一组数据的统计值" class="headerlink" title="一、聚合函数：一条语句算出一组数据的统计值"></a>一、聚合函数：一条语句算出一组数据的统计值</h2><p>用过 WPS 表格的人对”求和、计数、平均值”一定不陌生，MySQL 里把这些能力做成了内置函数，直接写在 SELECT 后面就能用。函数不改变表里的原始数据，只是对查出来的结果做加工。</p>
@@ -530,14 +499,6 @@
                 </ul>
             </div>
             
-
-            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
-            <hr>
-            <div class="post-bottom-ad">
-                <p class="post-ad-label">下面为广告</p>
-                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
-                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
-            </div>
 
             <!--
                 文章页上一篇 / 下一篇

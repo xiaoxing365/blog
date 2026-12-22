@@ -110,7 +110,7 @@
   }
 })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 
 <!-- Custom CSS -->
@@ -292,37 +292,6 @@
                 col-xs-12
                 post-container
             ">
-
-            <!-- 文章顶部广告：头图下面、正文第一段上面。
-                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
-                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
-            <div class="post-top-ad">
-                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
-                <script>
-                    (function () {
-                        var slot = document.getElementById('post-top-ad-slot');
-                        if (!slot) return;
-                        var wide = window.matchMedia('(min-width: 1200px)').matches;
-                        var key = wide
-                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
-                            : '095f18903970f9e9015a20776a449014';
-                        window.atOptions = {
-                            key: key,
-                            format: 'iframe',
-                            height: wide ? 90 : 50,
-                            width: wide ? 728 : 320,
-                            params: {}
-                        };
-                        var s = document.createElement('script');
-                        s.async = true;
-                        s.setAttribute('data-cfasync', 'false');
-                        s.src = 'https://bauval.org/22/' + key;
-                        slot.appendChild(s);
-                    })();
-                </script>
-                <hr>
-                <p class="post-ad-label">上方为广告</p>
-            </div>
 
             <p>设备采集到温湿度、按键状态之后，怎么把数据送到电脑上查看？最常用、也最容易上手的方式就是串口。一根 USB 转 TTL 线，加上几行初始化代码，就能让开发板和电脑”对话”。这一章先把串口通信的原理和配置讲清楚，再把开发中经常要查的寄存器整理成速查表，写程序时随时翻一翻能省不少事。</p>
 <p>很多人会把串口和VGA搞混，实际上VGA只是串口的一种！这俩是子级关系，包含与被包含关系，而不是相等关系！！！！</p>
@@ -765,14 +734,6 @@
                 </ul>
             </div>
             
-
-            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
-            <hr>
-            <div class="post-bottom-ad">
-                <p class="post-ad-label">下面为广告</p>
-                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
-                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
-            </div>
 
             <!--
                 文章页上一篇 / 下一篇

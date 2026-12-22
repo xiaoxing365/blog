@@ -110,7 +110,7 @@
   }
 })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 
 <!-- Custom CSS -->
@@ -289,37 +289,6 @@
                 col-xs-12
                 post-container
             ">
-
-            <!-- 文章顶部广告：头图下面、正文第一段上面。
-                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
-                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
-            <div class="post-top-ad">
-                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
-                <script>
-                    (function () {
-                        var slot = document.getElementById('post-top-ad-slot');
-                        if (!slot) return;
-                        var wide = window.matchMedia('(min-width: 1200px)').matches;
-                        var key = wide
-                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
-                            : '095f18903970f9e9015a20776a449014';
-                        window.atOptions = {
-                            key: key,
-                            format: 'iframe',
-                            height: wide ? 90 : 50,
-                            width: wide ? 728 : 320,
-                            params: {}
-                        };
-                        var s = document.createElement('script');
-                        s.async = true;
-                        s.setAttribute('data-cfasync', 'false');
-                        s.src = 'https://bauval.org/22/' + key;
-                        slot.appendChild(s);
-                    })();
-                </script>
-                <hr>
-                <p class="post-ad-label">上方为广告</p>
-            </div>
 
             <h2 id="一、从一张表开始：单表查询与-CRUD"><a href="#一、从一张表开始：单表查询与-CRUD" class="headerlink" title="一、从一张表开始：单表查询与 CRUD"></a>一、从一张表开始：单表查询与 CRUD</h2><p>把数据库想成一个管理有序的仓库：库（database）是厂房，表（table）是一排排货架，行是货架上的一件件货，列则是每件货上的标签。写 SQL 无非就是”盖厂房、摆货架、放货、找货、改货、清货”这几件事。本节先只作用于一张表，把最常用的语句走一遍。</p>
 <h3 id="1-1-创建数据库与数据表，以及常见数据类型"><a href="#1-1-创建数据库与数据表，以及常见数据类型" class="headerlink" title="1.1 创建数据库与数据表，以及常见数据类型"></a>1.1 创建数据库与数据表，以及常见数据类型</h3><p>动手之前先有地方放数据。</p>
@@ -597,14 +566,6 @@
                 </ul>
             </div>
             
-
-            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
-            <hr>
-            <div class="post-bottom-ad">
-                <p class="post-ad-label">下面为广告</p>
-                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
-                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
-            </div>
 
             <!--
                 文章页上一篇 / 下一篇

@@ -110,7 +110,7 @@
   }
 })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
+<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 
 <!-- Custom CSS -->
@@ -290,37 +290,6 @@
                 post-container
             ">
 
-            <!-- 文章顶部广告：头图下面、正文第一段上面。
-                 ≥1200px（正文列 750）用 728×90；其余宽度用 320×50。
-                 两个广告同一套 atOptions 全局变量，只能跑一个，所以按屏幕宽度二选一动态插入。 -->
-            <div class="post-top-ad">
-                <div class="post-top-ad-slot" id="post-top-ad-slot"></div>
-                <script>
-                    (function () {
-                        var slot = document.getElementById('post-top-ad-slot');
-                        if (!slot) return;
-                        var wide = window.matchMedia('(min-width: 1200px)').matches;
-                        var key = wide
-                            ? '34b3c7dc39b21aa1bb9a9b80b37e6874'
-                            : '095f18903970f9e9015a20776a449014';
-                        window.atOptions = {
-                            key: key,
-                            format: 'iframe',
-                            height: wide ? 90 : 50,
-                            width: wide ? 728 : 320,
-                            params: {}
-                        };
-                        var s = document.createElement('script');
-                        s.async = true;
-                        s.setAttribute('data-cfasync', 'false');
-                        s.src = 'https://bauval.org/22/' + key;
-                        slot.appendChild(s);
-                    })();
-                </script>
-                <hr>
-                <p class="post-ad-label">上方为广告</p>
-            </div>
-
             <p>很多人第一次接触 Python，是因为它”写起来像说话”：定义变量不用声明类型，语句结尾不用写分号，一行 <code>print</code> 就能看到结果。但简单不等于随便，真正写好 Python 仍要把数据类型、运算规则、流程控制和函数组织这几件事弄明白。从数据类型到运算、到流程、再到函数，四步走完，地基就算打下了。示例都能直接敲进解释器里试，不用先攒一堆环境。</p>
 <h2 id="数据：变量、类型与内存"><a href="#数据：变量、类型与内存" class="headerlink" title="数据：变量、类型与内存"></a>数据：变量、类型与内存</h2><h3 id="变量不用声明类型，但要会判断类型"><a href="#变量不用声明类型，但要会判断类型" class="headerlink" title="变量不用声明类型，但要会判断类型"></a>变量不用声明类型，但要会判断类型</h3><p>Python 定义变量时不需要写 <code>int x = 12</code> 这样的类型声明，直接 <code>x = 12</code> 即可，结尾也不用分号。想确认一个值的类型，用 <code>type()</code>；想判断一个对象是不是某种类型，用 <code>isinstance()</code>：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">i = <span class="number">3</span></span><br><span class="line"><span class="built_in">print</span>(<span class="built_in">type</span>(i))                      <span class="comment"># &lt;class &#x27;int&#x27;&gt;，type 返回对象的类型</span></span><br><span class="line"><span class="built_in">print</span>(<span class="built_in">isinstance</span>(<span class="string">&#x27;hello world&#x27;</span>, <span class="built_in">str</span>))  <span class="comment"># True，isinstance 测试对象是否为指定类型的实例</span></span><br></pre></td></tr></table></figure>
@@ -444,14 +413,6 @@
                 </ul>
             </div>
             
-
-            <!-- 文章底部广告：放在相关文章下面、上一篇 / 下一篇上面 -->
-            <hr>
-            <div class="post-bottom-ad">
-                <p class="post-ad-label">下面为广告</p>
-                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14"></script>
-                <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
-            </div>
 
             <!--
                 文章页上一篇 / 下一篇
