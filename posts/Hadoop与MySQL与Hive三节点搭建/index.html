@@ -294,36 +294,38 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。下面按真实搭建顺序走一遍，每一步的命令、配置和实际踩过的坑都写在里面，照着做能拿到一套真能用的三节点环境。</p>
-<h2 id="动手之前的约定：vim-操作与本文符号说明"><a href="#动手之前的约定：vim-操作与本文符号说明" class="headerlink" title="动手之前的约定：vim 操作与本文符号说明"></a>动手之前的约定：vim 操作与本文符号说明</h2><h3 id="本文的”阅读约定”"><a href="#本文的”阅读约定”" class="headerlink" title="本文的”阅读约定”"></a>本文的”阅读约定”</h3><p>原始笔记为了便于现场操作，用了几套固定的分隔符号。这里先规范化成统一说明，后面看到就不会困惑：</p>
+            <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。下面按真实搭建顺序走一遍，每一步的命令、配置和实际踩过的坑都写在里面，照着做能拿到一套真能用的三节点环境。<br>搭一套大数据集群，可以把它想象成组建一个三人小团队：**主节点（master）**负责全局调度，**两个从节点（slave1、slave2）**负责实际存储与计算。</p>
+<p>在组件分工上：</p>
+<ul>
+<li><strong>Hadoop（HDFS + YARN）</strong>：负责分布式存储与资源调度计算；</li>
+<li><strong>MySQL</strong>：负责持久化存储 Hive 的元数据；</li>
+<li><strong>Hive</strong>：负责将类 SQL 语句翻译成底层的分布式计算任务；</li>
+<li><strong>Flume</strong>：负责将业务日志实时采集搬运到 HDFS。</li>
+</ul>
+<h3 id="环境规划与节点分工"><a href="#环境规划与节点分工" class="headerlink" title="环境规划与节点分工"></a>环境规划与节点分工</h3><p>本文基于 <strong>CentOS 7</strong>（适用 JDK 8 + Hadoop 3.x + MySQL 5.7&#x2F;8.0 + Hive 3.1.x），三台节点角色分配如下：</p>
 <table>
 <thead>
 <tr>
-<th>符号形式</th>
-<th>含义</th>
+<th>节点主机名</th>
+<th>部署的核心服务</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>一排等号 <code>======</code></td>
-<td>不同软件阶段的分界线，例如”开始 Hadoop””开始 MySQL”</td>
+<td><code>master</code></td>
+<td>NameNode、DataNode、NodeManager、MySQL、Hive、Flume</td>
 </tr>
 <tr>
-<td>一排减号 <code>------</code></td>
-<td>两个减号之间是某个文件的<strong>完整内容</strong></td>
+<td><code>slave1</code></td>
+<td>ResourceManager、DataNode、NodeManager</td>
 </tr>
 <tr>
-<td>三个反引号包裹的段落</td>
-<td>对上方命令或配置的<strong>解释说明</strong></td>
-</tr>
-<tr>
-<td>命令下方的文字行</td>
-<td>对该条命令的补充说明</td>
-</tr>
-<tr>
-<td><code>#</code> 号后面的文字</td>
-<td>该命令的<strong>单行注释</strong></td>
+<td><code>slave2</code></td>
+<td>SecondaryNameNode、DataNode、NodeManager</td>
 </tr>
 </tbody></table>
+<blockquote>
+<p><strong>Q：<code>/etc/profile</code> 配错导致基础命令失效怎么办？</strong><br>一旦 <code>PATH</code> 写错并执行了 <code>source</code>，<code>vim</code>、<code>ls</code> 等命令都会报 <code>command not found</code>。此时不要慌，先用<strong>绝对路径</strong>临时恢复环境变量，再重新编辑排查（重点检查是否漏写 <code>$</code> 符号）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</span><br><span class="line">vim /etc/profile</span><br><span class="line"><span class="built_in">source</span> /etc/profile</span><br></pre></td></tr></table></figure></blockquote>
 <h3 id="vim-编辑器常用操作"><a href="#vim-编辑器常用操作" class="headerlink" title="vim 编辑器常用操作"></a>vim 编辑器常用操作</h3><p>配置文件基本都要用 vim 修改，先记住下面这些高频操作（注意输入时切换到英文状态）：</p>
 <ul>
 <li><strong>模式切换</strong>：普通模式下按 <code>i</code> 或 <code>Insert</code> 进入编辑模式；按 <code>Esc</code> 回到普通模式。</li>
@@ -336,17 +338,17 @@ s.parentNode.insertBefore(hm, s);
 <h3 id="全局环境变量配错了怎么救"><a href="#全局环境变量配错了怎么救" class="headerlink" title="全局环境变量配错了怎么救"></a>全局环境变量配错了怎么救</h3><p>这是最容易让人慌的一步：<code>/etc/profile</code> 里的 <code>PATH</code> 一旦写错并生效，很多系统命令（包括 vim）都会提示”命令找不到”。恢复办法是先用<strong>绝对路径</strong>重设一个可用的 PATH，让编辑器先能启动：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 重设一个最小可用 PATH，先让 vim 等基础命令恢复可用</span></span><br><span class="line"><span class="built_in">export</span> PATH=/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin</span><br><span class="line"><span class="comment"># 再用 vim 打开配置文件，逐行核对 PATH 是否漏写 &#x27;$&#x27; 等符号，改对后保存</span></span><br><span class="line">vim /etc/profile</span><br><span class="line"><span class="comment"># 最后让配置生效</span></span><br><span class="line"><span class="built_in">source</span> /etc/profile</span><br></pre></td></tr></table></figure>
 
-<h2 id="第一步：规划三台机器——主机名与-hosts"><a href="#第一步：规划三台机器——主机名与-hosts" class="headerlink" title="第一步：规划三台机器——主机名与 hosts"></a>第一步：规划三台机器——主机名与 hosts</h2><p>先给三台机器起好名字并写入 hosts 解析，让它们能”叫出对方的名字”。下面命令在对应节点上执行：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 master 节点执行，修改主机名（只是临时改，不改 hosts）</span></span><br><span class="line">hostname master</span><br><span class="line">bash                      <span class="comment"># 让主机名立即生效</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 slave1 节点执行</span></span><br><span class="line">hostname slave1</span><br><span class="line">bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 slave2 节点执行</span></span><br><span class="line">hostname slave2</span><br><span class="line">bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 三台机器都要编辑 hosts 文件，加入 IP 与主机名的对应关系</span></span><br><span class="line">vim /etc/hosts</span><br><span class="line"><span class="comment"># 在文件末尾追加（IP 请替换成你自己的实际地址）</span></span><br><span class="line"><span class="comment"># &lt;master的IP&gt;   master</span></span><br><span class="line"><span class="comment"># &lt;slave1的IP&gt;   slave1</span></span><br><span class="line"><span class="comment"># &lt;slave2的IP&gt;   slave2</span></span><br></pre></td></tr></table></figure>
+<h2 id="第一步：规划三台机器——主机名与-hosts"><a href="#第一步：规划三台机器——主机名与-hosts" class="headerlink" title="第一步：规划三台机器——主机名与 hosts"></a>第一步：规划三台机器——主机名与 hosts</h2><p>先为三台机器配置永久主机名并写入 <code>hosts</code> 映射（以下命令在对应节点执行）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 分别在对应节点设置永久主机名</span></span><br><span class="line">hostnamectl set-hostname master   <span class="comment"># master 节点执行</span></span><br><span class="line">hostnamectl set-hostname slave1   <span class="comment"># slave1 节点执行</span></span><br><span class="line">hostnamectl set-hostname slave2   <span class="comment"># slave2 节点执行</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 三台机器均需编辑 /etc/hosts，追加内网 IP 与主机名映射</span></span><br><span class="line">vim /etc/hosts</span><br><span class="line"><span class="comment"># 示例（请替换为实际 IP）：</span></span><br><span class="line"><span class="comment"># 192.168.10.101   master</span></span><br><span class="line"><span class="comment"># 192.168.10.102   slave1</span></span><br><span class="line"><span class="comment"># 192.168.10.103   slave2</span></span><br></pre></td></tr></table></figure>
 
-<p>同时停掉防火墙，避免节点间通信被拦截：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl stop firewalld    <span class="comment"># 停止防火墙（仅本次生效）</span></span><br></pre></td></tr></table></figure>
+<p>关闭防火墙并禁止开机自启，避免节点间 RPC 通信与 Web 端口被拦截：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl stop firewalld</span><br><span class="line">systemctl <span class="built_in">disable</span> firewalld</span><br></pre></td></tr></table></figure>
 
 <h2 id="第二步：解压安装包并配置环境变量"><a href="#第二步：解压安装包并配置环境变量" class="headerlink" title="第二步：解压安装包并配置环境变量"></a>第二步：解压安装包并配置环境变量</h2><p>统一把 JDK、Hadoop、Hive 解压到 <code>/opt/module</code>，MySQL 解压到 <code>/usr/local</code>。这里用 <code>&lt;版本号&gt;</code> 代表你实际下载的版本：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> /opt/module                                              <span class="comment"># 创建统一安装目录</span></span><br><span class="line">tar -xvzf /opt/software/hadoop-&lt;版本号&gt;.tar.gz -C /opt/module/    <span class="comment"># 解压 Hadoop</span></span><br><span class="line">tar -xvzf /opt/software/apache-hive-&lt;版本号&gt;.tar.gz -C /opt/module/  <span class="comment"># 解压 Hive</span></span><br><span class="line">tar -xvzf /opt/software/jdk-&lt;版本号&gt;.tar.gz -C /opt/module/        <span class="comment"># 解压 JDK</span></span><br><span class="line">tar -xvzf /opt/software/mysql-&lt;版本号&gt;.tar.gz -C /usr/local/      <span class="comment"># MySQL 放到 /usr/local</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">cd</span> /opt/module</span><br><span class="line"><span class="built_in">mv</span> jdk-&lt;版本号&gt; jdk            <span class="comment"># 改短名，后面配置引用更方便</span></span><br><span class="line"><span class="built_in">mv</span> hadoop-&lt;版本号&gt; hadoop</span><br><span class="line"><span class="built_in">mv</span> apache-hive-&lt;版本号&gt; hive</span><br><span class="line"><span class="built_in">cd</span> /usr/local/</span><br><span class="line"><span class="built_in">mv</span> mysql-&lt;版本号&gt; mysql</span><br></pre></td></tr></table></figure>
 
 <p>接着编辑 <code>/etc/profile</code>，把各组件的家目录和 PATH 一次性配好：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/profile</span><br><span class="line"><span class="comment"># 在文件末尾加入以下内容</span></span><br><span class="line"><span class="built_in">export</span> JAVA_HOME=/opt/module/jdk</span><br><span class="line"><span class="built_in">export</span> MYSQL_HOME=/usr/local/mysql</span><br><span class="line"><span class="built_in">export</span> HIVE_HOME=/opt/module/hive</span><br><span class="line"><span class="built_in">export</span> HADOOP_HOME=/opt/module/hadoop</span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:<span class="variable">$HADOOP_HOME</span>/bin:<span class="variable">$HADOOP_HOME</span>/sbin:<span class="variable">$HIVE_HOME</span>/bin:<span class="variable">$HIVE_HOME</span>/lib:<span class="variable">$MYSQL_HOME</span>/bin:<span class="variable">$JAVA_HOME</span>/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 下面 5 行是为了允许用 root 身份启动 Hadoop</span></span><br><span class="line"><span class="comment"># 否则执行 start-all.sh 时会提示不允许使用 root 用户</span></span><br><span class="line"><span class="built_in">export</span> HDFS_NAMENODE_USER=root</span><br><span class="line"><span class="built_in">export</span> HDFS_DATANODE_USER=root</span><br><span class="line"><span class="built_in">export</span> HDFS_SECONDARYNAMENODE_USER=root</span><br><span class="line"><span class="built_in">export</span> YARN_RESOURCEMANAGER_USER=root</span><br><span class="line"><span class="built_in">export</span> YARN_NODEMANAGER_USER=root</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/profile</span><br><span class="line"><span class="comment"># 在文件末尾加入以下内容</span></span><br><span class="line"><span class="built_in">export</span> JAVA_HOME=/opt/module/jdk</span><br><span class="line"><span class="built_in">export</span> MYSQL_HOME=/usr/local/mysql</span><br><span class="line"><span class="built_in">export</span> HIVE_HOME=/opt/module/hive</span><br><span class="line"><span class="built_in">export</span> HADOOP_HOME=/opt/module/hadoop</span><br><span class="line"><span class="built_in">export</span> FLUME_HOME=/opt/module/flume</span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:<span class="variable">$HADOOP_HOME</span>/bin:<span class="variable">$HADOOP_HOME</span>/sbin:<span class="variable">$HIVE_HOME</span>/bin:<span class="variable">$MYSQL_HOME</span>/bin:<span class="variable">$JAVA_HOME</span>/bin:<span class="variable">$FLUME_HOME</span>/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 下面 5 行是为了允许用 root 身份启动 Hadoop</span></span><br><span class="line"><span class="comment"># 否则执行 start-all.sh 时会提示不允许使用 root 用户</span></span><br><span class="line"><span class="built_in">export</span> HDFS_NAMENODE_USER=root</span><br><span class="line"><span class="built_in">export</span> HDFS_DATANODE_USER=root</span><br><span class="line"><span class="built_in">export</span> HDFS_SECONDARYNAMENODE_USER=root</span><br><span class="line"><span class="built_in">export</span> YARN_RESOURCEMANAGER_USER=root</span><br><span class="line"><span class="built_in">export</span> YARN_NODEMANAGER_USER=root</span><br></pre></td></tr></table></figure>
 
 <p>保存后让配置生效，并验证 JDK：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">source</span> /etc/profile         <span class="comment"># 让环境变量立即生效</span></span><br><span class="line">java -version               <span class="comment"># 查看 Java 版本，确认 JDK 可用</span></span><br><span class="line">javac                       <span class="comment"># 编译命令能执行，说明 JDK 完整</span></span><br></pre></td></tr></table></figure>

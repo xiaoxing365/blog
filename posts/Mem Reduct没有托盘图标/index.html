@@ -27,7 +27,7 @@
 
 
 <title>Mem Reduct没有托盘图标 | 小兴365的自留地</title>
-<meta name="description" content="Mem Reduct 的托盘图标突然不见了，重装也没用？记录一个从 GitHub 无关 issue 里翻出来的办法，一个 bat 跑一分钟就能把图标找回来。">
+<meta name="description" content="Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。">
 
 <meta name="robots" content="index,follow">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mem Reduct没有托盘图标 | 小兴365的自留地">
-<meta property="og:description" content="Mem Reduct 的托盘图标突然不见了，重装也没用？记录一个从 GitHub 无关 issue 里翻出来的办法，一个 bat 跑一分钟就能把图标找回来。">
+<meta property="og:description" content="Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。">
 <meta property="og:url" content="https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Mem Reduct没有托盘图标 | 小兴365的自留地">
-<meta name="twitter:description" content="Mem Reduct 的托盘图标突然不见了，重装也没用？记录一个从 GitHub 无关 issue 里翻出来的办法，一个 bat 跑一分钟就能把图标找回来。">
+<meta name="twitter:description" content="Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -144,7 +144,7 @@ s.parentNode.insertBefore(hm, s);
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Mem Reduct没有托盘图标",
-  "description": "Mem Reduct 的托盘图标突然不见了，重装也没用？记录一个从 GitHub 无关 issue 里翻出来的办法，一个 bat 跑一分钟就能把图标找回来。",
+  "description": "Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。",
   "datePublished": "2026-08-29T12:20:35.000Z",
   "dateModified": "2026-08-29T12:20:35.000Z",
   "author": { "@type": "Person", "name": "小兴365" },
@@ -170,6 +170,15 @@ s.parentNode.insertBefore(hm, s);
                 
                 <div class="post-heading">
                     <div class="tags">
+                        
+                        <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/"
+                           title="系统">系统</a>
+                        
+                        <a class="tag" href="/tags/Windows/"
+                           title="Windows">Windows</a>
+                        
+                        <a class="tag" href="/tags/%E5%B7%A5%E5%85%B7/"
+                           title="工具">工具</a>
                         
                     </div>
                     <h1>Mem Reduct没有托盘图标</h1>
@@ -291,33 +300,36 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>我电脑内存不大，又不想一直开着任务管理器，就装了个 Mem Reduct 帮我看着内存。</p>
-<p>结果前段时间发现它图标不见了 —— 我要的不就是这个图标吗？🙃 重装了一遍，还是不出来。行吧，开始翻资料。</p>
-<h2 id="图标为什么会不见"><a href="#图标为什么会不见" class="headerlink" title="图标为什么会不见"></a>图标为什么会不见</h2><p>翻资料的时候顺带看到几种说法，按试错成本从低到高排：</p>
-<ul>
-<li><strong>被系统折叠了</strong>。任务栏那个向上箭头点开看一眼，不少「图标不见了」其实是躲进了隐藏区。</li>
-<li><strong>通知区域缓存坏了</strong>。Windows 把托盘图标的历史记录缓存在注册表里，条目一多容易串位，图标就变成透明方块或者干脆不画。</li>
-<li><strong>explorer.exe 重启过</strong>。资源管理器崩一次，或者被系统更新踢一次，第三方软件注册的托盘图标有时候就没再注册回来。</li>
-<li><strong>软件升级后路径变了</strong>。开机自启项还指着旧版本的 exe，进程起来了，托盘那一步却失败了。</li>
-</ul>
-<p>前两条自己动手就能排掉，后两条得去启动项和安装目录里核对。</p>
-<p>我这几条全试过，都没用 —— 连重装都没用，说明问题不在 Mem Reduct 自己，在 Windows 那边的托盘缓存。最后在 GitHub 一个跟 Mem Reduct 八竿子打不着的 issue 里找到了解决办法，只能说网友的力量是无穷的。</p>
-<blockquote>
-<p>原 issue：<a href="https://github.com/henrypp/simplewall/issues/1695" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://github.com/henrypp/simplewall/issues/1695</a></p>
-<hr>
-<p>修复工具下载：<a href="https://wwrd.lanzoum.com/is1kS37dlkza" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://wwrd.lanzoum.com/is1kS37dlkza</a></p>
-</blockquote>
-<h2 id="那个-bat-做了什么"><a href="#那个-bat-做了什么" class="headerlink" title="那个 bat 做了什么"></a>那个 bat 做了什么</h2><p>从现象上看，它是把托盘图标的缓存清掉，再让资源管理器重新加载一遍 —— 这也是中间屏幕会黑一下的原因。整个过程不碰你的文件，也不改 Mem Reduct 的设置，回来之后图标在、配置也在。</p>
-<p>解压之后里面是一个批处理文件。运行之前，重要的事情说三遍：</p>
-<p><strong>保存并关闭所有你现在开着的程序！！！</strong><br><strong>保存并关闭所有你现在开着的程序！！！</strong><br><strong>保存并关闭所有你现在开着的程序！！！</strong></p>
-<p>稳妥起见，各类安全管家也先退出，不然它可能半路被拦下来。</p>
-<p>确认都关了以后：</p>
+            <p>我电脑内存不大，平时习惯用 <strong>Mem Reduct</strong> 驻留后台监控内存。前段时间它的系统托盘图标突然消失了——进程明明在跑，重装软件也无济于事。</p>
+<p>最终在 GitHub 上一个开源防火墙项目的 <a href="https://github.com/henrypp/simplewall/issues/1695" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Issue #1695</a> 中找到了根治方法：问题不在软件本身，而是 <strong>Windows 通知区域的注册表图标缓存卡死了</strong>。</p>
+<h2 id="常见原因排查（按试错成本从低到高）"><a href="#常见原因排查（按试错成本从低到高）" class="headerlink" title="常见原因排查（按试错成本从低到高）"></a>常见原因排查（按试错成本从低到高）</h2><p>遇到托盘图标不见时，建议先按以下顺序快速排查：</p>
 <ol>
-<li>右键这个 bat 文件，选「以管理员身份运行」。</li>
-<li>它自己也会再提醒你一次关程序，看完随便按个键（空格、回车、字母数字都行，<strong>别按关机</strong>）。</li>
-<li>等一分钟半左右，屏幕会黑一下，桌面在重启，黑屏是正常的，别慌。</li>
+<li><strong>被系统折叠进了隐藏区</strong>：点击任务栏右侧的向上箭头（<code>^</code>），检查图标是否只是被系统自动收起。</li>
+<li><strong>资源管理器（explorer.exe）异常重启</strong>：桌面进程崩溃或系统更新后，部分第三方软件未能重新向托盘注册图标。</li>
+<li><strong>软件更新或移动导致路径变更</strong>：Windows 会在注册表中将托盘图标与程序的<strong>绝对路径</strong>强绑定。如果你使用的是绿色便携版，一旦更新软件或重命名了文件夹，Windows 就会因为路径不匹配而拒绝显示新图标。</li>
+<li><strong>通知区域缓存损坏</strong>：注册表中积累的历史图标数据发生冲突，导致图标变成透明占位或彻底不渲染。</li>
 </ol>
-<p>等桌面回来，图标就出现了。</p>
+<p>如果你和我一样重装软件也无效，基本可以锁定是第 3、4 项（注册表缓存异常）导致的。</p>
+<h2 id="解决方案：重置-Windows-托盘图标缓存"><a href="#解决方案：重置-Windows-托盘图标缓存" class="headerlink" title="解决方案：重置 Windows 托盘图标缓存"></a>解决方案：重置 Windows 托盘图标缓存</h2><p>清理缓存的核心逻辑只有两步：<strong>删除注册表中的历史托盘缓存项，然后重启桌面进程（<code>explorer.exe</code>）</strong>。整个过程不会修改你的个人文件，也不会丢失 Mem Reduct 的设置。</p>
+<h3 id="1-准备批处理脚本"><a href="#1-准备批处理脚本" class="headerlink" title="1. 准备批处理脚本"></a>1. 准备批处理脚本</h3><p>你可以直接下载现成工具：<a href="https://wwrd.lanzoum.com/is1kS37dlkza" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">reset_explorer_tray.zip（蓝奏云备份）</a>，也可以为了安全起见，在桌面新建一个文本文档，将以下代码粘贴进去并保存为 <code>reset_tray.bat</code>：</p>
+<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cls</span></span><br><span class="line"><span class="built_in">set</span> regPath=HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\TrayNotify</span><br><span class="line"><span class="built_in">set</span> regKey1=IconStreams</span><br><span class="line"><span class="built_in">set</span> regKey2=PastIconsStream</span><br><span class="line"><span class="built_in">set</span> choice=Bad-Response</span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> The Explorer process must be killed to reset the Notification Area Icons Cache. </span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">echo</span> Please SAVE ALL OPEN WORK before continuing</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">pause</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">taskkill</span> /IM explorer.exe /F</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="keyword">FOR</span> /F &quot;tokens=*&quot; <span class="variable">%%a</span> <span class="keyword">in</span> (&#x27;Reg Query &quot;<span class="variable">%regpath%</span>&quot; /v <span class="variable">%regkey1%</span> ^| <span class="built_in">find</span> /i &quot;<span class="variable">%regkey1%</span>&quot;&#x27;) <span class="keyword">do</span> <span class="keyword">goto</span> iconstreams</span><br><span class="line"><span class="built_in">echo</span> Registry key &quot;IconStreams&quot; already deleted.</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"></span><br><span class="line">:<span class="built_in">verify</span>-PastIconsStream</span><br><span class="line"><span class="keyword">FOR</span> /F &quot;tokens=*&quot; <span class="variable">%%a</span> <span class="keyword">in</span> (&#x27;Reg Query &quot;<span class="variable">%regpath%</span>&quot; /v <span class="variable">%regkey2%</span> ^| <span class="built_in">find</span> /i &quot;<span class="variable">%regkey2%</span>&quot;&#x27;) <span class="keyword">do</span> <span class="keyword">goto</span> PastIconsStream</span><br><span class="line"><span class="built_in">echo</span> Registry key &quot;PastIconsStream&quot; already deleted.</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="keyword">goto</span> confirm-restart</span><br><span class="line"></span><br><span class="line">:iconstreams</span><br><span class="line">reg delete &quot;<span class="variable">%regpath%</span>&quot; /f /v &quot;<span class="variable">%regkey1%</span>&quot;</span><br><span class="line"><span class="keyword">goto</span> <span class="built_in">verify</span>-PastIconsStream</span><br><span class="line"></span><br><span class="line">:PastIconsStream</span><br><span class="line">reg delete &quot;<span class="variable">%regpath%</span>&quot; /f /v &quot;<span class="variable">%regkey2%</span>&quot;</span><br><span class="line"></span><br><span class="line">:confirm-restart</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">echo</span> Windows must be restarted to finish resetting the Notification Area Icons. </span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">echo</span> Restart aborted. Please remember to restart the computer later.</span><br><span class="line"><span class="built_in">echo</span>.</span><br><span class="line"><span class="built_in">echo</span> You can now close this command prompt window.</span><br><span class="line">explorer.exe</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>代码原理拆解</strong>：</p>
+<ol>
+<li><strong>前置暂停保护</strong>：运行后提示 <code>Please SAVE ALL OPEN WORK before continuing</code> 并暂停，防止误操作。</li>
+<li><strong>存在性校验与清理</strong>：定位到注册表 <code>HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\TrayNotify</code>，通过 <code>Reg Query</code> 检查 <code>IconStreams</code> 和 <code>PastIconsStream</code> 键值是否存在，存在则调用 <code>reg delete</code> 删除，已清理则提示 <code>already deleted</code>。</li>
+<li><strong>重载桌面</strong>：最后重新拉起 <code>explorer.exe</code> 自动重建图标索引。</li>
+</ol>
+</blockquote>
+<h3 id="2-运行步骤与注意事项"><a href="#2-运行步骤与注意事项" class="headerlink" title="2. 运行步骤与注意事项"></a>2. 运行步骤与注意事项</h3><blockquote>
+<p><strong>重要提醒</strong>：由于脚本会强制结束并重启 <code>explorer.exe</code>，<strong>运行前请务必保存手头正在编辑的文档，并关闭所有正在运行的程序</strong>（包括各类安全管家，避免修改注册表时被拦截）。</p>
+</blockquote>
+<ol>
+<li>右键点击 <code>reset_tray.bat</code>，选择 <strong>以管理员身份运行</strong>。</li>
+<li>脚本执行期间屏幕会短暂黑屏或任务栏消失（属于桌面进程重启的正常现象），等待约 10~30 秒即可恢复。</li>
+<li>桌面重新加载后，重新打开 Mem Reduct（或等待后台进程自动重绘），托盘图标就会恢复正常显示：</li>
+</ol>
 <p><img decoding="async" width="355" height="40" src="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/1.png" alt="Mem Reduct 的托盘图标重新出现在任务栏通知区域"></p>
 
 
@@ -327,11 +339,13 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
-                    <li><a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/">在Netlify和Supabase中部署Umami</a></li>
-                    
                     <li><a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">VS为何总要加 _CRT_SECURE_NO_WARNINGS？</a></li>
                     
-                    <li><a href="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/">SSD固态与机械硬盘正版验证SN</a></li>
+                    <li><a href="/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">Windows网络命令与远程连接</a></li>
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">Linux文本处理与系统管理</a></li>
+                    
+                    <li><a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">Linux文件系统与权限</a></li>
                     
                 </ul>
             </div>

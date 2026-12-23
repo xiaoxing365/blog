@@ -303,87 +303,70 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>相信各位初学C&#x2F;C++的同学们在刚开始使用VS（Visualstudio）时，都遇到过一个问题：<code>_CRT_SECURE_NO_WARNINGS</code>。那这是个什么东西？为什么需要它(ο´･д･)??它的作用是什么？今天，就让我们掀开它神秘的面纱~~~</p>
-<h2 id="C语言根源问题"><a href="#C语言根源问题" class="headerlink" title="C语言根源问题"></a>C语言根源问题</h2><p>C 语言诞生很早，那时候大家更信任程序员。很多标准库函数，比如 <code>strcpy</code>、<code>strcat</code>、<code>sprintf</code>、<code>gets</code>、<code>scanf</code>，有一个共同特点：</p>
+            <p>初学 C&#x2F;C++ 的同学在刚上手 Visual Studio（简称 VS）时，几乎都踩过同一个坑：明明照着教材敲的 <code>scanf</code> 或 <code>strcpy</code>，一编译却直接报错 <strong>C4996</strong>，控制台提示你必须定义 <code>_CRT_SECURE_NO_WARNINGS</code> 才能通过。</p>
+<p>这个宏到底是什么来头？为什么用 VS Code + MinGW 就没这回事？今天我们从底层机制到实际配置一次讲透。</p>
+<h2 id="一、-根源：C-语言的历史遗留与缓冲区溢出"><a href="#一、-根源：C-语言的历史遗留与缓冲区溢出" class="headerlink" title="一、 根源：C 语言的历史遗留与缓冲区溢出"></a>一、 根源：C 语言的历史遗留与缓冲区溢出</h2><p>C 语言诞生于早期系统编程时代，设计哲学是“完全信任程序员”。因此许多标准库函数（如 <code>strcpy</code>、<code>strcat</code>、<code>sprintf</code>、<code>gets</code>、<code>scanf</code>）都有一个共同隐患：</p>
 <blockquote>
-<p>它们不知道目标容器有多大。</p>
+<p><strong>它们在写入数据时，并不知道目标内存缓冲区到底有多大。</strong></p>
 </blockquote>
-<p>打个比方：你拿一个杯子接水，但倒水的人不问杯子多大，只管一直倒，直到水壶倒空。杯子小了，水就溢得到处都是。</p>
-<p>在程序里，这就是<strong>缓冲区溢出</strong>：数据写到了本该属于别人的内存区域。轻则程序崩溃，重则被人利用来<em>执行恶意代码</em>。互联网时代很多著名蠕虫和攻击，都和这类问题有关。<br>所以，这些函数不是“不能用”，而是用起来容易出事，需要程序员自己非常小心。</p>
-<p>微软经历了多次大规模安全事件，内部开始认真反思。后来他们搞了一套叫 SDL（安全开发生命周期） 的东西，核心思想之一是：</p>
-<blockquote>
-<p>已知危险的函数，新代码尽量别用；旧代码逐步清理。</p>
-</blockquote>
-<p>由此，微软的安全团队甚至维护了一份“禁用函数名单”，<code>strcpy</code>、<code>sprintf</code> 这些老面孔都在上面。</p>
-<p>但问题来了：全世界有海量老代码、第三方库、开源项目还在用这些函数。微软如果直接把它们从运行库里删掉，大家全得编译失败，生态就炸了。</p>
-<p>所以微软不能“一刀切”，只能走一条渐进路线。</p>
-<h2 id="s的开始"><a href="#s的开始" class="headerlink" title="_s的开始"></a>_s的开始</h2><p>Visual C++ 2005 (也就是大家常说的VC++)是一个关键版本。微软的 C 运行库团队搞了一个叫 “更安全的 CRT” 的计划，做了两件事：</p>
+<p>打个比方：你拿一个杯子接水，但倒水的人不问杯子容量，只管一直倒直到水壶空了为止。杯子小了，水就会溢得到处都是。</p>
+<p>在程序运行中，这种现象就是<strong>缓冲区溢出（Buffer Overflow）</strong>：多余的数据会覆盖掉相邻的合法内存。轻则导致程序崩溃，重则被黑客利用来注入并执行恶意代码（历史上许多著名蠕虫病毒都源于此）。</p>
+<p>微软在经历多次大规模安全事件后，推行了 <strong>SDL（安全开发生命周期）</strong>，核心原则之一就是：<strong>已知存在安全隐患的旧函数，新代码尽量禁用，旧代码逐步清理。</strong></p>
+<p>但问题在于，全球有海量的存量代码、教材示例和开源库（如 <code>zlib</code>、<code>libpng</code>）都在调用这些函数。如果微软直接从运行库中删除它们，无数现有项目将瞬间无法编译。因此，微软只能采取“渐进警告”的折中路线。</p>
+<h2 id="二、-s-安全函数与“静音键”的诞生"><a href="#二、-s-安全函数与“静音键”的诞生" class="headerlink" title="二、 _s 安全函数与“静音键”的诞生"></a>二、 <code>_s</code> 安全函数与“静音键”的诞生</h2><p>从 <strong>Visual C++ 2005（VC++ 2005）</strong> 开始，微软 C 运行库（CRT）团队推出了“更安全的 CRT”计划，做了两件事：</p>
 <ol>
-<li><p>提供新工具：给很多老函数配了带 _s 后缀的安全版，比如 <code>strcpy_s</code>、<code>scanf_s</code>。这些新函数要求你告诉它”目标有多大”，相当于给杯子加刻度，倒水前先看容量。</p>
-</li>
-<li><p>给老函数贴”不推荐”标签：注意，<strong>不是删除老函数，只是标记为”已弃用”</strong>。你用了，编译器就发出 C4996 警告，大意是：”这函数可能不安全，建议换 _s 版本。如果你非要关掉这个警告，可以定义 _CRT_SECURE_NO_WARNINGS。”</p>
-</li>
+<li><strong>提供带 <code>_s</code> 后缀的安全版本</strong>：例如 <code>strcpy_s</code>、<code>scanf_s</code>。它们强制要求传入目标缓冲区大小，相当于给杯子加上刻度，倒水前先核对容量。</li>
+<li><strong>给传统函数贴上“弃用警告”</strong>：微软并没有删除老函数，而是通过头文件标记触发 <strong>C4996 警告</strong>。只要你在代码里定义了 <code>_CRT_SECURE_NO_WARNINGS</code> 宏，编译器就会屏蔽这类警告。</li>
 </ol>
-<p>这就像小区物业在每栋楼贴通知：“老式热水器有风险，建议换新的；你要是坚持用，每次进门警报会响，嫌吵可以按这个静音键。”而<code>_CRT_SECURE_NO_WARNINGS</code>就是那个静音键。</p>
+<p>这就像小区物业在每栋楼贴通知：“老式热水器有风险，建议更换新款；如果你坚持要用，每次进门警报器都会响，嫌吵可以按一下这个静音键。”而 <code>_CRT_SECURE_NO_WARNINGS</code> 就是那个静音键。</p>
 <blockquote>
-<p>早期还有一个功能相同的宏叫 <code>_CRT_SECURE_NO_DEPRECATE</code>，后来微软更推荐 <code>_CRT_SECURE_NO_WARNINGS</code>，所以你现在看到的多是后者。</p>
+<p><strong>小知识</strong>：早期还有一个功能相同的宏叫 <code>_CRT_SECURE_NO_DEPRECATE</code>，后来微软官方统一推荐使用 <code>_CRT_SECURE_NO_WARNINGS</code>。</p>
 </blockquote>
-<p>当然啦，因为微软的安全策略是一步步收紧的，而不是某一天突然变脸。</p>
+<p>随着微软安全策略逐步收紧，不同版本 VS 的表现也有所演变：</p>
 <table>
 <thead>
 <tr>
-<th>阶段</th>
-<th>通俗说法</th>
+<th align="left">VS 版本阶段</th>
+<th align="left">默认安全策略与表现</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>VS2005 之前</td>
-<td>微软编译器基本不因为 <code>strcpy</code> 这些函数大规模报警。不是没风险，是没这么管。</td>
+<td align="left"><strong>VS 2005 之前</strong></td>
+<td align="left">尚未引入系统性弃用警告，直接调用 <code>scanf</code> 等函数通常安静通过。</td>
 </tr>
 <tr>
-<td>VS2005</td>
-<td>开始装“警报器”：用老函数会出 C4996 警告，宏可以消音。</td>
+<td align="left"><strong>VS 2005 ~ VS 2010</strong></td>
+<td align="left">开始默认触发 <code>C4996</code> 警告（Warning），但仍允许生成可执行文件。</td>
 </tr>
 <tr>
-<td>VS2013 左右</td>
-<td>警报范围更广、更容易碰到，很多人开始觉得“怎么老要加这个宏”。</td>
-</tr>
-<tr>
-<td>VS2015 及以后（VS2017&#x2F;2019&#x2F;2022）</td>
-<td>新建项目默认更严格，很多情况下不加宏就可能被警告甚至错误拦住。对很多开发者来说，它就从“可选”变成了“常用标配”。</td>
+<td align="left"><strong>VS 2012 及以后（含 VS 2019&#x2F;2022&#x2F;2026）</strong></td>
+<td align="left">新建项目默认开启 <strong>SDL 检查（<code>/sdl</code>）</strong>，直接将 <code>C4996</code> <strong>从警告升级为编译错误（Error）</strong>，不加宏就无法编译运行。</td>
 </tr>
 </tbody></table>
-<blockquote>
-<p>所以准确说：不是旧版没有这个问题，而是旧版管得松；VS2005 开始有系统性的警告机制，后续版本越来越严格，你才越来越觉得“离不开它”。</p>
-</blockquote>
-<p>那么这时，就有人要问了：为什么只有VS需要这个呢？如果使用Mingw+Vscode的方式，根本不会出现这种错啊！</p>
-<h2 id="为什么-MinGW-和-VSCode-看起来“不需要”？"><a href="#为什么-MinGW-和-VSCode-看起来“不需要”？" class="headerlink" title="为什么 MinGW 和 VSCode 看起来“不需要”？"></a>为什么 MinGW 和 VSCode 看起来“不需要”？</h2><p>这里要分清两个东西：编译器和编辑器。</p>
+<h2 id="三、-为什么-VS-Code-MinGW-不会报错？"><a href="#三、-为什么-VS-Code-MinGW-不会报错？" class="headerlink" title="三、 为什么 VS Code + MinGW 不会报错？"></a>三、 为什么 VS Code + MinGW 不会报错？</h2><p>很多同学会疑惑：“同样是写 C 语言，为什么我用 VS Code 配 MinGW 就从来没见过这个报错？”这里需要分清<strong>编辑器</strong>和<strong>编译器</strong>的区别：</p>
 <ol>
-<li>MinGW&#x2F;GCC：另一家“物业”，不装微软的警报器<br><a href="https://baike.baidu.com/item/mingw/1777782" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MinGW</a> 用的是 <a href="https://baike.baidu.com/item/gcc/17570" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">GCC</a> 编译器，它不依赖微软的 C 运行库，而是自己带一套运行库。<br>GCC 主要遵循 ISO C&#x2F;C++ 标准，标准里并没有说 strcpy、scanf 这些函数“已弃用”。</li>
-</ol>
-<p>所以，微软家的 C4996 警报，在 MinGW 这套体系里根本不存在。不是 MinGW 觉得这些函数绝对安全，而是它不按微软的安全策略发这种警告。你自然不需要 _CRT_SECURE_NO_WARNINGS 这个“微软专用静音键”。</p>
-<ol start="2">
-<li>VSCode：它只是“写字台”，不是“物业”<br>VSCode 本身只是编辑器，不负责编译。</li>
-</ol>
-<hr>
-<p>这里拓展下<br>很多人会混淆VSCODE与VS，编辑器与IDE。</p>
-<ul>
-<li><p>IDE（Integrated Development Environment，集成开发环境）是一种将代码编辑器、编译器、调试器等工具整合在一起的软件，用于提高程序开发效率</p>
-</li>
-<li><p>VSCODE，只是一个高级一点的记事本，它可以装插件和各种配置来加装IDE所有的功能。<br>换句话说，一个只会写字的人（vscode），临时拿了一堆彩笔（插件），装天生就会画画的人。</p>
-</li>
+<li><strong>VS Code 只是“写字台”，不负责编译</strong><br>VS Code 本身只是一个轻量级代码编辑器，它是否报 C4996，完全取决于你背后配置了哪家编译器：<ul>
+<li>如果给 VS Code 配置 <strong>MSVC</strong>（微软编译器），照样会触发 C4996 报错；</li>
+<li>如果配置 <strong>MinGW &#x2F; GCC</strong>，则不会触发。</li>
 </ul>
-<hr>
-<p>回归正题，它会不会报 C4996，取决于你给它配了谁：</p>
-<ul>
-<li><p>配 MSVC：照样会遇到微软的警告，照样可能需要这个宏。他就是微软家的东西，不然你认为他前面为啥有个MS（Doge</p>
 </li>
-<li><p>配 MinGW&#x2F;GCC：就不会有微软这套弃用警告，自然不需要。</p>
-</li>
+<li><strong>MinGW&#x2F;GCC 遵循 ISO 标准，不执行微软的弃用策略</strong><br><a href="https://baike.baidu.com/item/mingw/1777782" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MinGW</a> 底层调用的是 <a href="https://baike.baidu.com/item/gcc/17570" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">GCC</a> 编译器。虽然它在 Windows 上同样链接了系统的 C 运行库（如 <code>msvcrt.dll</code> 或 <code>ucrtbase.dll</code>），但 GCC 自带的头文件严格遵循 ISO C&#x2F;C++ 标准，<strong>没有给 <code>scanf</code>、<code>strcpy</code> 添加微软专有的弃用警告标签</strong>。</li>
+</ol>
+<p>换句话说，MinGW 并不是认为这些函数绝对安全，而是它“不归微软物业管”，自然用不上微软专属的静音键。</p>
+<h2 id="四、-实操：如何配置-CRT-SECURE-NO-WARNINGS？"><a href="#四、-实操：如何配置-CRT-SECURE-NO-WARNINGS？" class="headerlink" title="四、 实操：如何配置 _CRT_SECURE_NO_WARNINGS？"></a>四、 实操：如何配置 <code>_CRT_SECURE_NO_WARNINGS</code>？</h2><p>在日常刷题、学习或编译第三方老旧开源库时，如果不想把所有代码都改成微软专属的 <code>_s</code> 函数（注意：<code>_s</code> 系列函数在 Linux&#x2F;GCC 下往往无法直接编译，跨平台性较差），可以通过以下三种方式关闭该报错：</p>
+<h3 id="方法-1：在当前源文件顶部添加宏定义（适合单文件刷题）"><a href="#方法-1：在当前源文件顶部添加宏定义（适合单文件刷题）" class="headerlink" title="方法 1：在当前源文件顶部添加宏定义（适合单文件刷题）"></a>方法 1：在当前源文件顶部添加宏定义（适合单文件刷题）</h3><p>在代码<strong>第一行</strong>（必须放在 <code>#include &lt;stdio.h&gt;</code> 等所有头文件之前）加上：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> _CRT_SECURE_NO_WARNINGS 1</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> a = <span class="number">0</span>;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;a); <span class="comment">// 正常编译通过</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="方法-2：修改当前项目的预处理器设置（适合多文件工程）"><a href="#方法-2：修改当前项目的预处理器设置（适合多文件工程）" class="headerlink" title="方法 2：修改当前项目的预处理器设置（适合多文件工程）"></a>方法 2：修改当前项目的预处理器设置（适合多文件工程）</h3><ol>
+<li>在 VS 右侧“解决方案资源管理器”中，右键点击你的<strong>项目名称</strong> -&gt; 选择 <strong>属性（Properties）</strong>。</li>
+<li>顶部“配置”选择 <strong>所有配置</strong>，“平台”选择 <strong>所有平台</strong>。</li>
+<li>依次展开 <strong>配置属性 -&gt; C&#x2F;C++ -&gt; 预处理器</strong>。</li>
+<li>在右侧 <strong>预处理器定义</strong> 一栏末尾，追加 <code>; _CRT_SECURE_NO_WARNINGS</code>（注意用英文分号与前面的宏隔开），点击确定即可。</li>
+</ol>
+<h3 id="方法-3：一劳永逸（修改-VS-新建文件模板或关闭-SDL-检查）"><a href="#方法-3：一劳永逸（修改-VS-新建文件模板或关闭-SDL-检查）" class="headerlink" title="方法 3：一劳永逸（修改 VS 新建文件模板或关闭 SDL 检查）"></a>方法 3：一劳永逸（修改 VS 新建文件模板或关闭 SDL 检查）</h3><ul>
+<li><strong>关闭 SDL 检查</strong>：在 <strong>项目属性 -&gt; C&#x2F;C++ -&gt; 常规 -&gt; SDL 检查</strong> 中将其改为 <strong>否（<code>/sdl-</code>）</strong>，可将报错降级为普通警告。</li>
+<li><strong>修改 VS 模板</strong>：在 VS 安装目录下找到 <code>newc++file.cpp</code> 模板文件，在第一行写入 <code>#define _CRT_SECURE_NO_WARNINGS 1</code> 并保存，以后每次新建源文件都会自动带上这行代码。</li>
 </ul>
-<p>所以“VSCode 不需要”这个说法不准确，准确说是：VSCode 背后的MINGW编译器不需要，它就不需要；而VS它背后是 MSVC，它照样需要。</p>
-<h2 id="为什么需要一个“关闭警告”的宏"><a href="#为什么需要一个“关闭警告”的宏" class="headerlink" title="为什么需要一个“关闭警告”的宏"></a>为什么需要一个“关闭警告”的宏</h2><p>C4996警告的初衷是好的，但它立刻给现实世界的开发者带来了巨大的困扰。当你编译一个已有的项目，或是引入一个成熟的第三方库（如libpng、zlib等）时，成百上千条C4996警告会瞬间淹没编译输出，使得真正需要关注的警告难以被察觉。</p>
-<p>开发者面临一个两难：要么花费巨大精力去修改所有现有代码（并不现实或安全），要么就需要一个“逃生舱”，来告诉编译器：“我知道这些函数在理论上有风险，但在这份具体的代码中，我已经通过外部逻辑确保了安全，请停止用这个警告来打扰我。”定义它之后，编译器就会抑制所有与弃用CRT函数相关的C4996警告。</p>
 
 
             
@@ -392,13 +375,13 @@ s.parentNode.insertBefore(hm, s);
                 <h3 class="related-title">相关文章</h3>
                 <ul class="related-list">
                     
+                    <li><a href="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/">Mem Reduct没有托盘图标</a></li>
+                    
                     <li><a href="/posts/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AAC%E8%AF%AD%E8%A8%80Windows%E7%AA%97%E5%8F%A3%E7%A8%8B%E5%BA%8F/">我的第一个C语言Windows窗口程序</a></li>
                     
                     <li><a href="/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/">Windows网络命令与远程连接</a></li>
                     
                     <li><a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/">Linux文本处理与系统管理</a></li>
-                    
-                    <li><a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/">Linux文件系统与权限</a></li>
                     
                 </ul>
             </div>
