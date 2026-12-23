@@ -285,10 +285,6 @@ html[data-theme="dark"] .related-list a:hover {
     color: rgb(240, 130, 170);
 }
 
-html[data-theme="dark"] .post-ad-label {
-    color: #7e7a8a;
-}
-
 /* ----------------------------正文 ----------------------------*/
 html[data-theme="dark"] .post-container a {
     color: #7aa7d8;
@@ -494,36 +490,4 @@ html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn[aria-pressed="true"] 
     }
 }
 
-/* 右上角「所有弹窗均为广告」提示框（深色） */
-html[data-theme="dark"] .ad-notice-pop {
-    background: #232129;
-    color: #c9c5d2;
-    border-color: #35323f;
-    border-left-color: rgb(240, 130, 170);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-}
-
-html[data-theme="dark"] .ad-notice-pop-close {
-    color: #8d8898;
-}
-
-html[data-theme="dark"] .ad-notice-pop-close:hover {
-    color: #fff;
-}
-
-/* 右上角「所有弹窗均为广告」提示框（深色） */
-html[data-theme="dark"] .ad-notice-pop {
-    background: #232129;
-    color: #c9c5d2;
-    border-color: #35323f;
-    border-left-color: rgb(240, 130, 170);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-}
-
-html[data-theme="dark"] .ad-notice-pop-close {
-    color: #8d8898;
-}
-
-html[data-theme="dark"] .ad-notice-pop-close:hover {
-    color: #fff;
-}
+/* 弹窗广告包围提示（.ad-vignette-frame）自带白底与渐变边框，深浅色通用，无需单独覆盖 */

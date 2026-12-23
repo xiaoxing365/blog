@@ -92,29 +92,6 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script>
-(function () {
-  var orig = document.title;
-  try {
-    Object.defineProperty(document, 'title', {
-      configurable: false,
-      get: function () { return orig; },
-      set: function () {}
-    });
-  } catch (e) {}
-  var head = document.head;
-  var titleEl = document.querySelector('title');
-  if (head && titleEl) {
-    new MutationObserver(function () {
-      if (!titleEl.parentNode) head.appendChild(titleEl);
-      if (titleEl.textContent !== orig) titleEl.textContent = orig;
-    }).observe(head, { childList: true, subtree: true, characterData: true });
-  }
-})();
-</script>
-<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
-
-
 <!-- Custom CSS -->
 
 <link rel="stylesheet" href="/css/style.css">
@@ -163,7 +140,7 @@ s.parentNode.insertBefore(hm, s);
 					
 					<h1>小兴365的自留地</h1>
 					<span class="subheading">Coding Create Life.</span>
-					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;晚安</span>
+					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;晚上好</span>
 				</div>
 				
             </div>
@@ -1372,27 +1349,7 @@ h...</p>
 
 
 
-<!-- 右上角提示：本站弹窗均为广告（全站显示，关闭后本次会话不再出现） -->
-<div class="ad-notice-pop" id="ad-notice-pop" role="note">
-    <span>所有弹窗均为广告</span>
-    <button type="button" class="ad-notice-pop-close" aria-label="关闭提示">&times;</button>
-</div>
-<script>
-(function () {
-    var el = document.getElementById('ad-notice-pop');
-    if (!el) return;
-    try {
-        if (sessionStorage.getItem('adNoticeClosed') === '1') {
-            el.parentNode.removeChild(el);
-            return;
-        }
-    } catch (e) {}
-    el.querySelector('.ad-notice-pop-close').addEventListener('click', function () {
-        el.parentNode.removeChild(el);
-        try { sessionStorage.setItem('adNoticeClosed', '1'); } catch (e) {}
-    });
-})();
-</script>
+
 
 </body>
 </html>

@@ -1279,15 +1279,6 @@ footer .copyright a:focus {
     text-decoration: none;
 }
 
-/* 文章底部广告上方的提示小字 */
-.post-ad-label {
-    margin: 0 0 12px;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #999;
-    text-align: center;
-}
-
 @media (max-width: 767px) {
     .related-posts {
         margin-top: 34px;
@@ -1520,98 +1511,128 @@ footer .copyright a:focus {
     }
 }
 
-/* 右上角「所有弹窗均为广告」提示框 */
-.ad-notice-pop {
+/* 弹窗广告弹出后，用渐变边框把广告卡片围起来，并在卡片下方附上说明 */
+.ad-vignette-frame {
     position: fixed;
-    top: 72px;
-    right: 16px;
-    z-index: 1040;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 220px;
-    padding: 8px 10px 8px 14px;
-    background: #fff;
-    color: #555;
-    font-size: 13px;
-    line-height: 1.4;
-    border: 1px solid #e5e5e5;
-    border-left: 3px solid rgb(230, 97, 140);
-    border-radius: 6px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    z-index: 2147483647;
+    box-sizing: border-box;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
-.ad-notice-pop-close {
+.ad-vignette-frame[hidden] {
+    display: none !important;
+}
+
+/* 渐变描边（只画边框，中间透明，不挡广告点击） */
+.ad-vignette-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 2px;
+    border-radius: 16px;
+    background: linear-gradient(100deg,
+        #ff7959, #ef50b6, #9475ff, #428bff, #5fe6e6, #f6b74b,
+        #ff7959, #ef50b6, #9475ff, #428bff, #5fe6e6, #f6b74b, #ff7959);
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ad-vignette-flow 12s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(125, 130, 255, 0.35));
+    pointer-events: none;
+}
+
+@keyframes ad-vignette-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+.ad-vignette-spacer {
+    width: 100%;
+}
+
+.ad-vignette-foot {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    box-sizing: border-box;
+    margin: 0 2px 2px;
+    padding: 10px 12px 11px;
+    background: #fff;
+    border-radius: 0 0 14px 14px;
+    color: #2b2f36;
+    text-align: left;
+}
+
+.ad-vignette-icon {
     flex: none;
+    display: block;
     width: 20px;
     height: 20px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #999;
-    font-size: 17px;
-    line-height: 1;
-    cursor: pointer;
+    margin-top: 1px;
 }
 
-.ad-notice-pop-close:hover {
-    color: #333;
+.ad-vignette-text {
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.ad-vignette-text strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #1e2329;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ad-vignette-text span {
+    display: block;
+    color: #7b8390;
+}
+
+/* 卡片下方放不下说明时，放到卡片上方 */
+.ad-vignette-frame[data-pos="above"] {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.ad-vignette-frame[data-pos="above"] .ad-vignette-foot {
+    margin: 2px 2px 0;
+    border-radius: 14px 14px 0 0;
+}
+
+/* 上下都放不下时（小屏），说明条贴屏幕底部显示 */
+.ad-vignette-frame[data-pos="stuck"] .ad-vignette-foot {
+    position: fixed;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 767px) {
-    .ad-notice-pop {
-        top: 64px;
-        right: 10px;
-        max-width: 190px;
-        padding: 7px 8px 7px 12px;
-        font-size: 12px;
+    .ad-vignette-foot {
+        gap: 7px;
+        padding: 8px 10px 9px;
+    }
+
+    .ad-vignette-text {
+        font-size: 11.5px;
+    }
+
+    .ad-vignette-text strong {
+        font-size: 14px;
     }
 }
 
-/* 右上角「所有弹窗均为广告」提示框 */
-.ad-notice-pop {
-    position: fixed;
-    top: 72px;
-    right: 16px;
-    z-index: 1040;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 220px;
-    padding: 8px 10px 8px 14px;
-    background: #fff;
-    color: #555;
-    font-size: 13px;
-    line-height: 1.4;
-    border: 1px solid #e5e5e5;
-    border-left: 3px solid rgb(230, 97, 140);
-    border-radius: 6px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-}
-
-.ad-notice-pop-close {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #999;
-    font-size: 17px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.ad-notice-pop-close:hover {
-    color: #333;
-}
-
-@media (max-width: 767px) {
-    .ad-notice-pop {
-        top: 64px;
-        right: 10px;
-        max-width: 190px;
-        padding: 7px 8px 7px 12px;
-        font-size: 12px;
+@media (prefers-reduced-motion: reduce) {
+    .ad-vignette-frame::before {
+        animation: none;
     }
 }
