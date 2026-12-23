@@ -285,6 +285,10 @@ html[data-theme="dark"] .related-list a:hover {
     color: rgb(240, 130, 170);
 }
 
+html[data-theme="dark"] .post-ad-label {
+    color: #7e7a8a;
+}
+
 /* ----------------------------正文 ----------------------------*/
 html[data-theme="dark"] .post-container a {
     color: #7aa7d8;
