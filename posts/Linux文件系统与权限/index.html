@@ -116,8 +116,7 @@ s.parentNode.insertBefore(hm, s);
 })();
 </script>
 
-<script>(function(s){s.dataset.zone='12533929',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<script>(function(s){s.dataset.zone='12543950',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script data-cfasync="false" src="https://bauval.org/14/3f7d77586d21e721abea3a59bb910bf4"></script>
 
 
 <!-- Custom CSS -->
@@ -673,161 +672,90 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<!-- 弹窗广告弹出后，用渐变边框把广告卡片围起来，并在卡片下方附上说明 -->
-<div class="ad-vignette-frame" id="ad-vignette-frame" hidden>
-    <div class="ad-vignette-spacer"></div>
-    <div class="ad-vignette-foot">
-        <svg class="ad-vignette-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9.4" fill="none" stroke="#3d6bff" stroke-width="1.6"></circle>
-            <circle cx="12" cy="7.9" r="1.15" fill="#3d6bff"></circle>
-            <rect x="11.1" y="10.4" width="1.8" height="6.8" rx="0.9" fill="#3d6bff"></rect>
-        </svg>
-        <div class="ad-vignette-text">
-            <strong>广告 · 第三方内容</strong>
-            <span>第三方广告，与本站无关。点击广告右侧的 × 可关闭。</span>
-        </div>
+<!-- 广告弹窗出现时，在右上角弹一条「第三方广告」提示 -->
+<!-- 第三方广告弹窗出现时，右上角弹一条提示；广告消失自动收起，点 × 后本会话不再弹 -->
+<div class="ad-toast" id="ad-toast" role="note" hidden>
+    <div class="ad-toast-body">
+        <strong>当前弹窗为第三方广告</strong>
+        <span>与本站无关，请谨慎辨别。</span>
     </div>
+    <button type="button" class="ad-toast-close" aria-label="本次会话不再提示">&times;</button>
 </div>
 <script>
 (function () {
-    var frame = document.getElementById('ad-vignette-frame');
-    if (!frame) return;
-    var spacer = frame.querySelector('.ad-vignette-spacer');
-    var foot = frame.querySelector('.ad-vignette-foot');
-    var B = 2; // 渐变边框粗细
+    var toast = document.getElementById('ad-toast');
+    if (!toast) return;
+    var closeBtn = toast.querySelector('.ad-toast-close');
+    var KEY = 'ad-toast-dismissed';
+    var dismissed = false;
+    try { dismissed = window.sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    var shown = false;
 
-    function isVisible(el) {
-        if (!el || el.nodeType !== 1 || !el.isConnected) return false;
-        var cs = window.getComputedStyle(el);
-        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
-        return true;
-    }
-
-    // Monetag 的弹窗/推送都是 fixed 定位、z-index 拉满的 iframe：
-    // 可能是占满视口的 vignette（里面再套一张广告卡片），也可能是右上角的小卡片（InPush）
-    function isPopupIframe(el) {
-        if (el.tagName !== 'IFRAME' || !isVisible(el)) return false;
-        var cs = window.getComputedStyle(el);
-        if (cs.position !== 'fixed' || parseInt(cs.zIndex, 10) < 1000000) return false;
-        var r = el.getBoundingClientRect();
-        if (r.width < 100 || r.height < 20) return false;
-        return r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight;
-    }
-
-    function findIframes() {
-        var list = document.querySelectorAll('iframe');
-        var found = [];
-        for (var i = 0; i < list.length; i++) {
-            if (isPopupIframe(list[i])) found.push(list[i]);
+    // 漏斗：只看定位为 fixed/absolute、叠在最上层、尺寸像卡片、且在当前视口里的元素。
+    // Adsterra Social Bar 实测是 fixed 容器 + z-index 99999 或 2147483647，iframe 或外层 div 都能命中。
+    function effectiveZ(el) {
+        var n = el;
+        while (n && n.nodeType === 1) {
+            var cs = window.getComputedStyle(n);
+            var z = parseInt(cs.zIndex, 10);
+            if (!isNaN(z) && cs.position !== 'static') return z;
+            n = n.parentElement;
         }
-        return found;
+        return 0;
     }
 
-    // 在弹窗 iframe 内找真正的广告卡片
-    function pickCard(doc) {
-        var dialog = doc.querySelector('[role="dialog"]');
-        if (dialog) return dialog;
-        if (!doc.body) return null;
-        var vw = doc.documentElement.clientWidth || doc.body.clientWidth;
-        var vh = doc.documentElement.clientHeight || doc.body.clientHeight;
-        var els = doc.body.querySelectorAll('*');
-        var best = null, bestArea = 0;
-        for (var i = 0; i < els.length && i < 400; i++) {
-            var el = els[i], tag = el.tagName;
-            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'NOSCRIPT') continue;
+    function findAd() {
+        var els = document.querySelectorAll('body *');
+        var vw = window.innerWidth || document.documentElement.clientWidth;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        for (var i = 0; i < els.length; i++) {
+            var el = els[i];
+            if (el === toast || toast.contains(el)) continue;
+            var tag = el.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'HEAD') continue;
             var r = el.getBoundingClientRect();
-            if (r.width < 160 || r.height < 60) continue;
-            if (r.width > vw * 0.97 || r.height > vh * 0.95) continue;
-            if (r.left < -2 || r.top < -2 || r.right > vw + 2 || r.bottom > vh + 2) continue;
-            var area = r.width * r.height;
-            if (area > bestArea) { bestArea = area; best = el; }
+            if (r.width < 80 || r.height < 20) continue;
+            if (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) continue;
+            var cs = window.getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue;
+            var pos = cs.position;
+            if (pos !== 'fixed' && pos !== 'absolute') continue;
+            if (effectiveZ(el) < 90000) continue;
+            return true;
         }
-        return best;
+        return false;
     }
 
-    function cardBox(iframe) {
-        var ir = iframe.getBoundingClientRect();
-        var box = { left: ir.left, top: ir.top, width: ir.width, height: ir.height };
-        var doc = null;
-        try { doc = iframe.contentDocument; } catch (e) {}
-        if (!doc || !doc.body) return box;
-        var card = pickCard(doc);
-        if (!card) return box;
-        var cr = card.getBoundingClientRect();
-        if (cr.width < 80 || cr.height < 40) return box;
-        var iw = iframe.clientWidth || ir.width;
-        var ih = iframe.clientHeight || ir.height;
-        var sx = ir.width / iw, sy = ir.height / ih;
-        box.left = ir.left + cr.left * sx;
-        box.top = ir.top + cr.top * sy;
-        box.width = cr.width * sx;
-        box.height = cr.height * sy;
-        return box;
+    function show() {
+        if (dismissed) return;
+        if (!shown) {
+            toast.hidden = false;
+            shown = true;
+        }
+        // 始终把提示条排在 body 最后：广告若同为最高 z-index 且后插入，也不会盖住提示条
+        if (toast.parentNode !== document.body || toast.nextElementSibling) {
+            document.body.appendChild(toast);
+        }
     }
 
     function hide() {
-        if (!frame.hidden) frame.hidden = true;
+        if (shown) {
+            toast.hidden = true;
+            shown = false;
+        }
     }
 
     function sync() {
-        var iframes = findIframes();
-        if (!iframes.length) { hide(); return; }
-        var vw = window.innerWidth, vh = window.innerHeight;
-        var anchor = iframes[iframes.length - 1];
-        var last = anchor.getBoundingClientRect();
-        var box;
-        if (iframes.length === 1 && last.width >= vw * 0.9 && last.height >= vh * 0.9) {
-            // 占满视口的 vignette：取里面那张广告卡片的矩形
-            box = cardBox(anchor);
-        } else {
-            // 右上角/角落的推送卡片：按 iframe 自身（多个则取并集）
-            var left = last.left, top = last.top, right = last.right, bottom = last.bottom;
-            for (var i = 0; i < iframes.length; i++) {
-                var r = iframes[i].getBoundingClientRect();
-                if (r.left < left) left = r.left;
-                if (r.top < top) top = r.top;
-                if (r.right > right) right = r.right;
-                if (r.bottom > bottom) bottom = r.bottom;
-            }
-            box = { left: left, top: top, width: right - left, height: bottom - top };
-        }
-        if (box.width < 40 || box.height < 20) { hide(); return; }
+        if (dismissed) { hide(); return; }
+        if (findAd()) show(); else hide();
+    }
 
-        // 挂在 iframe 后面，和它同层叠上下文时盖在广告上面
-        if (anchor.parentNode && anchor.nextSibling !== frame) {
-            anchor.parentNode.insertBefore(frame, anchor.nextSibling);
-        }
-
-        var width = Math.min(vw - 4, Math.round(box.width + B * 2));
-        var left = Math.round(Math.max(2, Math.min(vw - width - 2, box.left - B)));
-        frame.hidden = false;
-        frame.style.width = width + 'px';
-        frame.style.left = left + 'px';
-        spacer.style.height = Math.round(box.height + B) + 'px';
-        foot.style.width = '';
-        foot.style.left = '';
-        foot.style.bottom = '';
-        frame.removeAttribute('data-pos');
-
-        var footH = foot.offsetHeight;
-        var top = Math.round(box.top - B);
-        var pos = 'below';
-        if (top + box.height + B + footH > vh) {
-            if (top - footH >= 0) {
-                pos = 'above';
-                top = Math.round(top - footH);
-            } else {
-                pos = 'stuck';
-                top = Math.max(0, top);
-            }
-        }
-        frame.setAttribute('data-pos', pos);
-        frame.style.top = top + 'px';
-        if (pos === 'stuck') {
-            foot.style.width = width + 'px';
-            foot.style.left = left + 'px';
-            foot.style.bottom = '8px';
-        }
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            dismissed = true;
+            try { window.sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            hide();
+        });
     }
 
     var timer = null;
@@ -836,12 +764,16 @@ s.parentNode.insertBefore(hm, s);
         timer = window.setTimeout(function () { timer = null; sync(); }, 120);
     }
     if (window.MutationObserver) {
-        new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+        new MutationObserver(schedule).observe(document.documentElement, {
+            childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class']
+        });
     }
     window.addEventListener('resize', sync);
     window.setInterval(sync, 500);
+    sync();
 })();
 </script>
+
 
 
 </body>

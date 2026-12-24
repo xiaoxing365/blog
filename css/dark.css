@@ -494,4 +494,4 @@ html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn[aria-pressed="true"] 
     }
 }
 
-/* 弹窗广告包围提示（.ad-vignette-frame）自带白底与渐变边框，深浅色通用，无需单独覆盖 */
+/* 广告提示条（.ad-toast）自带白底，深浅色通用，无需单独覆盖 */
