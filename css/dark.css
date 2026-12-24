@@ -493,5 +493,3 @@ html[data-theme="dark"] .navbar-custom.is-fixed .theme-btn[aria-pressed="true"] 
         transition: none;
     }
 }
-
-/* 广告提示条（.ad-toast）自带白底，深浅色通用，无需单独覆盖 */
