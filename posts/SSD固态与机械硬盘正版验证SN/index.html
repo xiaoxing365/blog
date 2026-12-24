@@ -541,14 +541,16 @@ s.parentNode.insertBefore(hm, s);
     }
 
     function findAd() {
-        var els = document.querySelectorAll('body *');
+        // Adsterra Social Bar 是把容器直接 append 到 <html> 下（不是 <body> 里），
+        // 所以从整个文档找，不能只扫 body *
+        var els = document.querySelectorAll('html *');
         var vw = window.innerWidth || document.documentElement.clientWidth;
         var vh = window.innerHeight || document.documentElement.clientHeight;
         for (var i = 0; i < els.length; i++) {
             var el = els[i];
             if (el === toast || toast.contains(el)) continue;
             var tag = el.tagName;
-            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'HEAD') continue;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'HEAD' || tag === 'TITLE' || tag === 'BASE') continue;
             var r = el.getBoundingClientRect();
             if (r.width < 80 || r.height < 20) continue;
             if (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) continue;
@@ -568,9 +570,10 @@ s.parentNode.insertBefore(hm, s);
             toast.hidden = false;
             shown = true;
         }
-        // 始终把提示条排在 body 最后：广告若同为最高 z-index 且后插入，也不会盖住提示条
-        if (toast.parentNode !== document.body || toast.nextElementSibling) {
-            document.body.appendChild(toast);
+        // 始终把提示条排在 <html> 最后一个子元素：广告若同为最高 z-index 且后插入（Social Bar 就是挂在 <html> 下），
+        // 同 z-index 后出现者在上，这样提示条也不会被盖住
+        if (toast.parentNode !== document.documentElement || toast.nextElementSibling) {
+            document.documentElement.appendChild(toast);
         }
     }
 
