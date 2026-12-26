@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五子棋</title>
+<link rel="stylesheet" href="style.css">
+<!-- 访问校验：生产仅认自有域名；本地无凭据一律拒绝 -->
+<script src="guard.js"></script>
+</head>
+<body>
+<div id="app">
+  <header><b>五子棋</b></header>
+  <div class="stage"><canvas id="cv" width="520" height="520"></canvas></div>
+  <footer><span>点击落子（你执黑） · R 重开</span><span id="status"></span></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

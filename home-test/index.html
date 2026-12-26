@@ -130,7 +130,7 @@ s.parentNode.insertBefore(hm, s);
 					
 					<h1>首页布局测试</h1>
 					<span class="subheading">Coding Create Life.</span>
-					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;下午好</span>
+					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;晚安</span>
 				</div>
 				
             </div>
@@ -203,14 +203,16 @@ s.parentNode.insertBefore(hm, s);
                     <li><a href="/">主页</a></li>
                     
                     <li class="nav-dropdown">
-                        <a class="nav-dropdown-toggle" href="/game/" aria-haspopup="true" aria-expanded="false">小游戏</a>
+                        <a class="nav-dropdown-toggle nav-dropdown-toggle--nolink" href="#" role="button" aria-haspopup="true" aria-expanded="false">小游戏</a>
                         <ul class="nav-dropdown-menu">
                             
-                            <li><a href="/game/snake.html">贪吃蛇</a></li>
+                            <li><a href="/game/snake/">贪吃蛇</a></li>
                             
-                            <li><a href="/game/gomoku.html">五子棋</a></li>
+                            <li><a href="/game/gomoku/">五子棋</a></li>
                             
-                            <li><a href="/game/shooter.html">飞机大战</a></li>
+                            <li><a href="/game/shooter/">飞机大战</a></li>
+                            
+                            <li><a href="/game/catch-me/">抓住我</a></li>
                             
                         </ul>
                     </li>
@@ -234,7 +236,7 @@ s.parentNode.insertBefore(hm, s);
     }
 })();
 </script>
-<!-- 导航下拉（小游戏）：桌面悬停展开；触屏设备点击主项展开/收起，桌面点击主项仍进目录 -->
+<!-- 导航下拉（小游戏）：桌面悬停展开；无链接的主项（小游戏）点击展开/收起；触屏一律点击展开；有链接的主项桌面点击仍直达 -->
 <script>
 (function () {
     var dropdowns = document.querySelectorAll('.nav-dropdown');
@@ -255,7 +257,8 @@ s.parentNode.insertBefore(hm, s);
             var toggle = dd.querySelector('.nav-dropdown-toggle');
             if (!toggle) return;
             toggle.addEventListener('click', function (e) {
-                if (!isTouch) return;
+                var nolink = toggle.classList.contains('nav-dropdown-toggle--nolink');
+                if (!isTouch && !nolink) return;
                 e.preventDefault();
                 var willOpen = !dd.classList.contains('open');
                 closeAll(dd);

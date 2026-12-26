@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>抓住我</title>
+<!-- 小人素材：MScull《Simple animated character 16x16》，OpenGameArt.org，CC0 1.0 公共领域（无需署名） -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 访问校验：生产仅认自有域名；本地无凭据一律拒绝 -->
+<script src="guard.js"></script>
+<canvas id="cv"></canvas>
+<div id="title"><b>抓住我</b><small id="sub">可按 ESC 退出全屏</small></div>
+<div id="hold"></div>
+<input id="giveup" type="text" placeholder="认输口令" autocomplete="off" spellcheck="false" aria-label="认输口令输入框">
+<div id="menu">
+  <h1>抓住我</h1>
+  <p>人数与难度分开调 · 拖滑块或直接填数字</p>
+  <div class="panel">
+    <div class="row">
+      <label for="countNum">小人数</label>
+      <input id="countRange" type="range" min="1" max="30" step="1" value="1" aria-label="小人数滑块">
+      <input id="countNum" type="number" min="1" max="10000" step="1" value="1">
+    </div>
+    <div class="scale"><span>1</span><span>30</span></div>
+    <div class="row">
+      <label for="diffNum">难度</label>
+      <input id="diffRange" type="range" min="1" max="20" step="1" value="1" aria-label="难度滑块">
+      <input id="diffNum" type="number" min="1" max="10000" step="1" value="1">
+    </div>
+    <div class="scale"><span>1</span><span>20</span></div>
+    <button id="startBtn">确认开始</button>
+  </div>
+  <p class="hint">人数决定要击败几个 · 难度决定反击频率与事件密度（都可填 1~10000）</p>
+  <p class="hint">滑动出刀 · 长按 1.5s 出弓 · 点中小人 3 次</p>
+  <p class="hint">镭射炮：甩动或双击锁定持续灼烧 · 连中 3 秒击败 · 右键停用</p>
+  <p class="key">击败全部小人才算赢 · 游戏中按 R 重开</p>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

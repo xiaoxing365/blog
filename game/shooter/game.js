@@ -1,49 +1,3 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>飞机大战</title>
-<style>
-  :root{--bg:#101318;--panel:#0d111a;--line:#262c36;--ink:#e8ecf2;--dim:#7d8796}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%}
-  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:12px;user-select:none}
-  #app{width:100%;max-width:520px}
-  header{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:8px;font-size:13px}
-  header b{font-weight:600;letter-spacing:2px}
-  header a{color:var(--dim);text-decoration:none;font-size:12px}
-  header a:hover{color:var(--ink)}
-  .diff{display:flex;gap:14px}
-  .diff button{background:none;border:none;color:var(--dim);font:inherit;font-size:12px;
-    cursor:pointer;padding:4px 0;position:relative}
-  .diff button:hover{color:var(--ink)}
-  .diff button.on{color:#6fd3ff}
-  .diff button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
-    background:#6fd3ff;border-radius:2px}
-  .stage{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
-  canvas{display:block;width:100%;height:100%}
-  footer{display:flex;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--dim);min-height:16px}
-  #score{color:var(--ink);font-variant-numeric:tabular-nums}
-</style>
-</head>
-<body>
-<div id="app">
-  <header>
-    <b>飞机大战</b>
-    <div class="diff">
-      <button data-l="0">简单</button>
-      <button data-l="1" class="on">普通</button>
-      <button data-l="2">困难</button>
-      <button data-l="3">地狱</button>
-    </div>
-    <a href="index.html">← 目录</a>
-  </header>
-  <div class="stage"><canvas id="cv" width="520" height="520"></canvas></div>
-  <footer><span>方向键 / WASD / 鼠标移动 · 自动开火 · 漏机即输 · R 重开</span><span id="score"></span></footer>
-</div>
-<script>
 (() => {
   'use strict';
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -246,6 +200,3 @@
   }
   reset(); requestAnimationFrame(loop);
 })();
-</script>
-</body>
-</html>

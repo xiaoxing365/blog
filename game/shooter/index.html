@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞机大战</title>
+<link rel="stylesheet" href="style.css">
+<!-- 访问校验：生产仅认自有域名；本地无凭据一律拒绝 -->
+<script src="guard.js"></script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>飞机大战</b>
+    <div class="diff">
+      <button data-l="0">简单</button>
+      <button data-l="1" class="on">普通</button>
+      <button data-l="2">困难</button>
+      <button data-l="3">地狱</button>
+    </div>
+  </header>
+  <div class="stage"><canvas id="cv" width="520" height="520"></canvas></div>
+  <footer><span>方向键 / WASD / 鼠标移动 · 自动开火 · 漏机即输 · R 重开</span><span id="score"></span></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

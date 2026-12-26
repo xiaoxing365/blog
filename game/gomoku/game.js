@@ -1,33 +1,3 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五子棋</title>
-<style>
-  :root{--bg:#101318;--panel:#151920;--line:#262c36;--ink:#e8ecf2;--dim:#7d8796}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%}
-  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:12px;user-select:none}
-  #app{width:100%;max-width:520px}
-  header{display:flex;align-items:center;justify-content:space-between;height:30px;margin-bottom:10px;font-size:13px}
-  header b{font-weight:600;letter-spacing:2px}
-  header a{color:var(--dim);text-decoration:none;font-size:12px}
-  header a:hover{color:var(--ink)}
-  .stage{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
-  canvas{display:block;width:100%;height:100%;cursor:pointer}
-  footer{display:flex;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--dim);min-height:16px}
-  #status{color:var(--ink)}
-</style>
-</head>
-<body>
-<div id="app">
-  <header><b>五子棋</b><a href="index.html">← 目录</a></header>
-  <div class="stage"><canvas id="cv" width="520" height="520"></canvas></div>
-  <footer><span>点击落子（你执黑） · R 重开</span><span id="status"></span></footer>
-</div>
-<script>
 (() => {
   'use strict';
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -184,6 +154,3 @@
   }
   reset(); requestAnimationFrame(loop);
 })();
-</script>
-</body>
-</html>
