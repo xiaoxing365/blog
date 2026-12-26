@@ -57,6 +57,31 @@ html[data-theme="dark"] .navbar-custom.is-fixed {
     border-bottom-color: #2a2831;
 }
 
+/* 导航下拉卡片：深色底、浅字 */
+html[data-theme="dark"] .nav-dropdown-menu {
+    background: #1f1e24;
+    border-color: #2a2831;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .navbar-custom .nav .nav-dropdown-menu li a {
+    color: #cfccd6;
+}
+
+html[data-theme="dark"] .navbar-custom .nav .nav-dropdown-menu li a:hover,
+html[data-theme="dark"] .navbar-custom .nav .nav-dropdown-menu li a:focus {
+    color: rgb(240, 130, 170);
+    background: rgba(240, 130, 170, 0.1);
+}
+
+@media only screen and (max-width: 767px) {
+    html[data-theme="dark"] .nav-dropdown-menu {
+        background: rgba(255, 255, 255, 0.06);
+        border: none;
+        box-shadow: none;
+    }
+}
+
 html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand,
 html[data-theme="dark"] .navbar-custom.is-fixed .nav li a {
     color: #d5d3da;
@@ -82,24 +107,51 @@ html[data-theme="dark"] .intro-header.bing-loaded::before {
 /*------------------------------页脚------------------------------*/
 /* Bootstrap 的 .text-muted 是 #777，压在 #16151a 上偏暗 */
 html[data-theme="dark"] .text-muted {
-    color: #8d8a96;
+    color: #8b8894;
 }
 
-html[data-theme="dark"] footer .copyright a {
-    color: #7aa7d8;
+html[data-theme="dark"] footer {
+    border-top-color: rgba(255, 255, 255, 0.05);
+    background: linear-gradient(180deg, rgba(22, 21, 26, 0) 0%, #19181f 100%);
 }
 
-html[data-theme="dark"] footer .copyright a:hover,
-html[data-theme="dark"] footer .copyright a:focus {
+html[data-theme="dark"] .footer-mark {
+    opacity: 0.7;
+}
+
+html[data-theme="dark"] .footer-links a {
+    color: #a6a2af;
+}
+
+html[data-theme="dark"] .footer-links a:hover,
+html[data-theme="dark"] .footer-links a:focus {
     color: rgb(240, 130, 170);
 }
 
-html[data-theme="dark"] .beian-dot {
-    color: #44424e;
+html[data-theme="dark"] .footer-amp,
+html[data-theme="dark"] .footer-sep {
+    color: #4a4754;
 }
 
-html[data-theme="dark"] .beian-values .beian-sep {
-    color: #44424e;
+html[data-theme="dark"] .footer-hexo .fa-bolt {
+    color: #57b0ea;
+}
+
+html[data-theme="dark"] .beian-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #9a97a3;
+}
+
+html[data-theme="dark"] .beian-pill .fa-shield {
+    color: #7fa9d8;
+}
+
+html[data-theme="dark"] a.beian-pill:hover,
+html[data-theme="dark"] a.beian-pill:focus {
+    color: #f082aa;
+    background: rgba(240, 130, 170, 0.12);
+    border-color: rgba(240, 130, 170, 0.4);
 }
 
 /*--------------------------侧边栏组件--------------------------*/

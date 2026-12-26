@@ -382,10 +382,103 @@ a:focus, a.active {
     margin-top: 3px;
 }
 
+/*-----------------------nav dropdown-------------------------------*/
+/* 导航下拉（小游戏）：桌面悬停 / 键盘聚焦展开，白底小卡片；触屏在折叠菜单里点开 */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 112px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #eceaf1;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(90, 70, 110, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 20;
+}
+
+@media only screen and (min-width: 768px) {
+    .nav-dropdown:hover > .nav-dropdown-menu,
+    .nav-dropdown:focus-within > .nav-dropdown-menu,
+    .nav-dropdown.open > .nav-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+}
+
+.navbar-custom .nav .nav-dropdown-menu li a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    text-align: center;
+    color: #4b5260;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.navbar-custom .nav .nav-dropdown-menu li a:hover,
+.navbar-custom .nav .nav-dropdown-menu li a:focus {
+    color: rgb(230, 97, 140);
+    background: rgba(230, 97, 140, 0.08);
+}
+
+/* 手机端折叠菜单里改成静态列表，点主项展开/收起 */
+@media only screen and (max-width: 767px) {
+    .nav-dropdown-menu {
+        position: static;
+        display: none;
+        min-width: 0;
+        margin: 2px 10px 8px;
+        padding: 4px;
+        background: rgba(128, 128, 140, 0.07);
+        border: none;
+        border-radius: 8px;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: none;
+    }
+
+    .nav-dropdown.open > .nav-dropdown-menu {
+        display: block;
+    }
+
+    #huxblog_navbar .nav-dropdown-menu li a {
+        padding: 7px 12px;
+        font-size: 13px;
+        line-height: 1.6;
+        letter-spacing: 0.3px;
+        text-align: center;
+    }
+}
+
 /*-------------------------footer-----------------------------------*/
+/* 页脚整体：顶部细线 + 到底部渐淡的浅紫底，中间短线作为视觉落点；
+   版权、链接行、备案胶囊、徽章自上而下居中排列 */
 footer {
-    font-size: 20px;
-    padding: 50px 0 65px;
+    position: relative;
+    padding: 44px 0 58px;
+    font-size: 14px;
+    text-align: center;
+    border-top: 1px solid rgba(120, 100, 140, 0.08);
+    background: linear-gradient(180deg, rgba(248, 246, 251, 0) 0%, rgba(247, 244, 251, 0.9) 100%);
 }
 
 footer .list-inline {
@@ -393,24 +486,83 @@ footer .list-inline {
     padding: 0;
 }
 
+.footer-mark {
+    width: 44px;
+    height: 3px;
+    margin: 0 auto 16px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgb(230, 97, 140), #9b7fc4);
+    opacity: 0.85;
+}
+
 footer .copyright {
+    margin: 0 0 5px;
     font-size: 14px;
+    letter-spacing: 0.4px;
     text-align: center;
-    margin-bottom: 0;
 }
 
-footer .copyright a {
-    color: #337ab7;
+/* 链接行：Hexo & 站点名 · RSS · 站点地图 */
+.footer-links {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.2px;
 }
 
-/* 页脚 RSS 入口：图标用 RSS 惯例的橙色，文字跟随页脚灰 */
+.footer-links a {
+    color: #6b7280;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+    color: rgb(230, 97, 140);
+    border-bottom-color: currentColor;
+    text-decoration: none;
+}
+
+.footer-amp,
+.footer-sep {
+    color: #c9c5d2;
+}
+
+.footer-amp {
+    margin: 0 3px;
+}
+
+.footer-sep {
+    margin: 0 2px;
+}
+
+/* 各链接的小图标保留品牌色，文字仍跟随链接灰 */
 .footer-rss {
-    margin-left: 2px;
     white-space: nowrap;
 }
 
 .footer-rss .fa-rss {
     color: #ee802f;
+    margin-right: 2px;
+}
+
+.footer-sitemap {
+    white-space: nowrap;
+}
+
+.footer-hexo {
+    white-space: nowrap;
+}
+
+.footer-hexo .fa-bolt {
+    color: #0e83cd;
+    margin-right: 3px;
+}
+
+.footer-hexo a {
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
 /* 页脚徽章 / 第三方短链
@@ -477,79 +629,65 @@ footer .copyright a:focus {
 }
 
 /* 页脚备案（见 layout/_partial/beian.ejs）
-   共三行：前两行是 ICP / 公安 / 萌备这类备案号，第三行是社会主义核心价值观，
-   按红橙黄绿青蓝紫七色循环，词之间用 | 分隔。 */
+   每个备案号一个浅灰小胶囊：圆角底 + 盾牌图标，同 row 并排居中；
+   有链接的悬停变主题粉，深色模式在 dark.css 里单独配色。 */
 .beian {
-    margin-top: 16px;
+    margin-top: 14px;
     text-align: center;
     font-size: 12px;
-    line-height: 2;
-    color: #9aa0a6;
+    color: #8b9099;
 }
 
 .beian-row {
     margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
 }
 
-.beian-row a,
-.beian-row span {
-    color: #9aa0a6;
-    vertical-align: baseline;
-}
-
-.beian-row a {
+.beian-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 12px 3px 10px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.07);
+    border: 1px solid rgba(128, 128, 128, 0.13);
+    color: #7d838d;
+    line-height: 1.6;
+    white-space: nowrap;
     text-decoration: none;
-    border-bottom: 1px dotted transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.beian-row a:hover,
-.beian-row a:focus {
+.beian-pill .fa-shield {
+    font-size: 11px;
+    color: #5b8fd6;
+    opacity: 0.9;
+}
+
+a.beian-pill:hover,
+a.beian-pill:focus {
     color: rgb(230, 97, 140);
-    border-bottom-color: currentColor;
-}
-
-.beian-dot {
-    display: inline-block;
-    margin: 0 7px;
-    color: #d5d5d5;
-}
-
-/* 备案块拆成两段后各管各的间距：
-   .beian-meta 紧跟版权文字，.beian-values-wrap 跟在徽章下面，所以后者收一点 */
-.beian-values-wrap {
-    margin-top: 14px;
-}
-
-.beian-values {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.beian-values .beian-sep {
-    margin: 0 4px;
-    color: #dedede;
+    background: rgba(230, 97, 140, 0.07);
+    border-color: rgba(230, 97, 140, 0.35);
+    text-decoration: none;
 }
 
 @media only screen and (max-width: 767px) {
     .beian {
         font-size: 11px;
         margin-top: 10px;
-        line-height: 1.8;
     }
 
-    .beian-dot {
-        margin: 0 4px;
+    .beian-row {
+        gap: 6px;
     }
 
-    .beian-values {
-        font-size: 11.5px;
-        letter-spacing: 0;
-    }
-
-    .beian-values .beian-sep {
-        margin: 0 2px;
+    .beian-pill {
+        padding: 2px 10px 2px 8px;
     }
 }
 

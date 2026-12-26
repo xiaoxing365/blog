@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小游戏目录</title>
+<style>
+  :root{--ink:#2b303a;--dim:#798394;--line:#e2e6ec;--accent:#3aa6e8}
+  @media(prefers-color-scheme:dark){
+    :root{--ink:#e8ecf2;--dim:#8b95a5;--line:#2b313c;--accent:#6fd3ff}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;padding:4px 0 8px;user-select:none}
+  #app{width:100%;max-width:520px}
+  header{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:8px}
+  header b{font-size:13px;font-weight:600;letter-spacing:2px;color:var(--ink)}
+  .tabs{display:flex;gap:22px}
+  .tabs button{
+    background:none;border:none;color:var(--dim);font-family:inherit;font-size:13px;
+    cursor:pointer;padding:5px 0;position:relative;transition:color .15s
+  }
+  .tabs button:hover{color:var(--ink)}
+  .tabs button.on{color:var(--ink)}
+  .tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+    background:var(--accent);border-radius:2px}
+  #home-link{color:var(--dim);text-decoration:none;font-size:11px;white-space:nowrap}
+  #home-link:hover{color:var(--ink)}
+  iframe{display:block;width:100%;aspect-ratio:520/645;border:1px solid var(--line);border-radius:8px;background:#101318}
+  #game-ad{width:100%;max-width:520px;margin:14px auto 0}
+  #game-ad[hidden]{display:none}
+  #game-ad hr{border:0;border-top:1px solid var(--line);margin:0 0 10px}
+  #game-ad .ad-label{margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>小游戏</b>
+    <div class="tabs">
+      <button data-p="snake.html" class="on">贪吃蛇</button>
+      <button data-p="gomoku.html">五子棋</button>
+      <button data-p="shooter.html">飞机大战</button>
+    </div>
+    <a id="home-link" href="/">首页 ↗</a>
+  </header>
+  <iframe id="frame" src="snake.html" title="贪吃蛇"></iframe>
+  <!-- 游戏下面：Adsterra native banner -->
+  <div id="game-ad"></div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('game-ad');
+    box.innerHTML = '<hr><p class="ad-label">下面为广告</p>' +
+      '<div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>';
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = 'https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14';
+    box.appendChild(s);
+  })();
+</script>
+<script>
+  const frame = document.getElementById('frame');
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b===btn));
+      frame.src = btn.dataset.p;
+      frame.title = btn.textContent;
+    };
+  });
+</script>
+</body>
+</html>

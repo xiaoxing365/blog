@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>首页布局测试 | 小兴365的自留地</title>
+<meta name="description" content="小兴365的自留地，一个 MC 爱好者记录写代码与踩坑的地方。目前主要写物联网、MySQL、Linux 与网络基础，也有 Python 和系统优化、常用软件的使用经验。内容多是踩坑之后回头整理的，遇到问题就记一笔，能帮到同样卡住的人就值了。">
+
+<meta name="robots" content="noindex,follow">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="首页布局测试 | 小兴365的自留地">
+<meta property="og:description" content="小兴365的自留地，一个 MC 爱好者记录写代码与踩坑的地方。目前主要写物联网、MySQL、Linux 与网络基础，也有 Python 和系统优化、常用软件的使用经验。内容多是踩坑之后回头整理的，遇到问题就记一笔，能帮到同样卡住的人就值了。">
+<meta property="og:url" content="https://xiaoxing365.com/home-test/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="首页布局测试 | 小兴365的自留地">
+<meta name="twitter:description" content="小兴365的自留地，一个 MC 爱好者记录写代码与踩坑的地方。目前主要写物联网、MySQL、Linux 与网络基础，也有 Python 和系统优化、常用软件的使用经验。内容多是踩坑之后回头整理的，遇到问题就记一笔，能帮到同样卡住的人就值了。">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+
+<!-- Custom CSS -->
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="site-heading">
+					
+					<h1>首页布局测试</h1>
+					<span class="subheading">Coding Create Life.</span>
+					<span class="greeting-hour">&nbsp;&nbsp;&nbsp;下午好</span>
+				</div>
+				
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li class="nav-dropdown">
+                        <a class="nav-dropdown-toggle" href="/game/" aria-haspopup="true" aria-expanded="false">小游戏</a>
+                        <ul class="nav-dropdown-menu">
+                            
+                            <li><a href="/game/snake.html">贪吃蛇</a></li>
+                            
+                            <li><a href="/game/gomoku.html">五子棋</a></li>
+                            
+                            <li><a href="/game/shooter.html">飞机大战</a></li>
+                            
+                        </ul>
+                    </li>
+                    
+                    <li><a href="/friends/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+<!-- 导航下拉（小游戏）：桌面悬停展开；触屏设备点击主项展开/收起，桌面点击主项仍进目录 -->
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (!dropdowns.length) return;
+    var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+    function closeAll(except) {
+        for (var i = 0; i < dropdowns.length; i++) {
+            if (dropdowns[i] === except) continue;
+            dropdowns[i].classList.remove('open');
+            var t = dropdowns[i].querySelector('.nav-dropdown-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        (function (dd) {
+            var toggle = dd.querySelector('.nav-dropdown-toggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', function (e) {
+                if (!isTouch) return;
+                e.preventDefault();
+                var willOpen = !dd.classList.contains('open');
+                closeAll(dd);
+                dd.classList.toggle('open', willOpen);
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        })(dropdowns[i]);
+    }
+
+    document.addEventListener('click', function (e) {
+        var node = e.target;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains('nav-dropdown')) return;
+            node = node.parentNode;
+        }
+        closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) closeAll(null);
+    });
+})();
+</script>
+
+
+<!-- Content -->
+
+<main id="main-content">
+<style>
+/* 测试页：文章列表左侧的个人卡片（参考 dogfight360.com 的左栏样式） */
+.author-rail {
+    padding-top: 6px;
+}
+.author-card {
+    text-align: center;
+    padding: 14px 10px 16px;
+    background: #fff;
+    border: 1px solid #f0f0f3;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(90, 70, 110, 0.05);
+}
+html[data-theme="dark"] .author-card {
+    background: #1f1e24;
+    border-color: #2a2831;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+/* 桌面端：初始顶部贴头图底边；往下滑时粘住并垂直居中在屏幕里。
+   水平中轴线 = 浏览器左边缘到文章列左边界的正中 */
+@media (min-width: 992px) {
+    .author-rail {
+        position: sticky;
+        top: var(--about-sticky-top, 80px);
+        margin-top: -20px; /* 抵消头图底部 20px 外边距，让卡片顶贴头图底边 */
+        padding-top: 0;
+        z-index: 10;
+    }
+    .author-card {
+        width: 210px;
+        /* 目标中轴线 = (浏览器左边缘 0 + 文章卡左边界) / 2；随视口左边距变化，用 100vw 算偏移 */
+        transform: translateX(calc(277.5px - 25vw));
+    }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .author-card {
+        width: 175px;
+        transform: translateX(calc(228.33px - 25vw));
+    }
+}
+/* 大屏：左卡片 + 文章列表 + 右栏整体在页面水平居中（右移两边留白差的四分之一） */
+@media (min-width: 1200px) {
+    .container > .row {
+        transform: translateX(calc((100vw - 1170px) / 8));
+    }
+}
+.author-avatar {
+    display: block;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.author-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+.author-bio {
+    max-width: 160px;
+    margin: 0 auto 10px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #8b8f98;
+}
+.author-card .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 10px 0 6px;
+}
+.author-card .social-links li {
+    padding: 0;
+}
+.author-card .social-links .fa-stack {
+    font-size: 14px;
+}
+.author-more {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8b8f98;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.35);
+    padding-bottom: 1px;
+}
+.author-more:hover {
+    color: rgb(230, 97, 140);
+    border-color: currentColor;
+    text-decoration: none;
+}
+/* 左栏关于：读取关于页正文，按窄栏重新排版（每节 2-3 行） */
+.author-card .author-about {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(128, 128, 128, 0.3);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.author-card .author-about #about-page {
+    max-width: 100%;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #5b606b;
+}
+.author-card .author-about #about-page p {
+    margin: 0 0 10px;
+}
+.author-card .author-about #about-page p:last-child {
+    margin-bottom: 0;
+}
+.author-card .author-about #about-page h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3f4450;
+    margin: 14px 0 4px;
+    padding: 0;
+    border: none;
+}
+.author-card .author-about #about-page h3:first-child {
+    margin-top: 0;
+}
+.author-card .author-about #about-page a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.4);
+}
+.author-card .author-about #about-page a:hover {
+    color: rgb(230, 97, 140);
+    border-bottom-color: currentColor;
+}
+html[data-theme="dark"] .author-card .author-about #about-page {
+    color: #a9a5b3;
+}
+html[data-theme="dark"] .author-card .author-about #about-page h3 {
+    color: #d6d3dd;
+}
+html[data-theme="dark"] .author-name {
+    color: #d6d3dd;
+}
+html[data-theme="dark"] .author-bio,
+html[data-theme="dark"] .author-more {
+    color: #8f8b99;
+}
+html[data-theme="dark"] .author-avatar {
+    background: #33313b;
+}
+@media (max-width: 991px) {
+    .author-card {
+        position: static;
+        padding: 14px 12px 18px;
+    }
+    .author-avatar {
+        width: 72px;
+        height: 72px;
+    }
+    .author-card .author-about #about-page {
+        font-size: 14px;
+    }
+}
+</style>
+
+<div class="container">
+    <div class="row">
+        <!-- 测试：左侧个人卡片 -->
+        <aside class="col-lg-2 col-md-2 col-sm-12 col-xs-12 author-rail" aria-label="关于作者">
+            
+<div class="author-card">
+    <img class="author-avatar" src="/assets/image/cat.jpeg" alt="小兴365" width="92" height="92">
+    <div class="author-name">小兴365</div>
+    
+    
+
+<ul class="social-links list-inline text-center">
+    
+    
+    <li>
+        <a href="https://github.com/xiaoxing365" target="_blank" rel="noopener nofollow me" aria-label="GitHub" title="GitHub" referrerpolicy="no-referrer-when-downgrade">
+            <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                
+                <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                
+            </span>
+        </a>
+    </li>
+    
+    
+    <li>
+        <a href="https://space.bilibili.com/2024358517" target="_blank" rel="noopener nofollow me" aria-label="Bilibili" title="Bilibili" referrerpolicy="no-referrer-when-downgrade">
+            <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                
+                <svg class="social-svg" viewBox="0 0 24 24" role="img" aria-hidden="true">
+                    <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z" fill="currentColor"></path>
+                </svg>
+                
+            </span>
+        </a>
+    </li>
+    
+    
+    <li>
+        <a href="https://gitee.com/xiaoxing365" target="_blank" rel="noopener nofollow me" aria-label="Gitee" title="Gitee" referrerpolicy="no-referrer-when-downgrade">
+            <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                
+                <svg class="social-svg" viewBox="2.84 2.87 18.92 18.92" role="img" aria-hidden="true">
+                    <path d="M18.074 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z" fill="currentColor"></path>
+                </svg>
+                
+            </span>
+        </a>
+    </li>
+    
+    
+    <li>
+        <a href="https://x.com/xiaoxing365" target="_blank" rel="noopener nofollow me" aria-label="X" title="X" referrerpolicy="no-referrer-when-downgrade">
+            <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                
+                <svg class="social-svg" viewBox="26.8 48 460.2 416" role="img" aria-hidden="true">
+                    <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" fill="currentColor"></path>
+                </svg>
+                
+            </span>
+        </a>
+    </li>
+    
+    
+    <li>
+        <a href="mailto:mcxiaoxing365@163.com" target="_blank" rel="noopener nofollow noreferrer me" aria-label="Email" title="Email">
+            <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                
+                <i class="fa fa-envelope fa-stack-1x fa-inverse"></i>
+                
+            </span>
+        </a>
+    </li>
+    
+</ul>
+
+
+    
+    
+    <div class="author-about">
+        <div id="about-page">
+
+<h3 id="关于这个网站"><a href="#关于这个网站" class="headerlink" title="关于这个网站"></a>关于这个网站</h3><p>写建站踩坑、折腾笔记和日常琐事，顺手做的小工具放在 <a href="https://xiaoxing365.top/">xiaoxing365.top</a>。</p>
+<h3 id="关于我"><a href="#关于我" class="headerlink" title="关于我"></a>关于我</h3><p>一个普通的MC玩家兼爱好者，从MC喜欢上了开发，由此成为一名技术爱好者</p>
+<h3 id="隐私与广告"><a href="#隐私与广告" class="headerlink" title="隐私与广告"></a>隐私与广告</h3><p>见<a href="/privacy/">隐私政策</a>。</p>
+</div>
+
+<style>
+#about-page {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 0 auto;
+}
+#about-page p {
+  margin: 0 0 18px;
+}
+#about-page a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+#about-page a:hover {
+  border-bottom-color: currentColor;
+}
+#about-page h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 32px 0 10px;
+  padding: 0;
+  border: none;
+}
+#about-page h3:first-child {
+  margin-top: 0;
+}
+#about-page p:last-child {
+  margin-bottom: 0;
+}
+#about-page code {
+  display: block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 6px;
+  padding: 12px 14px;
+  word-break: break-all;
+}
+@media (max-width: 480px) {
+  #about-page { font-size: 14px; }
+  #about-page h3 { margin-top: 26px; }
+  #about-page code { font-size: 12.5px; }
+}
+/* 深色：跟着导航栏的配色开关走（html[data-theme]），不再只看系统设置 */
+html[data-theme="dark"] #about-page h3 { color: #9aa0b0; }
+html[data-theme="dark"] #about-page code {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+</style>
+    </div>
+    
+</div>
+
+        </aside>
+
+        <!-- Post Container -->
+        <div class="
+                col-lg-7 col-md-7
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/%E8%BF%BD%E6%96%B0%E6%85%A2%E4%BA%86%EF%BC%8C%E5%B0%B1%E5%86%99%E7%82%B9%E7%94%9F%E6%B4%BB/">追新慢了，就写点生活</a>
+                        <span class="post-meta">2026-12-24 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/%E8%BF%BD%E6%96%B0%E6%85%A2%E4%BA%86%EF%BC%8C%E5%B0%B1%E5%86%99%E7%82%B9%E7%94%9F%E6%B4%BB/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">最近，我的学习进度感觉赶不上我的文章速度了，就想着，既然笔记跟不上了，就写点生活随笔吧！
+这样子的也就是分享一下生活，文章篇幅肯定是较短，不会像那些学习笔记一样动不动就长篇大论的，而且我还是希望能给大家带来一些快乐与正能量！
+最近bi...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AAC%E8%AF%AD%E8%A8%80Windows%E7%AA%97%E5%8F%A3%E7%A8%8B%E5%BA%8F/">我的第一个C语言Windows窗口程序</a>
+                        <span class="post-meta">2026-12-21 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AAC%E8%AF%AD%E8%A8%80Windows%E7%AA%97%E5%8F%A3%E7%A8%8B%E5%BA%8F/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">
+本文使用的是VisualStudio 2026，使用C++，Win32 API编写。
+
+相信大家刚开始学C&#x2F;C++时，都是为了写自己的第一个程序或者学习单片机，而我也是这样。当然，我在编写自己的程序上的愿望比写编程的更大。...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/Visual-Studio/">Visual Studio</a>
+                            
+                            <a class="tag" href="/tags/VS-Code/">VS Code</a>
+                            
+                            <a class="tag" href="/tags/%E7%BC%96%E7%A8%8B/">编程</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/">在Netlify和Supabase中部署Umami</a>
+                        <span class="post-meta">2026-12-05 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">Umami 官方免费版只能添加一个站点，而我同时运营着主站和工具站。为了零成本解决多站点统计需求，最终采用了 Netlify（前端&#x2F;服务端托管）+ Supabase（免费 PostgreSQL 数据库） 的自建方案。
+本文将...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E8%BF%90%E7%BB%B4/">运维</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">VS为何总要加 _CRT_SECURE_NO_WARNINGS？</a>
+                        <span class="post-meta">2026-12-01 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">初学 C&#x2F;C++ 的同学在刚上手 Visual Studio（简称 VS）时，几乎都踩过同一个坑：明明照着教材敲的 scanf 或 strcpy，一编译却直接报错 C4996，控制台提示你必须定义 _CRT_SECURE_N...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/">系统</a>
+                            
+                            <a class="tag" href="/tags/Windows/">Windows</a>
+                            
+                            <a class="tag" href="/tags/Visual-Studio/">Visual Studio</a>
+                            
+                            <a class="tag" href="/tags/VS-Code/">VS Code</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/">SSD固态与机械硬盘正版验证SN</a>
+                        <span class="post-meta">2026-08-31 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">买回来的盘想验一下真假，各家的官方查询入口都整理在下面。第三列是各个品牌自己的讲究，七彩虹那种要 Check Number 的，图和说明放在表后面。
+随时更新，目前还不全。
+
+
+
+品牌
+验证链接
+须知
+
+
+
+三星（samsung）
+h...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%A1%AC%E4%BB%B6/">硬件</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/">Mem Reduct没有托盘图标</a>
+                        <span class="post-meta">2026-08-29 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">我电脑内存不大，平时习惯用 Mem Reduct 驻留后台监控内存。前段时间它的系统托盘图标突然消失了——进程明明在跑，重装软件也无济于事。
+最终在 GitHub 上一个开源防火墙项目的 Issue #1695 中找到了根治方法：问题...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%B3%BB%E7%BB%9F/">系统</a>
+                            
+                            <a class="tag" href="/tags/Windows/">Windows</a>
+                            
+                            <a class="tag" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">物联网平台部署与故障速查</a>
+                        <span class="post-meta">2025-04-29 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">物联网平台部署看似只是”装软件、填参数”，实际牵扯本机 IP、数据库账号、IIS 站点、云端域名与端口等多处配置，任何一处填错都会表现为登录失败或数据不通。部署步骤、排障路径、基础术语都整理成了能直接对照的表，实训课上或者蹲在机房里都...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网</a>
+                            
+                            <a class="tag" href="/tags/%E8%BF%90%E7%BB%B4/">运维</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%85%8D%E7%BD%AE%E9%80%9F%E6%9F%A5/">设备接入与寄存器配置速查</a>
+                        <span class="post-meta">2025-04-20 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%85%8D%E7%BD%AE%E9%80%9F%E6%9F%A5/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">物联网设备接入网关时最常查的是寄存器起始地址、功能码、数据长度和采样公式，其次是 IP 与端口。下面几张表按现场顺序排：先认设备，再看接线和参数，接着是寄存器，最后落到具体配置值。同类设备横向并在一张表里，站在机柜前也能直接对照。
+平...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网</a>
+                            
+                            <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/">NB-IoT模组AT指令联网实战</a>
+                        <span class="post-meta">2025-04-15 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">智能水表、电表、烟感这些设备往往分布在地下室、管道井等信号不好的地方，还要靠电池工作好几年。NB-IoT（窄带物联网）正是为这类场景设计的：覆盖深、功耗低、连接多。主控芯片要让模组干活，靠的是一种非常古老却依然通用的语言——AT 指令...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网</a>
+                            
+                            <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="post-preview">
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">CC2530串口通信与寄存器速查</a>
+                        <span class="post-meta">2025-04-07 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <a href="/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/">
+                            <div class="post-content">
+								
+                                <p class="post-excerpt">设备采集到温湿度、按键状态之后，怎么把数据送到电脑上查看？最常用、也最容易上手的方式就是串口。一根 USB 转 TTL 线，加上几行初始化代码，就能让开发板和电脑”对话”。这一章先把串口通信的原理和配置讲清楚，再把开发中经常要查的寄存...</p>
+                            </div>
+                        </a>
+
+                        <div class="tags">
+                            
+                            <a class="tag" href="/tags/CC2530/">CC2530</a>
+                            
+                            <a class="tag" href="/tags/%E7%A1%AC%E4%BB%B6/">硬件</a>
+                            
+                            <a class="tag" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <p style="text-align:center;color:#999;font-size:12px;margin-top:20px;">测试页只展示前 10 篇文章，分页未放</p>
+
+        </div>
+
+        <!-- Sidebar -->
+        <!-- Sidebar container-->
+<aside class="col-lg-3 col-lg-offset-0 col-md-3 col-md-offset-0 col-sm-12 col-xs-12 sidebar-container" aria-label="侧边栏">
+    <div class="bs-docs-sidebar">
+
+        <!-- 上半部分：可滚动区（桌面端单独滚，不带着底下的赞赏码一起走） -->
+        <div class="sidebar-scroll">
+
+        <!-- categoryWidget -->
+        <div class="categoryWidget">
+            <h3 style="text-align: center;">分类</h3>
+            <div id="accordion">
+                <!-- 分组 -->
+                
+
+                
+                
+                <a class="category" data-category="开发笔记与站点"
+                   href="/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/">
+                    <span><i class="fa fa-angle-double-right"></i></span>
+                    <h4>开发笔记与站点 (30)</h4>
+                </a>
+                
+                
+                <a class="category" data-category="生活琐事"
+                   href="/categories/%E7%94%9F%E6%B4%BB%E7%90%90%E4%BA%8B/">
+                    <span><i class="fa fa-angle-double-right"></i></span>
+                    <h4>生活琐事 (1)</h4>
+                </a>
+                
+                
+            </div>
+
+        </div>
+
+        <!-- archiveWidget -->
+        <div class="archiveWidget">
+            <h3 style="text-align: center;">归档</h3>
+
+            <div id="archive">
+                
+
+                
+                <div class="panel">
+                    <div class="archive">
+                        
+                        <span class="arch-toggle" role="button" tabindex="0"
+                              data-target="#2024archive"
+                              aria-expanded="false" aria-controls="2024archive"
+                              title="展开 / 收起 2024 年">
+                            <i class="fa fa-angle-double-right"></i>
+                        </span>
+                        <a class="archiveName" data-archive="2024archive"
+                           href="/archives/2024/">
+                            <h4>2024 (9)</h4>
+                        </a>
+                    </div>
+                    <div class="collapse" id="2024archive">
+                        <ul>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2024-11archive"
+                                      aria-expanded="false" aria-controls="2024-11archive"
+                                      title="展开 / 收起 十一月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2024archive"
+                                   data-archive="202411archive"
+                                   href="/archives/2024/11/">
+                                    <h4>十一月
+                                        (5)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2024-11archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/Ubuntu%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4%E9%85%8D%E7%BD%AE/"
+                                               title="Ubuntu安装与日常运维配置">Ubuntu安装与日常运维配置</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Linux%E6%96%87%E6%9C%AC%E5%A4%84%E7%90%86%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/"
+                                               title="Linux文本处理与系统管理">Linux文本处理与系统管理</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/"
+                                               title="Linux文件系统与权限">Linux文件系统与权限</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/"
+                                               title="Linux常用命令速查">Linux常用命令速查</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Linux%E5%85%A5%E9%97%A8%E4%B8%8EWindows%E5%8C%BA%E5%88%AB/"
+                                               title="Linux入门与Windows区别">Linux入门与Windows区别</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2024-12archive"
+                                      aria-expanded="false" aria-controls="2024-12archive"
+                                      title="展开 / 收起 十二月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2024archive"
+                                   data-archive="202412archive"
+                                   href="/archives/2024/12/">
+                                    <h4>十二月
+                                        (4)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2024-12archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/Python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E4%B8%8E%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6/"
+                                               title="Python基础语法与流程控制">Python基础语法与流程控制</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/TCP-IP%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/"
+                                               title="TCP/IP协议与网络安全">TCP/IP协议与网络安全</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/IP%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86CIDR/"
+                                               title="IP地址与子网划分CIDR">IP地址与子网划分CIDR</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Windows%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/"
+                                               title="Windows网络命令与远程连接">Windows网络命令与远程连接</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="panel">
+                    <div class="archive">
+                        
+                        <span class="arch-toggle" role="button" tabindex="0"
+                              data-target="#2025archive"
+                              aria-expanded="false" aria-controls="2025archive"
+                              title="展开 / 收起 2025 年">
+                            <i class="fa fa-angle-double-right"></i>
+                        </span>
+                        <a class="archiveName" data-archive="2025archive"
+                           href="/archives/2025/">
+                            <h4>2025 (17)</h4>
+                        </a>
+                    </div>
+                    <div class="collapse" id="2025archive">
+                        <ul>
+                            
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2025-1archive"
+                                      aria-expanded="false" aria-controls="2025-1archive"
+                                      title="展开 / 收起 一月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2025archive"
+                                   data-archive="202501archive"
+                                   href="/archives/2025/01/">
+                                    <h4>一月
+                                        (4)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2025-1archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/"
+                                               title="MySQL查询进阶">MySQL查询进阶</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/MySQL%E5%AE%89%E8%A3%85%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96/"
+                                               title="MySQL安装与初始化">MySQL安装与初始化</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E9%80%9F%E6%9F%A5%E4%B8%8EPython%20re%E6%A8%A1%E5%9D%97/"
+                                               title="正则表达式速查与Python re模块">正则表达式速查与Python re模块</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/"
+                                               title="Python进阶与数据可视化">Python进阶与数据可视化</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2025-2archive"
+                                      aria-expanded="false" aria-controls="2025-2archive"
+                                      title="展开 / 收起 二月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2025archive"
+                                   data-archive="202502archive"
+                                   href="/archives/2025/02/">
+                                    <h4>二月
+                                        (4)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2025-2archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/"
+                                               title="Hadoop高可用集群搭建">Hadoop高可用集群搭建</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/"
+                                               title="Hadoop与MySQL与Hive三节点搭建">Hadoop与MySQL与Hive三节点搭建</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/"
+                                               title="MySQL权限备份与性能诊断">MySQL权限备份与性能诊断</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/"
+                                               title="MySQL函数与视图">MySQL函数与视图</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2025-3archive"
+                                      aria-expanded="false" aria-controls="2025-3archive"
+                                      title="展开 / 收起 三月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2025archive"
+                                   data-archive="202503archive"
+                                   href="/archives/2025/03/">
+                                    <h4>三月
+                                        (4)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2025-3archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/"
+                                               title="CC2530中断系统与外部中断">CC2530中断系统与外部中断</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/"
+                                               title="CC2530灯光与按键GPIO实战">CC2530灯光与按键GPIO实战</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/"
+                                               title="CC2530开发入门与IAR工程搭建">CC2530开发入门与IAR工程搭建</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E8%8A%AF%E7%89%87%E4%B8%8EGPIO%E5%9F%BA%E7%A1%80/"
+                                               title="CC2530芯片与GPIO基础">CC2530芯片与GPIO基础</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2025-4archive"
+                                      aria-expanded="false" aria-controls="2025-4archive"
+                                      title="展开 / 收起 四月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2025archive"
+                                   data-archive="202504archive"
+                                   href="/archives/2025/04/">
+                                    <h4>四月
+                                        (5)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2025-4archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/"
+                                               title="物联网平台部署与故障速查">物联网平台部署与故障速查</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%85%8D%E7%BD%AE%E9%80%9F%E6%9F%A5/"
+                                               title="设备接入与寄存器配置速查">设备接入与寄存器配置速查</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/"
+                                               title="NB-IoT模组AT指令联网实战">NB-IoT模组AT指令联网实战</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8%E9%80%9F%E6%9F%A5/"
+                                               title="CC2530串口通信与寄存器速查">CC2530串口通信与寄存器速查</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/CC2530%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%99%A8%E4%B8%AD%E6%96%AD/"
+                                               title="CC2530定时器与定时器中断">CC2530定时器与定时器中断</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="panel">
+                    <div class="archive">
+                        
+                        <span class="arch-toggle" role="button" tabindex="0"
+                              data-target="#2026archive"
+                              aria-expanded="false" aria-controls="2026archive"
+                              title="展开 / 收起 2026 年">
+                            <i class="fa fa-angle-double-right"></i>
+                        </span>
+                        <a class="archiveName" data-archive="2026archive"
+                           href="/archives/2026/">
+                            <h4>2026 (6)</h4>
+                        </a>
+                    </div>
+                    <div class="collapse" id="2026archive">
+                        <ul>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2026-8archive"
+                                      aria-expanded="false" aria-controls="2026-8archive"
+                                      title="展开 / 收起 八月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2026archive"
+                                   data-archive="202608archive"
+                                   href="/archives/2026/08/">
+                                    <h4>八月
+                                        (2)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2026-8archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/"
+                                               title="SSD固态与机械硬盘正版验证SN">SSD固态与机械硬盘正版验证SN</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/"
+                                               title="Mem Reduct没有托盘图标">Mem Reduct没有托盘图标</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <li class="arch-month">
+                                <span class="arch-toggle" role="button" tabindex="0"
+                                      data-target="#2026-12archive"
+                                      aria-expanded="false" aria-controls="2026-12archive"
+                                      title="展开 / 收起 十二月 的文章">
+                                    <i class="fa fa-angle-right"></i>
+                                </span>
+                                <a class="archiveName" data-parchive="2026archive"
+                                   data-archive="202612archive"
+                                   href="/archives/2026/12/">
+                                    <h4>十二月
+                                        (4)</h4>
+                                </a>
+                                <div class="collapse arch-posts" id="2026-12archive">
+                                    <ul>
+                                        
+                                        <li>
+                                            <a href="/posts/%E8%BF%BD%E6%96%B0%E6%85%A2%E4%BA%86%EF%BC%8C%E5%B0%B1%E5%86%99%E7%82%B9%E7%94%9F%E6%B4%BB/"
+                                               title="追新慢了，就写点生活">追新慢了，就写点生活</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AAC%E8%AF%AD%E8%A8%80Windows%E7%AA%97%E5%8F%A3%E7%A8%8B%E5%BA%8F/"
+                                               title="我的第一个C语言Windows窗口程序">我的第一个C语言Windows窗口程序</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/%E5%9C%A8Netlify%E5%92%8CSupabase%E4%B8%AD%E9%83%A8%E7%BD%B2Umami/"
+                                               title="在Netlify和Supabase中部署Umami">在Netlify和Supabase中部署Umami</a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="/posts/VS%E4%B8%BA%E4%BD%95%E6%80%BB%E8%A6%81%E5%8A%A0%20_CRT_SECURE_NO_WARNINGS/"
+                                               title="VS为何总要加 _CRT_SECURE_NO_WARNINGS？">VS为何总要加 _CRT_SECURE_NO_WARNINGS？</a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <!-- tagWidget -->
+        <div class="tagWidget"
+             style="margin-top: 55px;">
+            <h3 style="text-align: center;">标签</h3>
+            <div class="tag">
+
+                
+                
+
+                <a data-tag="CC2530"
+                   href="/tags/CC2530/">CC2530 (6)</a>
+                
+
+                <a data-tag="Hadoop"
+                   href="/tags/Hadoop/">Hadoop (2)</a>
+                
+
+                <a data-tag="Linux"
+                   href="/tags/Linux/">Linux (5)</a>
+                
+
+                <a data-tag="MySQL"
+                   href="/tags/MySQL/">MySQL (4)</a>
+                
+
+                <a data-tag="Python"
+                   href="/tags/Python/">Python (3)</a>
+                
+
+                <a data-tag="VS Code"
+                   href="/tags/VS-Code/">VS Code (2)</a>
+                
+
+                <a data-tag="Visual Studio"
+                   href="/tags/Visual-Studio/">Visual Studio (2)</a>
+                
+
+                <a data-tag="Windows"
+                   href="/tags/Windows/">Windows (3)</a>
+                
+
+                <a data-tag="工具"
+                   href="/tags/%E5%B7%A5%E5%85%B7/">工具 (1)</a>
+                
+
+                <a data-tag="物联网"
+                   href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网 (9)</a>
+                
+
+                <a data-tag="硬件"
+                   href="/tags/%E7%A1%AC%E4%BB%B6/">硬件 (7)</a>
+                
+
+                <a data-tag="系统"
+                   href="/tags/%E7%B3%BB%E7%BB%9F/">系统 (6)</a>
+                
+
+                <a data-tag="编程"
+                   href="/tags/%E7%BC%96%E7%A8%8B/">编程 (2)</a>
+                
+
+                <a data-tag="网络"
+                   href="/tags/%E7%BD%91%E7%BB%9C/">网络 (2)</a>
+                
+
+                <a data-tag="运维"
+                   href="/tags/%E8%BF%90%E7%BB%B4/">运维 (3)</a>
+                
+            </div>
+
+        </div>
+        </div><!-- /.sidebar-scroll -->
+
+        <!-- rewardWidget：赞赏码，钉在侧边栏最下面，不跟着 Tags 滚 -->
+        
+
+<div class="rewardWidget">
+    
+    <h3 style="text-align: center;">赏口饭吃</h3>
+    
+    <div class="reward-box">
+        
+        <img src="/assets/image/shang.webp" alt="小兴的赞赏码" loading="lazy" decoding="async">
+        
+    </div>
+</div>
+
+
+    </div>
+</aside>
+    </div>
+</div>
+
+<!-- 左栏：算粘住时的 top，让卡片滚动时垂直居中；卡片高度可能随字体/宽度变化，resize 时重算 -->
+<script>
+(function () {
+    function syncAboutRail() {
+        var card = document.querySelector('.author-card');
+        if (!card) return;
+        var h = card.offsetHeight || 0;
+        var top = Math.max(8, Math.round((window.innerHeight - h) / 2));
+        document.documentElement.style.setProperty('--about-sticky-top', top + 'px');
+    }
+    window.addEventListener('resize', syncAboutRail);
+    window.addEventListener('load', syncAboutRail);
+    syncAboutRail();
+})();
+</script>
+
+</main>
+
+
+<!-- Footer -->
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-mark" aria-hidden="true"></div>
+
+        <p class="copyright text-muted">
+            Copyright &copy; 小兴365 2026
+        </p>
+
+        <p class="footer-links">
+            <span class="footer-hexo"><i class="fa fa-bolt" aria-hidden="true"></i><a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Hexo</a></span>
+            <span class="footer-amp">&amp;</span>
+            <a href="https://xiaoxing365.com">小兴365</a>
+            
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-rss" href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss" aria-hidden="true"></i> RSS</a>
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-sitemap" href="/sitemap.xml" title="站点地图" aria-label="站点地图"><i class="fa fa-sitemap" aria-hidden="true"></i> 站点地图</a>
+            
+        </p>
+
+        <!-- 备案号（ICP / 公安 / 萌备），没填就整段消失 -->
+        
+
+<div class="beian">
+
+    <p class="beian-row"><a class="beian-pill" href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>萌ICP备20261365号</a><a class="beian-pill" href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+        <!-- 页脚徽章 / 第三方短链：整行铺开，不受上面文字宽度限制 -->
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<!-- jQuery -->
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+<!-- 每日一言句子池（必须在 script.js 之前） -->
+
+<script src="/js/quotes.js"></script>
+
+
+<!-- Custom Theme JavaScript -->
+
+<script src="/js/script.js"></script>
+
+
+
+</body>
+</html>
