@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "MySQL权限备份与性能诊断",
-  "description": "面向运维与开发人员的 MySQL 权限备份与性能诊断指南，涵盖 CREATE USER 建用户与加密插件切换、8.0 角色批量授权、GRANT/REVOKE/FLUSH PRIVILEGES、核心权限精简说明…",
-  "datePublished": "2025-02-11T14:05:51.000Z",
-  "dateModified": "2025-02-11T14:05:51.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/#article","headline":"MySQL权限备份与性能诊断","description":"面向运维与开发人员的 MySQL 权限备份与性能诊断指南，涵盖 CREATE USER 建用户与加密插件切换、8.0 角色批量授权、GRANT/REVOKE/FLUSH PRIVILEGES、核心权限精简说明…","url":"https://xiaoxing365.com/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/"},"datePublished":"2025-02-11T14:05:51.000Z","dateModified":"2025-02-11T14:05:51.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"MySQL","articleSection":"开发笔记与站点","wordCount":4346}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"MySQL权限备份与性能诊断","item":"https://xiaoxing365.com/posts/MySQL%E6%9D%83%E9%99%90%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E8%AF%8A%E6%96%AD/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-02-11
+                        <time datetime="2025-02-11T14:05:51.000Z">2025-02-11</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>数据库装好、能连上，只是开头。往后真正决定它是稳还是崩的，无非三件事：谁能进来、数据丢了能不能拿回来、变慢了从哪儿查。对应的就是权限管理、备份恢复和性能诊断，下面按这个顺序过一遍。</p>
+            <article class="post-article">
+                <p>数据库装好、能连上，只是开头。往后真正决定它是稳还是崩的，无非三件事：谁能进来、数据丢了能不能拿回来、变慢了从哪儿查。对应的就是权限管理、备份恢复和性能诊断，下面按这个顺序过一遍。</p>
 <h2 id="一、用户管理：让该进来的人进来"><a href="#一、用户管理：让该进来的人进来" class="headerlink" title="一、用户管理：让该进来的人进来"></a>一、用户管理：让该进来的人进来</h2><p>数据库装好之后，不能所有人都用 root 为所欲为。给每个应用、每个人分配独立账号，是安全的第一步。MySQL 里的账号不是光写一个用户名就完事，而是由”用户名 + 允许登录的主机”共同组成，写作 <code>&#39;用户名&#39;@&#39;主机&#39;</code>。同一个用户名，来自不同主机的连接会被当作不同账号对待。</p>
 <h3 id="1-1-创建用户"><a href="#1-1-创建用户" class="headerlink" title="1.1 创建用户"></a>1.1 创建用户</h3><p>创建用户的基本语法是：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="string">&#x27;用户名&#x27;</span>@<span class="string">&#x27;主机&#x27;</span> IDENTIFIED [<span class="keyword">WITH</span> 加密插件] <span class="keyword">BY</span> <span class="string">&#x27;密码&#x27;</span>;</span><br></pre></td></tr></table></figure>
@@ -577,6 +572,7 @@ s.parentNode.insertBefore(hm, s);
 <p>参考来源：用户与权限管理相关内容参考了 huangSir-devops 在博客园发表的文章《MySQL中用户及权限管理（mysql8.0版本）》<a href="https://www.cnblogs.com/huangSir-devops/p/18856928" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.cnblogs.com/huangSir-devops/p/18856928</a> ，本文已按要求改写重述并精简为常用权限表，完整权限清单以 MySQL 官方文档 <a href="https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html</a> 为准；sys Schema 部分参考 MySQL 5.7 官方参考手册 <a href="https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://dev.mysql.com/doc/refman/5.7/en/sys-schema.html</a> 。</p>
 </blockquote>
 
+            </article>
 
             
             
@@ -627,15 +623,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -643,9 +639,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

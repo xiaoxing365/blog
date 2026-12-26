@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Hadoop与MySQL与Hive三节点搭建",
-  "description": "Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库…",
-  "datePublished": "2025-02-16T13:23:58.000Z",
-  "dateModified": "2025-02-16T13:23:58.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/#article","headline":"Hadoop与MySQL与Hive三节点搭建","description":"Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库…","url":"https://xiaoxing365.com/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/"},"datePublished":"2025-02-16T13:23:58.000Z","dateModified":"2025-02-16T13:23:58.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"Hadoop","articleSection":"开发笔记与站点","wordCount":4369}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Hadoop与MySQL与Hive三节点搭建","item":"https://xiaoxing365.com/posts/Hadoop%E4%B8%8EMySQL%E4%B8%8EHive%E4%B8%89%E8%8A%82%E7%82%B9%E6%90%AD%E5%BB%BA/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-02-16
+                        <time datetime="2025-02-16T13:23:58.000Z">2025-02-16</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。下面按真实搭建顺序走一遍，每一步的命令、配置和实际踩过的坑都写在里面，照着做能拿到一套真能用的三节点环境。<br>搭一套大数据集群，可以把它想象成组建一个三人小团队：**主节点（master）**负责全局调度，**两个从节点（slave1、slave2）**负责实际存储与计算。</p>
+            <article class="post-article">
+                <p>搭一套大数据集群，听起来很复杂，其实可以把它想象成组建一个三人小团队：一个人负责调度（主节点 master），两个人负责干活（从节点 slave1、slave2）。三个人要互相认识（主机名与 hosts）、有统一的作息（时间同步）、能无障碍沟通（免密登录），还要各司其职（Hadoop 负责存储与计算，MySQL 负责保管元数据，Hive 负责把 SQL 翻译成计算任务，Flume 负责搬数据）。下面按真实搭建顺序走一遍，每一步的命令、配置和实际踩过的坑都写在里面，照着做能拿到一套真能用的三节点环境。<br>搭一套大数据集群，可以把它想象成组建一个三人小团队：**主节点（master）**负责全局调度，**两个从节点（slave1、slave2）**负责实际存储与计算。</p>
 <p>在组件分工上：</p>
 <ul>
 <li><strong>Hadoop（HDFS + YARN）</strong>：负责分布式存储与资源调度计算；</li>
@@ -534,6 +529,7 @@ s.parentNode.insertBefore(hm, s);
 
 <h2 id="搭完这一套，它能干什么"><a href="#搭完这一套，它能干什么" class="headerlink" title="搭完这一套，它能干什么"></a>搭完这一套，它能干什么</h2><p>到这里，一套完整的三节点大数据环境就搭起来了：三台机器通过主机名和免密登录连成整体，Hadoop 负责分布式存储与计算，MySQL 保管 Hive 元数据，Hive 提供类 SQL 查询，Flume 负责日志采集，几个文本命令完成了数据清洗。回顾整个过程，最容易出错的地方集中在三处——环境变量 PATH、Hadoop 核心配置文件的 XML 结构、以及 MySQL 初始化参数。遇到问题时按”先看进程（<code>jps</code>）、再看日志、最后核对配置”的顺序排查，绝大多数故障都能定位。基础环境准备好之后，想进一步了解如何让集群避免单点故障，可以继续阅读《hadoop高可用集群搭建》一文。</p>
 
+            </article>
 
             
             
@@ -584,15 +580,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -600,9 +596,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Mem Reduct没有托盘图标",
-  "description": "Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。",
-  "datePublished": "2026-08-29T12:20:35.000Z",
-  "dateModified": "2026-08-29T12:20:35.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/#article","headline":"Mem Reduct没有托盘图标","description":"Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。","url":"https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/"},"datePublished":"2026-08-29T12:20:35.000Z","dateModified":"2026-08-29T12:20:35.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/1.png","keywords":"系统, Windows, 工具","articleSection":"开发笔记与站点","wordCount":967}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Mem Reduct没有托盘图标","item":"https://xiaoxing365.com/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -184,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2026-08-29
+                        <time datetime="2026-08-29T12:20:35.000Z">2026-08-29</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -286,6 +278,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -299,7 +293,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>我电脑内存不大，平时习惯用 <strong>Mem Reduct</strong> 驻留后台监控内存。前段时间它的系统托盘图标突然消失了——进程明明在跑，重装软件也无济于事。</p>
+            <article class="post-article">
+                <p>我电脑内存不大，平时习惯用 <strong>Mem Reduct</strong> 驻留后台监控内存。前段时间它的系统托盘图标突然消失了——进程明明在跑，重装软件也无济于事。</p>
 <p>最终在 GitHub 上一个开源防火墙项目的 <a href="https://github.com/henrypp/simplewall/issues/1695" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Issue #1695</a> 中找到了根治方法：问题不在软件本身，而是 <strong>Windows 通知区域的注册表图标缓存卡死了</strong>。</p>
 <h2 id="常见原因排查（按试错成本从低到高）"><a href="#常见原因排查（按试错成本从低到高）" class="headerlink" title="常见原因排查（按试错成本从低到高）"></a>常见原因排查（按试错成本从低到高）</h2><p>遇到托盘图标不见时，建议先按以下顺序快速排查：</p>
 <ol>
@@ -331,6 +326,7 @@ s.parentNode.insertBefore(hm, s);
 </ol>
 <p><img decoding="async" width="355" height="40" src="/posts/Mem%20Reduct%E6%B2%A1%E6%9C%89%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87/1.png" alt="Mem Reduct 的托盘图标重新出现在任务栏通知区域"></p>
 
+            </article>
 
             
             
@@ -381,15 +377,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -397,9 +393,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Linux文件系统与权限",
-  "description": "想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组…",
-  "datePublished": "2024-11-16T14:18:27.000Z",
-  "dateModified": "2024-11-16T14:18:27.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/#article","headline":"Linux文件系统与权限","description":"想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组…","url":"https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/"},"datePublished":"2024-11-16T14:18:27.000Z","dateModified":"2024-11-16T14:18:27.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/filetree.jpg","keywords":"Linux, 系统","articleSection":"开发笔记与站点","wordCount":2975}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Linux文件系统与权限","item":"https://xiaoxing365.com/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -181,7 +173,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2024-11-16
+                        <time datetime="2024-11-16T14:18:27.000Z">2024-11-16</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -283,6 +275,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -296,7 +290,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>如果说操作系统是一栋大楼，文件系统就是房间的布局，权限则是每扇门上的锁。理解 Linux 的目录结构，再理解”谁有钥匙、能开哪扇门”，你就掌握了这套系统最核心的秩序。</p>
+            <article class="post-article">
+                <p>如果说操作系统是一栋大楼，文件系统就是房间的布局，权限则是每扇门上的锁。理解 Linux 的目录结构，再理解”谁有钥匙、能开哪扇门”，你就掌握了这套系统最核心的秩序。</p>
 <h2 id="Linux-文件系统：一棵倒过来的树"><a href="#Linux-文件系统：一棵倒过来的树" class="headerlink" title="Linux 文件系统：一棵倒过来的树"></a>Linux 文件系统：一棵倒过来的树</h2><p>Linux 把所有文件组织成一棵树，树根(root)是 <code>/</code>，称为根目录。之所以说是”倒过来的树”，是因为根在最上面，分支向下展开。Windows 有 C 盘、D 盘多个根，Linux 只有这一个根，其他分区和设备都要”挂”到这棵树的某个目录上才能访问，这个目录叫挂载点。</p>
 <p><img decoding="async" width="1600" height="614" src="/posts/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%9D%83%E9%99%90/filetree.jpg" alt="linux文件系统"><br>上图来自菜鸟教程</p>
 <h3 id="从根目录看常见的家目录"><a href="#从根目录看常见的家目录" class="headerlink" title="从根目录看常见的家目录"></a>从根目录看常见的家目录</h3><p>根目录下有一批约定俗成的子目录，各自承担固定职责：</p>
@@ -520,6 +515,7 @@ s.parentNode.insertBefore(hm, s);
 <p>执行 sudo 时，系统会要求输入当前用户的密码（不是 root 密码），验证通过后在一段时间内免重复输入。<code>sudo -i</code> 会直接开启一个 root Shell，权限过大且容易忘记退出，因此只在确实需要连续执行多条管理命令时短期使用，做完立刻 <code>exit</code> 退回普通用户。</p>
 <p>从目录结构到权限位，再到 root 与 sudo，这套机制的核心思想其实只有一句：让每个用户只拿到刚好够用的权限。把 755 和 644、把 <code>usermod -aG</code> 和 <code>visudo</code> 这几个知识点记牢，你就能在日常使用中既把事情办成，又不给系统埋下安全隐患。</p>
 
+            </article>
 
             
             
@@ -570,15 +566,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -586,9 +582,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

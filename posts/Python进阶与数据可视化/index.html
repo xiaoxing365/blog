@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Python进阶与数据可视化",
-  "description": "Python进阶与数据可视化，按文件与序列化、模块与装饰器、面向对象、数据库与可视化展开：open模式、pickle/struct/shelve、os/shutil、切片、sys.argv、xlwt写Excel；包结构、__name__、__all__、装饰器、魔法方法与继承；",
-  "datePublished": "2025-01-05T12:28:16.000Z",
-  "dateModified": "2025-01-05T12:28:16.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/#article","headline":"Python进阶与数据可视化","description":"Python进阶与数据可视化，按文件与序列化、模块与装饰器、面向对象、数据库与可视化展开：open模式、pickle/struct/shelve、os/shutil、切片、sys.argv、xlwt写Excel；包结构、__name__、__all__、装饰器、魔法方法与继承；","url":"https://xiaoxing365.com/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/"},"datePublished":"2025-01-05T12:28:16.000Z","dateModified":"2025-01-05T12:28:16.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"Python","articleSection":"开发笔记与站点","wordCount":3317}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Python进阶与数据可视化","item":"https://xiaoxing365.com/posts/Python%E8%BF%9B%E9%98%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-01-05
+                        <time datetime="2025-01-05T12:28:16.000Z">2025-01-05</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>掌握了基础语法之后，下一步是让 Python 真正”干活”：把数据存进文件、把程序拆成模块、把逻辑封装成对象，最后把结果画成图给人看。四个层次依次铺开：文件与序列化、模块与装饰器、面向对象、数据库与可视化。每个例子都尽量给能直接跑的代码，省得你对着片段猜上下文。</p>
+            <article class="post-article">
+                <p>掌握了基础语法之后，下一步是让 Python 真正”干活”：把数据存进文件、把程序拆成模块、把逻辑封装成对象，最后把结果画成图给人看。四个层次依次铺开：文件与序列化、模块与装饰器、面向对象、数据库与可视化。每个例子都尽量给能直接跑的代码，省得你对着片段猜上下文。</p>
 <blockquote>
 <p><strong>小贴士：pip 换源。</strong> 安装第三方库时，默认源在国外，网络不稳定。可以加国内镜像：Linux 下创建 <code>~/.pip/pip.conf</code>，Windows 下在用户目录建 <code>pip/pip.ini</code>，写入 <code>[global]</code> 与 <code>index-url = https://pypi.tuna.tsinghua.edu.cn/simple/</code>。阿里云、网易、中科大也有对应镜像地址，任选其一即可。</p>
 </blockquote>
@@ -420,6 +415,7 @@ s.parentNode.insertBefore(hm, s);
 <p>也可以用 <code>pd.Series</code> 对象作为字典的值来构造，各列长度需要一致，否则会报错。</p>
 <h2 id="从会写语法，到能交活儿"><a href="#从会写语法，到能交活儿" class="headerlink" title="从会写语法，到能交活儿"></a>从会写语法，到能交活儿</h2><p>这一篇把 Python 的应用能力串成了一条线：用 <code>open</code> 的模式和 <code>pickle</code>、<code>struct</code>、<code>shelve</code> 把数据存好，用 <code>os</code>、<code>shutil</code> 管理文件目录，用切片、<code>sys.argv</code>、CRC32、<code>xlwt</code> 处理日常任务；再把代码拆成模块和包，用 <code>__name__</code>、<code>__all__</code> 控制可见性，用装饰器增加通用功能；进一步用类、魔法方法、私有属性和继承组织复杂逻辑；最后通过 <code>pymysql</code> 连接数据库，用 matplotlib、pyecharts 和 pandas 把数据变成直观的图表。到这里，Python 就已经从”会写语法”进阶到”能完成项目”了。</p>
 
+            </article>
 
             
             
@@ -470,15 +466,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -486,9 +482,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "CC2530灯光与按键GPIO实战",
-  "description": "CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。",
-  "datePublished": "2025-03-17T13:11:26.000Z",
-  "dateModified": "2025-03-17T13:11:26.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/#article","headline":"CC2530灯光与按键GPIO实战","description":"CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。","url":"https://xiaoxing365.com/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/"},"datePublished":"2025-03-17T13:11:26.000Z","dateModified":"2025-03-17T13:11:26.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"CC2530, 硬件, 物联网","articleSection":"开发笔记与站点","wordCount":2556}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"CC2530灯光与按键GPIO实战","item":"https://xiaoxing365.com/posts/CC2530%E7%81%AF%E5%85%89%E4%B8%8E%E6%8C%89%E9%94%AEGPIO%E5%AE%9E%E6%88%98/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -184,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-03-17
+                        <time datetime="2025-03-17T13:11:26.000Z">2025-03-17</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -286,6 +278,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -299,7 +293,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>让一个小LED亮起来，是接触任何一块开发板时最让人有成就感的瞬间；而按一下按键就能切换灯的状态，才算真正实现了”人机对话”。<br>这两件事分别对应数字 IO 的两种基本能力——输出和输入。</p>
+            <article class="post-article">
+                <p>让一个小LED亮起来，是接触任何一块开发板时最让人有成就感的瞬间；而按一下按键就能切换灯的状态，才算真正实现了”人机对话”。<br>这两件事分别对应数字 IO 的两种基本能力——输出和输入。</p>
 <h2 id="用宏定义把引脚和器件绑定"><a href="#用宏定义把引脚和器件绑定" class="headerlink" title="用宏定义把引脚和器件绑定"></a>用宏定义把引脚和器件绑定</h2><p>程序里如果到处写 P1_0、P1_3 这样的名字，记起来和写起来都很费劲，改电路时也容易漏改。</p>
 <p>那怎么办？😯</p>
 <p>当然有办法！</p>
@@ -392,6 +387,7 @@ s.parentNode.insertBefore(hm, s);
 <p>验的时候别只轻按一下：按得又快又碎试一遍，再按住不放停一会儿。两种情况下灯都只翻一次，这一关才算过。</p>
 <p>从”写 1 点灯”到”读按键翻转灯”，GPIO 的输出与输入两条主线就走通了。接下来如果把”按键事件”换成”时间到了”或”信号变化了”这类外部事件，就自然进入中断的世界——那是下一章要解决的问题。</p>
 
+            </article>
 
             
             
@@ -442,15 +438,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -458,9 +454,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

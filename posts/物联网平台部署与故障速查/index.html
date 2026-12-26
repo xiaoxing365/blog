@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "物联网平台部署与故障速查",
-  "description": "物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；",
-  "datePublished": "2025-04-29T14:21:08.000Z",
-  "dateModified": "2025-04-29T14:21:08.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/#article","headline":"物联网平台部署与故障速查","description":"物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；","url":"https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/"},"datePublished":"2025-04-29T14:21:08.000Z","dateModified":"2025-04-29T14:21:08.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"物联网, 运维","articleSection":"开发笔记与站点","wordCount":2889}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"物联网平台部署与故障速查","item":"https://xiaoxing365.com/posts/%E7%89%A9%E8%81%94%E7%BD%91%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -181,7 +173,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-04-29
+                        <time datetime="2025-04-29T14:21:08.000Z">2025-04-29</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -283,6 +275,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -296,7 +290,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>物联网平台部署看似只是”装软件、填参数”，实际牵扯本机 IP、数据库账号、IIS 站点、云端域名与端口等多处配置，任何一处填错都会表现为登录失败或数据不通。部署步骤、排障路径、基础术语都整理成了能直接对照的表，实训课上或者蹲在机房里都能随手翻。</p>
+            <article class="post-article">
+                <p>物联网平台部署看似只是”装软件、填参数”，实际牵扯本机 IP、数据库账号、IIS 站点、云端域名与端口等多处配置，任何一处填错都会表现为登录失败或数据不通。部署步骤、排障路径、基础术语都整理成了能直接对照的表，实训课上或者蹲在机房里都能随手翻。</p>
 <h2 id="平台部署速查"><a href="#平台部署速查" class="headerlink" title="平台部署速查"></a>平台部署速查</h2><h3 id="部署前的网络与账号基线"><a href="#部署前的网络与账号基线" class="headerlink" title="部署前的网络与账号基线"></a>部署前的网络与账号基线</h3><p>进入任何设备或平台前，先把网络基线设好。所有网络设备接入后的第一件事就是修改 IP，避免默认地址冲突。</p>
 <table>
 <thead>
@@ -744,6 +739,7 @@ s.parentNode.insertBefore(hm, s);
 </tr>
 </tbody></table>
 
+            </article>
 
             
             
@@ -794,15 +790,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -810,9 +806,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

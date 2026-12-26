@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "NB-IoT模组AT指令联网实战",
-  "description": "NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…",
-  "datePublished": "2025-04-15T13:38:54.000Z",
-  "dateModified": "2025-04-15T13:38:54.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/#article","headline":"NB-IoT模组AT指令联网实战","description":"NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着…","url":"https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/"},"datePublished":"2025-04-15T13:38:54.000Z","dateModified":"2025-04-15T13:38:54.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"物联网, 网络","articleSection":"开发笔记与站点","wordCount":1782}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"NB-IoT模组AT指令联网实战","item":"https://xiaoxing365.com/posts/NB-IoT%E6%A8%A1%E7%BB%84AT%E6%8C%87%E4%BB%A4%E8%81%94%E7%BD%91%E5%AE%9E%E6%88%98/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -181,7 +173,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-04-15
+                        <time datetime="2025-04-15T13:38:54.000Z">2025-04-15</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -283,6 +275,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -296,7 +290,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>智能水表、电表、烟感这些设备往往分布在地下室、管道井等信号不好的地方，还要靠电池工作好几年。NB-IoT（窄带物联网）正是为这类场景设计的：覆盖深、功耗低、连接多。主控芯片要让模组干活，靠的是一种非常古老却依然通用的语言——AT 指令。一条条文本命令通过串口发过去，模组就完成联网、连接服务器、收发数据等动作。</p>
+            <article class="post-article">
+                <p>智能水表、电表、烟感这些设备往往分布在地下室、管道井等信号不好的地方，还要靠电池工作好几年。NB-IoT（窄带物联网）正是为这类场景设计的：覆盖深、功耗低、连接多。主控芯片要让模组干活，靠的是一种非常古老却依然通用的语言——AT 指令。一条条文本命令通过串口发过去，模组就完成联网、连接服务器、收发数据等动作。</p>
 <h2 id="串口链路准备：先把话说明白"><a href="#串口链路准备：先把话说明白" class="headerlink" title="串口链路准备：先把话说明白"></a>串口链路准备：先把话说明白</h2><p>在发任何业务指令之前，得先确认串口通道是通的，并让模组进入一个”安静、可解析”的状态。模组厂商很多，比如利尔达、移远、SIMCOM、美格等，但下面这几条基础指令基本通用。</p>
 <table>
 <thead>
@@ -496,6 +491,7 @@ s.parentNode.insertBefore(hm, s);
 
 <p>把上面三个阶段串起来，NB-IoT 模组的完整拨号顺序是：测试串口链路 → 关闭回显 → 查询模组名称 → 获取 IMEI → 检测 SIM 卡 → 查询信号强度 → 设置网络附着 → 查询网络附着 → 查询运营商 → 设置 APN → 查询本地 IP → IMEI 认证 → 建立连接 → 打开 socket → 收发数据 → 关闭 socket。实际调试时建议逐条发送、逐条确认响应，哪一步卡住就重点排查那一步——比如拿不到 IP 先查 APN 和信号，连不上服务器先查 IP 和端口。等整条链路稳定跑通，设备数据就能顺利到达云端了。</p>
 
+            </article>
 
             
             
@@ -546,15 +542,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -562,9 +558,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

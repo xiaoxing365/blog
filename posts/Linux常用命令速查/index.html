@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Linux常用命令速查",
-  "description": "这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…",
-  "datePublished": "2024-11-06T13:06:20.000Z",
-  "dateModified": "2024-11-06T13:06:20.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/#article","headline":"Linux常用命令速查","description":"这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士…","url":"https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/"},"datePublished":"2024-11-06T13:06:20.000Z","dateModified":"2024-11-06T13:06:20.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"Linux, 系统","articleSection":"开发笔记与站点","wordCount":3018}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Linux常用命令速查","item":"https://xiaoxing365.com/posts/Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -181,7 +173,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2024-11-06
+                        <time datetime="2024-11-06T13:06:20.000Z">2024-11-06</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -283,6 +275,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -296,7 +290,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>这份东西最早是我自己用的。学 Linux 那阵子命令记不住，每次都得在浏览器里翻三四个网页，翻到最后连查到哪条都忘了，索性按场景抄成一份，忘了就翻。</p>
+            <article class="post-article">
+                <p>这份东西最早是我自己用的。学 Linux 那阵子命令记不住，每次都得在浏览器里翻三四个网页，翻到最后连查到哪条都忘了，索性按场景抄成一份，忘了就翻。</p>
 <p>下面按场景分组，每条给语法、常用参数和一个能直接抄的例子。参数不用背，知道有这么个东西就够了，真用的时候回来找。</p>
 <h2 id="文件与目录操作"><a href="#文件与目录操作" class="headerlink" title="文件与目录操作"></a>文件与目录操作</h2><p>每天都在重复的几个动作：看位置、列目录、切目录、建、删、复制、改名。先认个脸：</p>
 <table>
@@ -579,6 +574,7 @@ s.parentNode.insertBefore(hm, s);
 <p>这里要提醒两点。第一，这是<strong>临时</strong>恢复，只对当前终端会话有效，关掉窗口就失效；要永久生效，得把正确配置写进 <code>~/.bashrc</code> 或 <code>~/.profile</code>，写之前一定先备份。第二，配置 PATH 时建议用 <code>$PATH</code> 追加而不是整体覆盖，比如 <code>export PATH=$PATH:/your/new/path</code>，这样就不会把系统原有路径弄丢。这条记下来，真遇到的时候能省一次重装。</p>
 <p>这份东西我一直放在手边，忘了就翻，翻多了自然记住。命令不用背，关键是知道”这类问题该找谁”。等这些敲顺了，再去看文本处理和 shell，会轻松很多。</p>
 
+            </article>
 
             
             
@@ -629,15 +625,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -645,9 +641,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

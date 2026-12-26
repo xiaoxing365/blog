@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "CC2530中断系统与外部中断",
-  "description": "中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。",
-  "datePublished": "2025-03-22T12:06:33.000Z",
-  "dateModified": "2025-03-22T12:06:33.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/#article","headline":"CC2530中断系统与外部中断","description":"中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。","url":"https://xiaoxing365.com/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/"},"datePublished":"2025-03-22T12:06:33.000Z","dateModified":"2025-03-22T12:06:33.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"CC2530, 硬件, 物联网","articleSection":"开发笔记与站点","wordCount":2163}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"CC2530中断系统与外部中断","item":"https://xiaoxing365.com/posts/CC2530%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -184,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-03-22
+                        <time datetime="2025-03-22T12:06:33.000Z">2025-03-22</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -286,6 +278,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -299,7 +293,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>这个实验前后花了两个多小时：写代码 26 分钟，剩下一个半小时都在研究这些东西。所以标题里「中断系统」四个字听着唬人，说白了就一句话——教开发板遇上意外该怎么办。</p>
+            <article class="post-article">
+                <p>这个实验前后花了两个多小时：写代码 26 分钟，剩下一个半小时都在研究这些东西。所以标题里「中断系统」四个字听着唬人，说白了就一句话——教开发板遇上意外该怎么办。</p>
 <p>先分清两件事。内核和外设打交道只有两条路：轮询和中断。轮询就是一个一个问，你按了没？你按了没？问到自己都烦；中断是不问，你按下去它自己喊人。CC2530 走的是后一条：主程序照常跑自己的，按键一按下，硬件把 CPU 拽过来先处理这件事，处理完再放它回去接着跑。</p>
 <h2 id="轮询是挨个问，中断是它喊你"><a href="#轮询是挨个问，中断是它喊你" class="headerlink" title="轮询是挨个问，中断是它喊你"></a>轮询是挨个问，中断是它喊你</h2><p>轮询的写法很朴素，主循环里反复读某个标志位，看事件来了没有。好写，但 CPU 得一直盯着，事件半天不出现也不能歇，时间全花在「看一眼」上。中断反过来：事情发生了，硬件置标志、通知 CPU，CPU 停下正在做的事，跳到一段专门的函数里处理，完事原路返回。</p>
 <table>
@@ -466,6 +461,7 @@ s.parentNode.insertBefore(hm, s);
 <p>要是按一下连翻好几下，多半是标志清的顺序写反了，或者干脆忘了清。要是按了毫无动静，就照「总开关 EA → 端口使能 P1IE → 引脚使能 P1IEN → 触发沿 PICTL」这条链一项项往下对，中间缺一个都不会有反应。</p>
 <p>按键已经能主动叫醒 CPU 了。把触发源从引脚电平换成定时器溢出，就是下一章要讲的定时器中断——寄存器思路一脉相承，换的只是中断向量和标志位。</p>
 
+            </article>
 
             
             
@@ -516,15 +512,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -532,9 +528,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

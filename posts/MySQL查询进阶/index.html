@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "MySQL查询进阶",
-  "description": "从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断…",
-  "datePublished": "2025-01-26T11:47:37.000Z",
-  "dateModified": "2025-01-26T11:47:37.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/#article","headline":"MySQL查询进阶","description":"从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断…","url":"https://xiaoxing365.com/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/"},"datePublished":"2025-01-26T11:47:37.000Z","dateModified":"2025-01-26T11:47:37.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"MySQL","articleSection":"开发笔记与站点","wordCount":4281}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"MySQL查询进阶","item":"https://xiaoxing365.com/posts/MySQL%E6%9F%A5%E8%AF%A2%E8%BF%9B%E9%98%B6/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-01-26
+                        <time datetime="2025-01-26T11:47:37.000Z">2025-01-26</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <h2 id="一、从一张表开始：单表查询与-CRUD"><a href="#一、从一张表开始：单表查询与-CRUD" class="headerlink" title="一、从一张表开始：单表查询与 CRUD"></a>一、从一张表开始：单表查询与 CRUD</h2><p>把数据库想成一个管理有序的仓库：库（database）是厂房，表（table）是一排排货架，行是货架上的一件件货，列则是每件货上的标签。写 SQL 无非就是”盖厂房、摆货架、放货、找货、改货、清货”这几件事。本节先只作用于一张表，把最常用的语句走一遍。</p>
+            <article class="post-article">
+                <h2 id="一、从一张表开始：单表查询与-CRUD"><a href="#一、从一张表开始：单表查询与-CRUD" class="headerlink" title="一、从一张表开始：单表查询与 CRUD"></a>一、从一张表开始：单表查询与 CRUD</h2><p>把数据库想成一个管理有序的仓库：库（database）是厂房，表（table）是一排排货架，行是货架上的一件件货，列则是每件货上的标签。写 SQL 无非就是”盖厂房、摆货架、放货、找货、改货、清货”这几件事。本节先只作用于一张表，把最常用的语句走一遍。</p>
 <h3 id="1-1-创建数据库与数据表，以及常见数据类型"><a href="#1-1-创建数据库与数据表，以及常见数据类型" class="headerlink" title="1.1 创建数据库与数据表，以及常见数据类型"></a>1.1 创建数据库与数据表，以及常见数据类型</h3><p>动手之前先有地方放数据。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 创建数据库；IF NOT EXISTS 避免重复创建时报错</span></span><br><span class="line"><span class="keyword">CREATE</span> DATABASE IF <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> company <span class="keyword">DEFAULT</span> <span class="keyword">CHARACTER SET</span> utf8mb4;</span><br><span class="line"><span class="comment">-- 切换到这个库，后续表名就可以直接写</span></span><br><span class="line">USE company;</span><br></pre></td></tr></table></figure>
 
@@ -553,6 +548,7 @@ s.parentNode.insertBefore(hm, s);
 <p>外键一解除，两张表之间的关联不再强制校验，这时候动主键才安全。原文关于”套娃式删除所有外键”的说法可以理解为：按依赖顺序从最末端的子表开始逐层解除，别试图一步到位。</p>
 <h2 id="SQL-的三层功力"><a href="#SQL-的三层功力" class="headerlink" title="SQL 的三层功力"></a>SQL 的三层功力</h2><p>写 SQL 的能力可以分三层：第一层是单表 CRUD，配合 WHERE、LIKE、ORDER BY、GROUP BY 把一张表玩熟，尤其留意 NULL 要用 IS 判断、UPDATE&#x2F;DELETE 必须带 WHERE；第二层是多表 JOIN，理解 INNER 取交集、LEFT&#x2F;RIGHT 保单边，MySQL 没有原生 FULL JOIN 就用 UNION 拼；第三层是约束与表设计，用主键唯一标识、外键维护关系、六类约束兜底数据质量，再加上 utf8mb4 字符集避免乱码。三层都扎实了，查询的准确性和可维护性会有明显提升，后面学函数、视图和性能优化也会顺很多。</p>
 
+            </article>
 
             
             
@@ -603,15 +599,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -619,9 +615,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "MySQL函数与视图",
-  "description": "从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值…",
-  "datePublished": "2025-02-01T12:16:44.000Z",
-  "dateModified": "2025-02-01T12:16:44.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/#article","headline":"MySQL函数与视图","description":"从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值…","url":"https://xiaoxing365.com/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/"},"datePublished":"2025-02-01T12:16:44.000Z","dateModified":"2025-02-01T12:16:44.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"MySQL","articleSection":"开发笔记与站点","wordCount":2862}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"MySQL函数与视图","item":"https://xiaoxing365.com/posts/MySQL%E5%87%BD%E6%95%B0%E4%B8%8E%E8%A7%86%E5%9B%BE/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-02-01
+                        <time datetime="2025-02-01T12:16:44.000Z">2025-02-01</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>SELECT 能查出数据，但业务上真正要的数往往得先算一遍：这个月卖了多少、每个客户排第几、手机号要打码。这类活儿交给函数，比自己写程序遍历省事得多。这篇按用途分成三块：聚合与窗口函数负责算，字符串函数负责改，视图负责把一长串查询封装成一张”能直接查的表”。全部用同一张销售流水表演示，建表语句在第一节。</p>
+            <article class="post-article">
+                <p>SELECT 能查出数据，但业务上真正要的数往往得先算一遍：这个月卖了多少、每个客户排第几、手机号要打码。这类活儿交给函数，比自己写程序遍历省事得多。这篇按用途分成三块：聚合与窗口函数负责算，字符串函数负责改，视图负责把一长串查询封装成一张”能直接查的表”。全部用同一张销售流水表演示，建表语句在第一节。</p>
 <h2 id="一、聚合函数：一条语句算出一组数据的统计值"><a href="#一、聚合函数：一条语句算出一组数据的统计值" class="headerlink" title="一、聚合函数：一条语句算出一组数据的统计值"></a>一、聚合函数：一条语句算出一组数据的统计值</h2><p>用过 WPS 表格的人对”求和、计数、平均值”一定不陌生，MySQL 里把这些能力做成了内置函数，直接写在 SELECT 后面就能用。函数不改变表里的原始数据，只是对查出来的结果做加工。</p>
 <p>为了方便演示，先建一张销售流水表并塞几条数据。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 建销售表：金额用 DECIMAL 而不是 FLOAT，避免金额精度误差</span></span><br><span class="line"><span class="keyword">CREATE TABLE</span> sales (</span><br><span class="line">    id <span class="type">INT</span> <span class="keyword">PRIMARY KEY</span> AUTO_INCREMENT,</span><br><span class="line">    product <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    category <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    amount <span class="type">DECIMAL</span>(<span class="number">10</span>, <span class="number">2</span>)</span><br><span class="line">);</span><br><span class="line"><span class="keyword">INSERT INTO</span> sales (product, category, amount) <span class="keyword">VALUES</span></span><br><span class="line">(<span class="string">&#x27;键盘&#x27;</span>, <span class="string">&#x27;外设&#x27;</span>, <span class="number">299.00</span>),</span><br><span class="line">(<span class="string">&#x27;鼠标&#x27;</span>, <span class="string">&#x27;外设&#x27;</span>, <span class="number">129.00</span>),</span><br><span class="line">(<span class="string">&#x27;显示器&#x27;</span>, <span class="string">&#x27;外设&#x27;</span>, <span class="number">1299.00</span>),</span><br><span class="line">(<span class="string">&#x27;耳机&#x27;</span>, <span class="string">&#x27;外设&#x27;</span>, <span class="number">399.00</span>);</span><br></pre></td></tr></table></figure>
@@ -486,6 +481,7 @@ s.parentNode.insertBefore(hm, s);
 </ul>
 <h2 id="函数加工数据，视图封装查询"><a href="#函数加工数据，视图封装查询" class="headerlink" title="函数加工数据，视图封装查询"></a>函数加工数据，视图封装查询</h2><p>函数负责”加工数据”：COUNT、SUM、MAX、MIN、AVG 把多行聚成一行统计，row_number() over() 在不丢明细的前提下分组编号和排名，ASCII、CHAR_LENGTH、CONCAT 等字符串函数处理文本拼接与截取。视图负责”封装查询”：它只存定义不存数据，却能简化操作、隐藏敏感列、隔离基表变化。实际项目里两者常常搭配——把带聚合函数或窗口函数的复杂查询做成视图，上层应用只面对一张干净的”虚拟表”，既好维护也更安全。</p>
 
+            </article>
 
             
             
@@ -536,15 +532,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -552,9 +548,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

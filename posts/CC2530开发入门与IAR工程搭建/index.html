@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "CC2530开发入门与IAR工程搭建",
-  "description": "CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww…",
-  "datePublished": "2025-03-08T15:14:19.000Z",
-  "dateModified": "2025-03-08T15:14:19.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/#article","headline":"CC2530开发入门与IAR工程搭建","description":"CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww…","url":"https://xiaoxing365.com/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/"},"datePublished":"2025-03-08T15:14:19.000Z","dateModified":"2025-03-08T15:14:19.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"CC2530, 硬件, 物联网","articleSection":"开发笔记与站点","wordCount":2309}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"CC2530开发入门与IAR工程搭建","item":"https://xiaoxing365.com/posts/CC2530%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8%E4%B8%8EIAR%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -184,7 +176,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-03-08
+                        <time datetime="2025-03-08T15:14:19.000Z">2025-03-08</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -286,6 +278,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -299,7 +293,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>你家里可能有一个温湿度传感器，隔一会儿就把数据发给网关；也可能有一个无线开关，按一下就能控制灯。这些小设备里往往藏着一颗功耗极低的无线主控芯片，CC2530 就是其中最经典的一颗。它把 8051 处理器和 2.4GHz 无线收发器做在同一块硅片上，是 Zigbee 设备最常见的”大脑”。要把想法变成能跑的程序，第一步是认识它的引脚，第二步是把开发环境搭起来。</p>
+            <article class="post-article">
+                <p>你家里可能有一个温湿度传感器，隔一会儿就把数据发给网关；也可能有一个无线开关，按一下就能控制灯。这些小设备里往往藏着一颗功耗极低的无线主控芯片，CC2530 就是其中最经典的一颗。它把 8051 处理器和 2.4GHz 无线收发器做在同一块硅片上，是 Zigbee 设备最常见的”大脑”。要把想法变成能跑的程序，第一步是认识它的引脚，第二步是把开发环境搭起来。</p>
 <h2 id="认识-CC2530-无线主控芯片"><a href="#认识-CC2530-无线主控芯片" class="headerlink" title="认识 CC2530 无线主控芯片"></a>认识 CC2530 无线主控芯片</h2><p>CC2530 由德州仪器（Texas Instruments）推出，内部是一颗增强型 8051 内核，外加一个符合 IEEE 802.15.4 标准的 2.4GHz 射频收发器。Zigbee 协议的物理层和媒体访问控制层就跑在这颗射频模块上，所以我们常把它叫作”Zigbee 芯片”。</p>
 <p>按片内 Flash 容量，CC2530 分为 F32、F64、F128、F256 几个版本，数字代表闪存大小。本系列开发使用的是 <strong>CC2530F256</strong>，也就是 256KB Flash 的版本，空间足够容纳 Zigbee 协议栈和应用程序。芯片运行时以 32MHz 晶振作为主时钟，并配有一颗 32.768kHz 的低频晶振用于休眠计时。</p>
 <p>初学阶段可以先把它当成一个”带无线功能的普通单片机”：写代码控制引脚高低电平、读按键、用定时器计时、通过串口打印信息，这些操作和学 51 单片机时基本一致。等基础打牢，再研究无线收发部分。</p>
@@ -404,6 +399,7 @@ s.parentNode.insertBefore(hm, s);
 <p>下载（烧写）下去，四盏灯应当同时亮着不灭。哪盏不亮，先核对宏定义里的引脚号和电路图对不对得上，再看看芯片型号是不是选成了 CC2530F256。</p>
 <p>把”选功能、定方向、写电平”这三步走通，就已经掌握了 CC2530 端口编程的核心套路。后面的点灯闪烁、按键检测、外部中断，本质上都是在这三步之上叠加延时、读取和中断逻辑，并没有新的难点。</p>
 
+            </article>
 
             
             
@@ -454,15 +450,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -470,9 +466,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->

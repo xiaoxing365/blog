@@ -138,19 +138,11 @@ s.parentNode.insertBefore(hm, s);
 
 
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Hadoop高可用集群搭建",
-  "description": "Hadoop HA高可用集群搭建教程：先搭三台ZooKeeper并理解过半存活机制，再配nameservice ns1、双NameNode、JournalNode共享编辑日志、ZKFC自动切换与sshfence隔离，随后开启YARN双RM高可用，按ZooKeeper、JournalNode、格式化…",
-  "datePublished": "2025-02-24T12:37:05.000Z",
-  "dateModified": "2025-02-24T12:37:05.000Z",
-  "author": { "@type": "Person", "name": "小兴365" },
-  "publisher": { "@type": "Organization", "name": "小兴365的自留地" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xiaoxing365.com/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/" }
-}
-</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/#article","headline":"Hadoop高可用集群搭建","description":"Hadoop HA高可用集群搭建教程：先搭三台ZooKeeper并理解过半存活机制，再配nameservice ns1、双NameNode、JournalNode共享编辑日志、ZKFC自动切换与sshfence隔离，随后开启YARN双RM高可用，按ZooKeeper、JournalNode、格式化…","url":"https://xiaoxing365.com/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/"},"datePublished":"2025-02-24T12:37:05.000Z","dateModified":"2025-02-24T12:37:05.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"Hadoop","articleSection":"开发笔记与站点","wordCount":3081}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"Hadoop高可用集群搭建","item":"https://xiaoxing365.com/posts/Hadoop%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA/"}]}</script>
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -178,7 +170,7 @@ s.parentNode.insertBefore(hm, s);
                     <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
                     <span class="meta">
                             Posted by 小兴365 on
-                        2025-02-24
+                        <time datetime="2025-02-24T12:37:05.000Z">2025-02-24</time>
                         </span>
                 </div>
                 <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
@@ -280,6 +272,8 @@ s.parentNode.insertBefore(hm, s);
 
 
 <!-- Content -->
+
+<main id="main-content">
 <!-- Content -->
 <div class="container">
     <div class="row">
@@ -293,7 +287,8 @@ s.parentNode.insertBefore(hm, s);
                 post-container
             ">
 
-            <p>普通三节点 Hadoop 集群里，NameNode 和 ResourceManager 都只有一个，一旦这台机器宕机，整个集群就停止服务，这就是”单点故障”。HA（High Availability，高可用）的思路很简单：给关键角色各配一个”替补”，主角色出问题时替补自动顶上。基础环境搭建见《hadoop与mysql与hive三节点搭建》一文，本文只讲从普通集群升级到 HA 需要新增的部分。</p>
+            <article class="post-article">
+                <p>普通三节点 Hadoop 集群里，NameNode 和 ResourceManager 都只有一个，一旦这台机器宕机，整个集群就停止服务，这就是”单点故障”。HA（High Availability，高可用）的思路很简单：给关键角色各配一个”替补”，主角色出问题时替补自动顶上。基础环境搭建见《hadoop与mysql与hive三节点搭建》一文，本文只讲从普通集群升级到 HA 需要新增的部分。</p>
 <blockquote>
 <p><strong>版本说明</strong>：本文的目录与命令按 Hadoop 2.x 写——从节点清单叫 <code>slaves</code>、守护进程用 <code>hadoop-daemon.sh</code>、NameNode 的 RPC 与 Web 端口是 9000 和 50070。如果你装的是 3.x（也就是基础环境那篇用的版本），对应换成 <code>workers</code> 清单、<code>hdfs --daemon start journalnode</code>、端口 8020 和 9870 即可，XML 里的属性名两版完全一样，不用改。</p>
 </blockquote>
@@ -364,6 +359,7 @@ s.parentNode.insertBefore(hm, s);
 </ul>
 <h2 id="HA-究竟多加了什么"><a href="#HA-究竟多加了什么" class="headerlink" title="HA 究竟多加了什么"></a>HA 究竟多加了什么</h2><p>HA 是在基础集群之上叠加了”冗余 + 协调 + 自动切换”三件事：ZooKeeper 负责协调与选主，JournalNode 保证两个 NameNode 元数据一致，ZKFC 配合 sshfence 完成安全的故障转移，YARN 的双 ResourceManager 让计算调度同样不中断。搭建时最需要记住的是两句话：ZooKeeper 要先于 Hadoop 启动；格式化 NameNode 之后、启动集群之前，一定要把元数据同步给另一个 NameNode。做到这些，你的集群就真正具备了对抗单点故障的能力。</p>
 
+            </article>
 
             
             
@@ -414,15 +410,15 @@ s.parentNode.insertBefore(hm, s);
 
         </div>
         <!-- Sidebar container-->
-        <div class="
+        <aside class="
     col-lg-3 col-lg-offset-0
     col-md-3 col-md-offset-0
     col-sm-12
     col-xs-12
     sidebar-container
-">
+" aria-label="文章目录">
             <!-- toc -->
-            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top" role="complementary">
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
                 <h4><i class="fa fa-bookmark"></i> Catalog</h4>
                 <ul class="nav bs-docs-sidenav">
 
@@ -430,9 +426,11 @@ s.parentNode.insertBefore(hm, s);
 
             </div>
 
-        </div>
+        </aside>
     </div>
 </div>
+</main>
+
 
 <!-- Footer -->
 <!-- Footer -->
