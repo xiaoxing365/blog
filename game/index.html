@@ -28,10 +28,6 @@
   #home-link{color:var(--dim);text-decoration:none;font-size:11px;white-space:nowrap}
   #home-link:hover{color:var(--ink)}
   iframe{display:block;width:100%;aspect-ratio:520/645;border:1px solid var(--line);border-radius:8px;background:#101318}
-  #game-ad{width:100%;max-width:520px;margin:14px auto 0}
-  #game-ad[hidden]{display:none}
-  #game-ad hr{border:0;border-top:1px solid var(--line);margin:0 0 10px}
-  #game-ad .ad-label{margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--dim);text-align:center}
 </style>
 </head>
 <body>
@@ -46,21 +42,9 @@
     <a id="home-link" href="/">首页 ↗</a>
   </header>
   <iframe id="frame" src="snake.html" title="贪吃蛇"></iframe>
-  <!-- 游戏下面：Adsterra native banner -->
-  <div id="game-ad"></div>
+  <!-- Adsterra native banner 已暂时撤下（2026-12-26，等收录稳定后再放）：
+       恢复时加回 <div id="game-ad"></div>，并重新注入「下面为广告」标签与 native banner 脚本 -->
 </div>
-<script>
-  (function () {
-    var box = document.getElementById('game-ad');
-    box.innerHTML = '<hr><p class="ad-label">下面为广告</p>' +
-      '<div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>';
-    var s = document.createElement('script');
-    s.async = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.src = 'https://bauval.org/21/d965ab7ff1d035e63702c8036ebc5f14';
-    box.appendChild(s);
-  })();
-</script>
 <script>
   const frame = document.getElementById('frame');
   document.querySelectorAll('.tabs button').forEach(btn => {
