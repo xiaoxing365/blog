@@ -422,9 +422,7 @@ html[data-theme="dark"] body:has(#links-page) .navbar-custom .theme-btn[aria-pre
 
 ### Cookie
 
-本站使用 **Adsterra** 广告，其可能使用 cookie。
-
-除上述广告服务设置的 Cookie 外，本站点自身不主动写入 Cookie。你可以在浏览器设置中随时清除或禁用 Cookie，本站的主要内容不受影响。
+本站不使用 Cookie，第三方 API 可能使用 Cookie。你可以在浏览器设置中随时清除或禁用 Cookie，本站的主要内容不受影响。
 
 ### 外部链接
 
@@ -438,7 +436,7 @@ html[data-theme="dark"] body:has(#links-page) .navbar-custom .theme-btn[aria-pre
 
 若有疑问，麻烦邮件联系：<a href="mailto:mcxiaoxing365@163.com">mcxiaoxing365@163.com</a>
 
-<small>最后更新：2026-12-20</small>
+<small>最后更新：2026-12-26</small>
 
 </div>
 

@@ -8,7 +8,7 @@
 
 - [关于](https://xiaoxing365.com/about/): 了解小兴365——一个记录建站踩坑、Cloudflare 规则、Hexo 主题、DNS、SSL 与硬件验证的个人技术博客，以及博主的工具站和联系方式。
 - [友情链接](https://xiaoxing365.com/friends/): 小兴365 的友情链接，欢迎交换友链，一起分享技术、生活与思考。
-- [隐私政策](https://xiaoxing365.com/privacy/): 小兴365 的隐私政策，说明本站使用的广告服务、Cookie 使用情况，以及你可以如何选择退出。
+- [隐私政策](https://xiaoxing365.com/privacy/): 小兴365 的隐私政策，说明本站的 Cookie 使用情况与外部链接处理方式。
 
 ## 文章
 
