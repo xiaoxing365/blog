@@ -23,7 +23,10 @@
   let t = 0, last = 0, tries = 0, hits = 0, netTimes = 0;
   let mx = -999, my = -999, cx = -999, cy = -999, inside = false;
   let grab = 0, shake = 0, stun = 0, hitFlash = 0, throwCd = 0, nearCd = 0, spawnCd = 0;
-  let won = false, gaveUp = false, winT = 0, playTime = 0, winReason = '', level = 1, menCount = 1, started = false;
+  let won = false, gaveUp = false, defeated = false, winT = 0, playTime = 0, winReason = '', level = 1, menCount = 1, started = false;
+  let playerHits = 0;
+  let invT = 0;             // 被流星砸中后的闪烁无敌剩余秒数
+  let kbX = 0, kbY = 0;     // 被小人扔来的东西砸中时的光标击退偏移（指数衰减）
   let men = [], aliveCache = [], activeSet = new Set();
   let props = [], decoys = [], puffs = [], slashes = [], floats = [];
   let arrows = [], sparks = [], blades = [], craters = [], beams = [];
@@ -35,8 +38,10 @@
     holder:null, t:20, fireCd:0, aim:-Math.PI/2, lockAngle:-Math.PI/2,
     locked:false, swing:0, warnT:0, pickCd:0, glow:0, on:false
   };
-  const press = {active:false, sx:0, sy:0, t:0, mode:'none', lx:0, ly:0, travel:0, knifeCd:0, pendingGrab:-1};
-  const bow = {drawing:false, sx:0, sy:0, mx:0, my:0, power:0};
+  // rawx/rawy：按下时的真实指针（雪天 cx/cy 有低通延迟）；touch：触屏长按出刀/弓；kx/ky/krx/kry：长按满 1s 进刀模式时的起点
+  const press = {active:false, sx:0, sy:0, rawx:0, rawy:0, touch:false, kx:0, ky:0, krx:0, kry:0, t:0, mode:'none', lx:0, ly:0, travel:0, knifeCd:0, pendingGrab:-1};
+  // ox/oy：拉弓的真实指针起点，雪天不受 cx/cy 延迟影响
+  const bow = {drawing:false, sx:0, sy:0, ox:0, oy:0, mx:0, my:0, power:0};
   const net = {state:'idle', x:0, y:0, vx:0, vy:0, r:36, rot:0,
                t:0, cd:8, cx:0, cy:0, angle:0, angVel:0, radius:0,
                life:0, trail:[], flung:false, owner:null};
@@ -189,7 +194,8 @@
     menCount = clamp(Math.floor(Number(count)) || 1, 1, 10000);
     level = clamp(Math.floor(Number(lv)) || 1, 1, 10000);
     t = 0; tries = 0; hits = 0; netTimes = 0;
-    won = false; gaveUp = false; winT = 0; playTime = 0; winReason = '';
+    won = false; gaveUp = false; defeated = false; winT = 0; playTime = 0; winReason = '';
+    playerHits = 0; invT = 0; kbX = 0; kbY = 0;
     if(giveupEl){ giveupEl.value = ''; giveupEl.style.display = ''; }
     grab = 0; shake = 0; stun = 0; hitFlash = 0;
     throwCd = 0; nearCd = 0; spawnCd = 0;
@@ -292,10 +298,28 @@
     stun = 0; hitFlash = 0;
     if(giveupEl){ giveupEl.value = ''; giveupEl.style.display = 'none'; if(giveupEl.blur) giveupEl.blur(); }
   }
-  function hitCursor(x,y,msg){
+  function lose(reason){
+    if(won) return;
+    defeated = true;
+    won = true; winT = 0; winReason = reason || '被击倒';
+    showEndAd();
+    press.active = false; press.mode = 'none'; press.pendingGrab = -1;
+    bow.drawing = false; rightDown = false; showHold('');
+    net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
+    stun = 0; hitFlash = 0;
+    if(giveupEl) giveupEl.style.display = 'none';
+  }
+  function hitCursor(x,y,msg,inv){
+    if(won || invT > 0) return;   // 闪烁无敌期间不再受伤
+    playerHits++;
     stun = Math.max(stun, 0.78); hitFlash = 0.3; shake = Math.max(shake, 0.45);
     puff(x, y, '#e06375', 12);
     floatTxt(x, y-28, msg || pick(['啪！','挨砸了吧','别乱伸手','疼不疼']), '#e06375');
+    if(playerHits >= 3) lose('被击中三次');
+    else {
+      floatTxt(x, y-48, (playerHits===2 ? '再中一次就输 · ' : '再中两次就输 · ') + playerHits + '/3', '#e06375');
+      if(inv) invT = inv;
+    }
   }
 
   function tryFullscreen(){
@@ -471,10 +495,16 @@
       if(wind.t > 0) o.vx += wind.dir*wind.power*dt*2.2;
       o.x += o.vx*dt; o.y += o.vy*dt;
       o.rot += o.angVel*dt;
+      // 被扔来的东西砸中只把光标击退，不算被击中
       if(!o.hit && inside && !netHoldsMouse() && stun<=0 &&
          Math.hypot(o.x-cx, o.y-cy) < o.r+20){
         o.hit = true;
-        hitCursor(o.x, o.y);
+        const kdx = cx-o.x, kdy = cy-o.y, kd = Math.hypot(kdx,kdy) || 1;
+        kbX = clamp(kbX + kdx/kd*90, -180, 180);
+        kbY = clamp(kbY + kdy/kd*90, -180, 180);
+        shake = Math.max(shake, 0.25);
+        puff(o.x, o.y, '#c7cfd9', 8);
+        floatTxt(cx, cy-30, pick(['被砸退了','击退！','咚！']), '#5b6472');
       }
       if(o.y + o.r >= floor){
         o.y = floor - o.r;
@@ -760,7 +790,7 @@
         puff(m.x, m.y, '#ff9b3d', 12);
         shake = Math.max(shake, 0.4);
         if(inside && !netHoldsMouse() && Math.hypot(cx-m.x, cy-m.y) < 55)
-          hitCursor(m.x, m.y, '流星砸中！');
+          hitCursor(m.x, m.y, '流星砸中！', 2.0);
       }
     }
     meteorQ = meteorQ.filter(m=>m.t > -0.35);
@@ -806,14 +836,37 @@
     // 雪天鼠标同样迟缓：有效坐标低通跟随真实指针
     const lag = weather==='snow' ? 1-Math.exp(-dt*4.2) : 1;
     cx += (mx-cx)*lag; cy += (my-cy)*lag;
+    invT = Math.max(0, invT-dt);
+    if(kbX || kbY){
+      cx = clamp(cx + kbX, 0, W); cy = clamp(cy + kbY, 0, H);
+      const k = Math.exp(-dt*6);
+      kbX *= k; kbY *= k;
+      if(Math.abs(kbX) < 0.5) kbX = 0;
+      if(Math.abs(kbY) < 0.5) kbY = 0;
+    }
 
     if(press.active){
       press.t += dt;
       press.knifeCd = Math.max(0, press.knifeCd-dt);
-      if(press.mode==='pending' && press.t >= 1.5 && !netHoldsMouse() && stun<=0 && toolBan<=0){
+      const canTool = !netHoldsMouse() && stun<=0 && toolBan<=0;
+      if(press.touch){
+        // 触屏：长按 1s 进刀模式（直线，长度=手指滑出距离，封顶约 3cm），继续按到 1.5s 转弓
+        if(press.mode==='pending' && press.t >= 1.0 && canTool){
+          press.mode = 'knife';
+          press.kx = cx; press.ky = cy; press.krx = mx; press.kry = my;
+        } else if(press.mode==='knife' && press.t >= 1.5 && canTool){
+          press.mode = 'bow';
+          bow.drawing = true; bow.sx = cx; bow.sy = cy;
+          bow.ox = mx; bow.oy = my; bow.mx = mx; bow.my = my;
+          const m0 = aliveMen()[0];
+          if(m0) say(m0, '弓拉好了，拖一下再松手～', 1.3);
+          puff(cx, cy, '#7fa8d8', 5);
+        }
+      } else if(press.mode==='pending' && press.t >= 1.5 && canTool){
         press.mode = 'bow';
         bow.drawing = true; bow.sx = press.sx; bow.sy = press.sy;
-        bow.mx = cx; bow.my = cy;
+        bow.ox = press.rawx; bow.oy = press.rawy;
+        bow.mx = mx; bow.my = my;
         const m0 = aliveMen()[0];
         if(m0) say(m0, '弓拉好了，拖一下再松手～', 1.3);
         puff(press.sx, press.sy, '#7fa8d8', 5);
@@ -1156,8 +1209,8 @@
   }
   function drawBow(){
     if(!bow.drawing) return;
-    const pull = Math.min(115, Math.hypot(bow.mx-bow.sx, bow.my-bow.sy));
-    const shoot = Math.atan2(bow.my-bow.sy, bow.mx-bow.sx) + Math.PI;
+    const pull = Math.min(115, Math.hypot(bow.mx-bow.ox, bow.my-bow.oy));
+    const shoot = Math.atan2(bow.my-bow.oy, bow.mx-bow.ox) + Math.PI;
     const power = clamp(pull/115,0,1);
     const L = 44 + power*14;
     ctx.save();
@@ -1197,15 +1250,19 @@
     }
   }
   function drawPressCharge(){
-    if(!press.active || press.mode!=='pending') return;
+    if(!press.active) return;
+    if(!(press.mode==='pending' || (press.touch && press.mode==='knife'))) return;
     const k = clamp(press.t/1.5,0,1);
     ctx.save();
     ctx.strokeStyle='rgba(43,48,58,.12)'; ctx.lineWidth=2;
     ctx.beginPath(); ctx.arc(press.sx,press.sy,22,0,6.283); ctx.stroke();
     ctx.strokeStyle= k>0.85 ? '#3aa6e8' : '#9aa4b3'; ctx.lineWidth=2.4;
     ctx.beginPath(); ctx.arc(press.sx,press.sy,22,-Math.PI/2,-Math.PI/2+k*6.283); ctx.stroke();
+    const txt = press.touch
+      ? (press.mode==='knife' ? '刀已就绪 · 1.5s 换弓' : '长按 1s 直线出刀 · 1.5s 出弓')
+      : '滑动出刀 · 长按1.5s出弓';
     ctx.fillStyle='#9aa3b2'; ctx.font='11px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.textAlign='center'; ctx.fillText('滑动出刀 · 长按1.5s出弓', press.sx, press.sy-32);
+    ctx.textAlign='center'; ctx.fillText(txt, press.sx, press.sy-32);
     ctx.textAlign='left'; ctx.restore();
   }
   function drawLaserCannon(x, y, angle, alpha){
@@ -1377,7 +1434,7 @@
       ctx.textAlign='center'; ctx.fillText(f.txt, f.x, f.y);
       ctx.textAlign='left'; ctx.globalAlpha=1;
     }
-    if(gaveUp){
+    if(gaveUp || defeated){
       ctx.save(); ctx.translate(W/2, H/2-86);
       ctx.strokeStyle='#e06375'; ctx.lineWidth=5; ctx.lineCap='round';
       ctx.beginPath(); ctx.moveTo(-18,-18); ctx.lineTo(18,18);
@@ -1390,13 +1447,15 @@
       drawSprite(idleImg, 2, 0, 0, 1, 0, 1);
       ctx.restore();
     }
-    ctx.fillStyle= gaveUp ? '#5b6472' : '#e06375';
+    ctx.fillStyle= (gaveUp && !defeated) ? '#5b6472' : '#e06375';
     ctx.font='700 42px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.textAlign='center'; ctx.fillText(gaveUp ? '认输了' : '抓住了', W/2, H/2+10);
+    ctx.textAlign='center'; ctx.fillText(defeated ? '被击倒了' : (gaveUp ? '认输了' : '抓住了'), W/2, H/2+10);
     ctx.fillStyle='#5b6472'; ctx.font='14px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText(gaveUp
-      ? HUD_COUNT()+' · 已击败 '+(men.length-aliveMen().length)+'/'+men.length+' · 用时 '+playTime.toFixed(1)+'s'
-      : HUD_COUNT()+' · 最后一击：'+winReason+' · 用时 '+playTime.toFixed(1)+'s · 尝试 '+tries+' 次', W/2, H/2+42);
+    ctx.fillText(defeated
+      ? HUD_COUNT()+' · 已击败 '+(men.length-aliveMen().length)+'/'+men.length+' · 用时 '+playTime.toFixed(1)+'s · 被击中 3 次'
+      : (gaveUp
+        ? HUD_COUNT()+' · 已击败 '+(men.length-aliveMen().length)+'/'+men.length+' · 用时 '+playTime.toFixed(1)+'s'
+        : HUD_COUNT()+' · 最后一击：'+winReason+' · 用时 '+playTime.toFixed(1)+'s · 尝试 '+tries+' 次'), W/2, H/2+42);
     ctx.fillStyle='#9aa3b2'; ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('点击返回选难度 / 按 R 再来一局', W/2, H/2+72);
     ctx.textAlign='left';
@@ -1487,7 +1546,8 @@
     drawPressCharge();
     drawLaser();
 
-    if(inside && !netHoldsMouse()){
+    // 被流星砸中后闪烁无敌 2 秒
+    if(inside && !netHoldsMouse() && (invT<=0 || Math.floor(t*10)%2===0)){
       const c = stun>0 ? '#e06375' : '#2b303a';
       const r = grab>0 ? 10+(0.25-grab)*40 : 16;
       ctx.strokeStyle = c; ctx.lineWidth = stun>0 ? 3 : 2;
@@ -1513,6 +1573,22 @@
     ctx.restore();
   }
 
+  // 刀只认小人身体/头部：精灵可见像素占 16 格里的 x3~12、y0~15，换算成以中心为原点 ±5SC × ±8SC 的矩形。
+  // 不用大圆（旧半径 8SC+8）也不认定身时半径 9.92SC 的蓝圈——刀线真穿过这个矩形才算砍中。
+  function bladeHitsMan(m, x1, y1, x2, y2){
+    const hw = 5*SC, hh = 8*SC;
+    const dx = x2-x1, dy = y2-y1;
+    let t0 = 0, t1 = 1;
+    const p = [-dx, dx, -dy, dy];
+    const q = [x1-(m.x-hw), (m.x+hw)-x1, y1-(m.y-hh), (m.y+hh)-y1];
+    for(let i=0;i<4;i++){
+      if(Math.abs(p[i]) < 1e-9){ if(q[i] < 0) return false; continue; }
+      const r = q[i]/p[i];
+      if(p[i] < 0){ if(r > t1) return false; if(r > t0) t0 = r; }
+      else { if(r < t0) return false; if(r < t1) t1 = r; }
+    }
+    return true;
+  }
   function slashKnife(x1,y1,x2,y2){
     const len = Math.hypot(x2-x1,y2-y1);
     if(len < 6) return;
@@ -1549,7 +1625,7 @@
     // 一刀可同时砍中所有命中的小人
     let hitAny = false;
     for(const m of aliveMen()){
-      if(nearSeg(m.x,m.y,x1,y1,x2,y2,16*SC*0.5+8)){
+      if(bladeHitsMan(m, x1, y1, x2, y2)){
         killMan(m, '被刀砍中');
         hitAny = true;
       }
@@ -1558,7 +1634,7 @@
     if(cut) shake=Math.max(shake,0.2);
   }
   function fireArrow(){
-    const dx = bow.sx - bow.mx, dy = bow.sy - bow.my;
+    const dx = bow.ox - bow.mx, dy = bow.oy - bow.my;
     const pull = Math.min(115, Math.hypot(dx,dy));
     if(pull < 18) return false;
     const len = Math.hypot(dx,dy) || 1;
@@ -1638,6 +1714,14 @@
       if(Math.random()<0.5 && throwCd<=0 && m.freezeT<=0 && m.slipT<=0) throwProp(m);
     }
   }
+  function touchKnifeSlash(){
+    const fx = mx - press.krx, fy = my - press.kry;
+    const d = Math.hypot(fx, fy);
+    if(d < 6) return;
+    const maxLen = Math.min(W, H) * 0.42; // 约 3cm（手机屏宽按约 7cm 估）
+    const len = Math.min(d, maxLen);
+    slashKnife(press.kx, press.ky, press.kx + fx/d*len, press.ky + fy/d*len);
+  }
   function pointerPos(e){
     const px = mx, py = my;
     mx = e.clientX; my = e.clientY; inside = true;
@@ -1651,11 +1735,17 @@
       }
     }
     if(!started || won || !press.active) return;
+    if(press.touch){
+      // 触屏：刀只走一条直线；弓用真实手指位置拉
+      if(press.mode==='knife' && toolBan<=0) touchKnifeSlash();
+      else if(press.mode==='bow'){ bow.mx = mx; bow.my = my; }
+      return;
+    }
     if(press.mode==='knife' && toolBan<=0){
       slashKnife(press.lx, press.ly, cx, cy);
       press.lx = cx; press.ly = cy;
     } else if(press.mode==='bow'){
-      bow.mx = cx; bow.my = cy;
+      bow.mx = mx; bow.my = my;
     } else if(press.mode==='pending'){
       const d = Math.hypot(cx-press.sx, cy-press.sy);
       press.travel = Math.max(press.travel, d);
@@ -1692,6 +1782,8 @@
     if(press.pendingGrab > 0){ press.pendingGrab = -1; doGrab(); }
     if(netHoldsMouse() || stun > 0) return;
     press.active = true; press.sx = cx; press.sy = cy;
+    press.rawx = mx; press.rawy = my;
+    press.touch = (e.pointerType === 'touch');
     press.t = 0; press.mode = 'pending'; press.travel = 0;
     press.lx = cx; press.ly = cy; press.knifeCd = 0;
   });
