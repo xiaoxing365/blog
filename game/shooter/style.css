@@ -19,3 +19,17 @@
   #score{color:var(--ink);font-variant-numeric:tabular-nums}
   .ad-tag{font-size:14px;color:var(--dim);letter-spacing:2px;margin-top:10px;text-align:center}
   .game-ad{width:100%;margin-top:6px}
+
+/* 手机上 native banner 保持和 PC 一样的 4 列横行（Adsterra 默认窄屏会缩成 1 列竖叠，约 1260px 高），
+   广告区约占手机一屏的 1/3。选择器带 html body 是为了压过广告脚本动态注入的同名 class 规则。 */
+@media (max-width: 768px) {
+  html body #container-d965ab7ff1d035e63702c8036ebc5f14 .container-d965ab7ff1d035e63702c8036ebc5f14__bn-container {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+    width: 25% !important;
+    padding: 4px !important;
+  }
+  html body #container-d965ab7ff1d035e63702c8036ebc5f14 .container-d965ab7ff1d035e63702c8036ebc5f14__bn {
+    max-width: none !important;
+  }
+}
