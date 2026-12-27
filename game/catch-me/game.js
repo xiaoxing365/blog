@@ -12,6 +12,8 @@
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const holdEl = document.getElementById('hold'), menuEl = document.getElementById('menu');
   const giveupEl = document.getElementById('giveup');
+  const endAdEl = document.getElementById('end-ad'), adWrapEl = document.querySelector('.ad-wrap');
+  const endRestartEl = document.getElementById('end-restart');
   const subEl = document.getElementById('sub');
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
   const rnd = (a,b) => a + Math.random()*(b-a);
@@ -222,14 +224,28 @@
   function startGame(count, lv){
     started = true;
     menuEl.style.display = 'none';
+    hideEndAd();
     document.body.classList.add('playing');
     reset(count, lv);
     tryFullscreen();
+  }
+  function showEndAd(){
+    if(!endAdEl || !adWrapEl) return;
+    endAdEl.appendChild(adWrapEl);
+    endAdEl.style.display = 'block';
+    if(endRestartEl) endRestartEl.style.display = 'block';
+  }
+  function hideEndAd(){
+    if(!endAdEl || !adWrapEl) return;
+    if(adWrapEl.parentElement !== menuEl) menuEl.appendChild(adWrapEl);
+    endAdEl.style.display = 'none';
+    if(endRestartEl) endRestartEl.style.display = 'none';
   }
   function backToMenu(){
     started = false; won = false;
     document.body.classList.remove('playing');
     menuEl.style.display = 'flex';
+    hideEndAd();
     showHold('');
     if(giveupEl){ giveupEl.value = ''; giveupEl.style.display = ''; if(giveupEl.blur) giveupEl.blur(); }
     const cn = document.getElementById('countNum'), dn = document.getElementById('diffNum');
@@ -258,6 +274,7 @@
   function win(reason){
     if(won) return;
     won = true; winT = 0; winReason = reason;
+    showEndAd();
     if(giveupEl) giveupEl.style.display = 'none';
     press.active = false; press.mode = 'none'; press.pendingGrab = -1;
     bow.drawing = false; rightDown = false; showHold('');
@@ -268,6 +285,7 @@
     if(!started || won) return;
     gaveUp = true;
     won = true; winT = 0; winReason = '认输';
+    showEndAd();
     press.active = false; press.mode = 'none'; press.pendingGrab = -1;
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
@@ -1722,6 +1740,10 @@
   syncPair(countRange, countNum); syncPair(diffRange, diffNum);
   function confirmStart(){ startGame(clampInput(countNum), clampInput(diffNum)); }
   startBtn.addEventListener('click', confirmStart);
+  if(endRestartEl){
+    endRestartEl.addEventListener('pointerdown', e => e.stopPropagation());
+    endRestartEl.addEventListener('click', ()=>{ if(started) startGame(menCount, level); });
+  }
   giveupEl.addEventListener('input', ()=>{
     if(giveupEl.value.trim().toLowerCase() === 'fuck') surrender();
   });
