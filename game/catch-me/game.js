@@ -22,6 +22,9 @@
   const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 
   let W = 0, H = 0, SC = 6, DPR = 1;
+  // 活动边界：给精灵留出半个身位，贴边时身体不被窗口裁掉
+  const edgeX = () => Math.min(8*SC + 6, W/2 - 12);
+  const edgeY = () => Math.min(8*SC + 6, H/2 - 12);
   let t = 0, last = 0, tries = 0, hits = 0, netTimes = 0;
   let mx = -999, my = -999, cx = -999, cy = -999, inside = false;
   let grab = 0, shake = 0, stun = 0, hitFlash = 0, throwCd = 0, nearCd = 0, spawnCd = 0;
@@ -137,10 +140,10 @@
   function makeMan(id, nearX, nearY){
     let x, y, k=0;
     do{
-      x = rnd(60, W-60); y = rnd(60, H-60); k++;
+      x = rnd(edgeX(), W-edgeX()); y = rnd(edgeY(), H-edgeY()); k++;
     } while(Math.hypot(x-cx, y-cy) < 150 && k < 24);
-    return {id, x:nearX!==undefined?clamp(nearX,40,W-40):x,
-            y:nearY!==undefined?clamp(nearY,40,H-40):y,
+    return {id, x:nearX!==undefined?clamp(nearX,edgeX(),W-edgeX()):x,
+            y:nearY!==undefined?clamp(nearY,edgeY(),H-edgeY()):y,
             vx:0, vy:0, face:1, anim:0,
             trick:'normal', trickT:0, guard:0, bubble:'', bubbleT:0,
             ghost:[], wallCd:0, freezeT:0, clickGuard:0,
@@ -187,7 +190,7 @@
     ctx.imageSmoothingEnabled = false;
     SC = clamp(Math.min(W,H)/88, 4.6, 7.2);
     if(cx < 0){ cx = W/2; cy = H/2; mx = cx; my = cy; }
-    for(const m of men){ m.x = clamp(m.x, 40, W-40); m.y = clamp(m.y, 40, H-40); }
+    for(const m of men){ m.x = clamp(m.x, edgeX(), W-edgeX()); m.y = clamp(m.y, edgeY(), H-edgeY()); }
     for(const o of props){ o.x = clamp(o.x,20,W-20); o.y = clamp(o.y,20,H-20); }
   }
   window.addEventListener('resize', resize);
@@ -474,8 +477,8 @@
     let nx, ny, k=0;
     do{
       const a = rnd(0,6.283), r = rnd(Math.min(W,H)*0.28, Math.min(W,H)*0.44);
-      nx = clamp(W/2 + Math.cos(a)*r, 50, W-50);
-      ny = clamp(H/2 + Math.sin(a)*r, 50, H-50);
+      nx = clamp(W/2 + Math.cos(a)*r, edgeX(), W-edgeX());
+      ny = clamp(H/2 + Math.sin(a)*r, edgeY(), H-edgeY());
       k++;
     } while(Math.hypot(nx-cx,ny-cy) < 130 && k < 20);
     m.x = nx; m.y = ny; m.vx = 0; m.vy = 0;
@@ -486,8 +489,8 @@
     decoys.length = 0;
     for(let i=0;i<3;i++){
       const a = rnd(0,6.283);
-      decoys.push({x:clamp(m.x+Math.cos(a)*rnd(45,100),36,W-36),
-                   y:clamp(m.y+Math.sin(a)*rnd(45,100),36,H-36),
+      decoys.push({x:clamp(m.x+Math.cos(a)*rnd(45,100),edgeX(),W-edgeX()),
+                   y:clamp(m.y+Math.sin(a)*rnd(45,100),edgeY(),H-edgeY()),
                    vx:Math.cos(a)*rnd(90,160), vy:Math.sin(a)*rnd(90,160),
                    face:1, anim:rnd(0,1), life:2.4});
     }
@@ -1048,7 +1051,7 @@
       }
       if(Math.abs(m.vx)>22) m.face = m.vx>0 ? 1 : -1;
       m.anim += dt*(Math.hypot(m.vx,m.vy)/95);
-      m.x = clamp(m.x, 38, W-38); m.y = clamp(m.y, 38, H-38);
+      m.x = clamp(m.x, edgeX(), W-edgeX()); m.y = clamp(m.y, edgeY(), H-edgeY());
 
       // 小人拾取 / 抢夺镭射炮
       if(full && !frozen && m.slipT<=0 && laser.pickCd<=0){
@@ -1065,8 +1068,8 @@
       if(inside && d < 46 && m.guard<=0 && m.trick!=='freeze' && m.freezeT<=0 &&
          m.slipT<=0 && m.clickGuard<=0 && !netHoldsMouse()){
         const a = Math.atan2(dy,dx);
-        m.x = clamp(m.x+Math.cos(a)*26, 38, W-38);
-        m.y = clamp(m.y+Math.sin(a)*26, 38, H-38);
+        m.x = clamp(m.x+Math.cos(a)*26, edgeX(), W-edgeX());
+        m.y = clamp(m.y+Math.sin(a)*26, edgeY(), H-edgeY());
         m.vx = Math.cos(a)*260*snowMul; m.vy = Math.sin(a)*260*snowMul;
         m.guard = 0.45;
         if(full) escapeBurst(m);

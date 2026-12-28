@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小游戏</title>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<style>
+  :root{--bg:#101318;--panel:#151920;--line:#262c36;--ink:#e8ecf2;--dim:#7d8796;--accent:#6fd3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;justify-content:center;padding:28px 16px 40px;-webkit-tap-highlight-color:transparent}
+  #app{width:100%;max-width:640px}
+  header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  header b{font-size:20px;font-weight:600;letter-spacing:3px}
+  header a{color:var(--dim);font-size:12px;text-decoration:none}
+  header a:hover{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:18px 16px;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card b{display:block;font-size:16px;font-weight:600;letter-spacing:1px;margin-bottom:6px}
+  .card span{display:block;font-size:12px;line-height:1.7;color:var(--dim)}
+  .card em{display:inline-block;margin-top:12px;font-style:normal;font-size:11px;letter-spacing:1px;color:var(--accent)}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}.card{padding:16px 14px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><b>小游戏</b><a href="/">首页 ↗</a></header>
+  <div class="grid">
+    <a class="card" href="/game/snake/">
+      <b>贪吃蛇</b>
+      <span>方向键 / WASD 移动，吃食物变长，别撞墙也别咬到自己。</span>
+      <em>开始 ›</em>
+    </a>
+    <a class="card" href="/game/gomoku/">
+      <b>五子棋</b>
+      <span>15×15 棋盘，和电脑轮流落子，先连成五子的一方获胜。</span>
+      <em>开始 ›</em>
+    </a>
+    <a class="card" href="/game/shooter/">
+      <b>飞机大战</b>
+      <span>单人 / 双人合作，自动开火躲弹幕，漏机或血尽即结束。</span>
+      <em>开始 ›</em>
+    </a>
+    <a class="card" href="/game/catch-me/">
+      <b>抓住我</b>
+      <span>追着点小人、挥刀拉弓，扛住天灾和镭射炮，把所有小人抓住。</span>
+      <em>开始 ›</em>
+    </a>
+  </div>
+</div>
+</body>
+</html>
