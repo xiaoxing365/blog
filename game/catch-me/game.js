@@ -2,6 +2,8 @@
   'use strict';
   const g = window['__ck'+'Guard'+'19'];
   if(!g || g.k !== 0x5A17C3) throw new Error('ERR_TOKEN_00');
+  const sfx = window.GSfx || { play(){}, bgm(){}, laser(){} };
+  sfx.init('catchme');
 
   // CC0 精灵：run 10 帧、idle 2 帧，均为 16x16
   const RUN_SRC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAQCAYAAACRBXRYAAABH0lEQVRoge1Zyw7DIAyDaf//y+wwbWIVZRCncQL1pQ/JJDEupWlO66JU55mWRVyY6Pe8MAE2PxUpUSd+dL6Jfo/REdAMDPnlQ82/96ziR+eb6tc1ILruCvkaAuSKLi6DVD/KD6Vfy4DfAg73RoHyU1ISQAh2/Vvpd7YCogUwBWhhNgd2/dvo130FO8KMAB4mzBvc6jdqQMvtjEcDRdoOhtKvZUC22Gyw699Kv14fcBW0NsDRJ3kZWBgQ7GeKG6po3BtvUB/g1if1LL8+Svln16M8JDZavwe+ZBytPjg0jkYSGgaezUXTgMh40R5gqVn/xYb+pLDFt+LVfLQRfOR40FDDVCPxVPTTSpzFvQLICiw18PL69f6E3JBDQ78t5uAFPF178r1RAAMAAAAASUVORK5CYII=';
@@ -233,6 +235,7 @@
     hideEndAd();
     document.body.classList.add('playing');
     reset(count, lv);
+    sfx.bgm('catchme');
     tryFullscreen();
   }
   function showEndAd(){
@@ -249,6 +252,7 @@
   }
   function backToMenu(){
     started = false; won = false;
+    sfx.bgm(null); sfx.laser(false);
     document.body.classList.remove('playing');
     menuEl.style.display = 'flex';
     hideEndAd();
@@ -267,6 +271,7 @@
     m.dead = true; m.deadT = 0; m.bubble = ''; m.bubbleT = 0;
     refreshAlive();
     puff(m.x, m.y, '#e06375', 24); puff(m.x, m.y, '#ffd166', 10);
+    sfx.play('kill');
     floatTxt(m.x, m.y-16*SC/2-12, why==='被刀砍中'?'一刀致命':'3/3', '#e06375');
     if(net.owner === m.id && net.state !== 'idle'){
       net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
@@ -286,6 +291,7 @@
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
     stun = 0; hitFlash = 0;
+    sfx.play('win'); sfx.bgm(null); sfx.laser(false);
   }
   function surrender(){
     if(!started || won) return;
@@ -296,6 +302,7 @@
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
     stun = 0; hitFlash = 0;
+    sfx.play('surrender'); sfx.bgm(null); sfx.laser(false);
     if(giveupEl){ giveupEl.value = ''; giveupEl.style.display = 'none'; if(giveupEl.blur) giveupEl.blur(); }
   }
   function lose(reason){
@@ -307,6 +314,7 @@
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
     stun = 0; hitFlash = 0;
+    sfx.play('lose'); sfx.bgm(null); sfx.laser(false);
     if(giveupEl) giveupEl.style.display = 'none';
   }
   function hitCursor(x,y,msg,inv){
@@ -314,6 +322,7 @@
     playerHits++;
     stun = Math.max(stun, 0.78); hitFlash = 0.3; shake = Math.max(shake, 0.45);
     puff(x, y, '#e06375', 12);
+    sfx.play('hurt');
     floatTxt(x, y-28, msg || pick(['啪！','挨砸了吧','别乱伸手','疼不疼']), '#e06375');
     if(playerHits >= 3) lose('被击中三次');
     else {
@@ -362,6 +371,7 @@
     netTimes++;
     say(m, pick(['别动，网住你了～','来张网吧','这回跑不掉了']), 1.2);
     puff(m.x, m.y, '#aeb7c4', 6);
+    sfx.play('netThrow');
   }
   function updateNet(dt){
     if(net.state === 'idle'){
@@ -391,6 +401,7 @@
         net.radius = Math.max(75, Math.hypot(cx-net.cx, cy-net.cy));
         stun = Math.max(stun, 0.35);
         toolBan = 30;
+        sfx.play('netCatch');
         floatTxt(cx, cy-42, '工具禁用 30s', '#e06375');
         if(owner) say(owner, pick(['网到了！','工具先没收 30s','乖乖转圈吧']), 1.0);
         shake = 0.35;
@@ -428,6 +439,7 @@
         net.vy = Math.cos(net.angle)*v;
         net.state = 'fling'; net.life = 1.5; net.flung = true;
         shake = 0.9; stun = 1.05; hitFlash = 0.4;
+        sfx.play('fling');
         floatTxt(net.x, net.y-34, '飞出去咯～！', '#e06375');
         if(owner) say(owner, '拜拜～', 1.0);
         puff(net.x, net.y, '#e06375', 14);
@@ -467,6 +479,7 @@
       k++;
     } while(Math.hypot(nx-cx,ny-cy) < 130 && k < 20);
     m.x = nx; m.y = ny; m.vx = 0; m.vy = 0;
+    sfx.play('blink');
     say(m, pick(ESCAPE_TALK), 1.1);
   }
   function spawnDecoys(m){
@@ -504,6 +517,7 @@
         kbY = clamp(kbY + kdy/kd*90, -180, 180);
         shake = Math.max(shake, 0.25);
         puff(o.x, o.y, '#c7cfd9', 8);
+        sfx.play('knock');
         floatTxt(cx, cy-30, pick(['被砸退了','击退！','咚！']), '#5b6472');
       }
       if(o.y + o.r >= floor){
@@ -547,6 +561,7 @@
             say(m, pick(['动不了了…','中箭了！3 秒','别动，冻住啦']), 1.4);
             floatTxt(m.x, m.y-16*SC/2-12, '定身 3s', '#3aa6e8');
             puff(m.x, m.y, '#6fd3ff', 14);
+            sfx.play('arrowHit');
             break;
           }
         }
@@ -556,6 +571,7 @@
         const hx = clamp(a.x, 9, W-9), hy = clamp(a.y, 9, H-9);
         sparks.push({x:hx, y:hy, angle:a.angle, life:0.95, rot:rnd(0,6.28)});
         puff(hx, hy, '#ff9b3d', 7);
+        sfx.play('arrowWall');
         shake = 0.25;
       }
     }
@@ -582,6 +598,7 @@
     laser.locked = false; laser.fireCd = 0; laser.warnT = 0;
     laser.swing = 0; laser.pickCd = 0;
     laser.spawnCd = 60;
+    sfx.play('laserDrop');
     floatTxt(laser.x, 86, '镭射炮掉落！', '#e06375');
     return true;
   }
@@ -592,6 +609,7 @@
     laser.vx = rnd(-90, 90); laser.vy = -140; laser.rot = 0;
     laser.t = 20; laser.fireCd = 0.4; laser.warnT = 0;
     laser.pickCd = 0.8;
+    sfx.play('laserExpire');
   }
   function expireLaser(){
     puff(laser.x, laser.y, '#e06375', 10);
@@ -604,6 +622,7 @@
     laser.locked = false; laser.fireCd = 0.05; laser.swing = 0; laser.warnT = 0;
     laser.pickCd = 1.2;
     if(m) say(m, '炮被抢走了！', 1.0);
+    sfx.play('laserPick');
     floatTxt(cx, cy-34, '镭射炮 · 20s', '#e06375');
     puff(laser.x, laser.y, '#e06375', 8);
   }
@@ -613,6 +632,7 @@
     laser.fireCd = rnd(0.9, 1.6)*cfg().throwMul; laser.warnT = 0;
     laser.pickCd = 1.2;
     say(m, pick(['这炮归我啦～','尝尝激光','别抢我的炮']), 1.1);
+    sfx.play('laserPick');
     puff(m.x, m.y, '#e06375', 8);
   }
   function fireLaser(angle, m){
@@ -621,6 +641,7 @@
     beams.push({x1:ox, y1:oy, x2:end.x, y2:end.y, life:0.22, max:0.22});
     sparks.push({x:end.x, y:end.y, angle, life:0.7, rot:rnd(0,6.28), red:true});
     puff(ox, oy, '#e06375', 4);
+    sfx.play('laserFire');
     shake = Math.max(shake, 0.16);
     if(!m){
       let hit = false;
@@ -710,6 +731,7 @@
       } else if(laser.fireCd <= 0){
         laser.warnT = 0.45;
         laser.aim = Math.atan2(cy-m.y, cx-m.x);
+        sfx.play('laserWarn');
         say(m, '镭射炮瞄准了～', 0.7);
       }
     }
@@ -761,6 +783,7 @@
         meteorQ.push({x:tx, y:ty, sx:tx-rnd(200,340), sy:ty-rnd(160,280),
                       t:0.9 + i*0.28, warn:0.9 + i*0.28, hit:false});
       }
+      sfx.play('meteorFall');
       floatTxt(W/2, 96, '☄ 流星雨！', '#e06375');
     } else if(k < 0.65){
       // 阵风：物件被吹飞，鼠标轻微偏移
@@ -788,6 +811,7 @@
         m.hit = true;
         craters.push({x:m.x, y:m.y, life:5});
         puff(m.x, m.y, '#ff9b3d', 12);
+        sfx.play('meteorBoom');
         shake = Math.max(shake, 0.4);
         if(inside && !netHoldsMouse() && Math.hypot(cx-m.x, cy-m.y) < 55)
           hitCursor(m.x, m.y, '流星砸中！', 2.0);
@@ -799,6 +823,7 @@
       if(!b.hit && b.t <= 0){
         b.hit = true;
         puff(b.x, H*0.4, '#ffd166', 14);
+        sfx.play('thunder');
         shake = Math.max(shake, 0.6);
         if(inside && !netHoldsMouse() && Math.abs(cx-b.x) < 70)
           hitCursor(b.x, cy, '被雷劈了！');
@@ -897,6 +922,7 @@
     updateNet(dt);
     updateArrows(dt);
     updateLaser(dt);
+    sfx.laser(laser.on);
     updateHud();
 
     const cur = cursorPos();
@@ -1449,7 +1475,7 @@
     }
     ctx.fillStyle= (gaveUp && !defeated) ? '#5b6472' : '#e06375';
     ctx.font='700 42px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.textAlign='center'; ctx.fillText(defeated ? '被击倒了' : (gaveUp ? '认输了' : '抓住了'), W/2, H/2+10);
+    ctx.textAlign='center'; ctx.fillText(defeated ? '被击倒了' : (gaveUp ? '认输了' : '你赢了！'), W/2, H/2+10);
     ctx.fillStyle='#5b6472'; ctx.font='14px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText(defeated
       ? HUD_COUNT()+' · 已击败 '+(men.length-aliveMen().length)+'/'+men.length+' · 用时 '+playTime.toFixed(1)+'s · 被击中 3 次'
@@ -1592,6 +1618,7 @@
   function slashKnife(x1,y1,x2,y2){
     const len = Math.hypot(x2-x1,y2-y1);
     if(len < 6) return;
+    sfx.play('slash');
     blades.push({x1,y1,x2,y2,life:0.34,max:0.34});
     if(blades.length>24) blades.shift();
     const dx=(x2-x1)/len, dy=(y2-y1)/len;
@@ -1631,7 +1658,7 @@
       }
     }
     if(hitAny) return;
-    if(cut) shake=Math.max(shake,0.2);
+    if(cut){ shake=Math.max(shake,0.2); sfx.play('hit'); }
   }
   function fireArrow(){
     const dx = bow.ox - bow.mx, dy = bow.oy - bow.my;
@@ -1642,6 +1669,7 @@
     arrows.push({x:bow.sx, y:bow.sy, vx:dx/len*sp, vy:dy/len*sp,
                  angle:Math.atan2(dy,dx), life:2.6, dead:false});
     tries++;
+    sfx.play('arrow');
     puff(bow.sx, bow.sy, '#9aa4b3', 5);
     return true;
   }
@@ -1669,6 +1697,7 @@
         for(const m of men) m.clickGuard = 0;
         puff(decoys[i].x,decoys[i].y,'#b8c0cc');
         decoys.splice(i,1);
+        sfx.play('decoy');
         const m0=aliveMen()[0];
         if(m0) say(m0, pick(['这个是假的','抓错啦','影分身～']), 1.2);
         if(throwCd<=0){ const mt=aliveMen()[0]; if(mt && mt.freezeT<=0 && mt.throwCd<=0) throwProp(mt); }
@@ -1700,6 +1729,7 @@
       } else {
         floatTxt(m.x, m.y-16*SC/2-12, m.clickStreak+'/3', '#e06375');
         shake = Math.max(shake, 0.18);
+        sfx.play(m.clickStreak === 2 ? 'grab2' : 'grab1');
         say(m, '还差 '+(3-m.clickStreak)+' 下…', 0.8);
       }
       return;
@@ -1830,11 +1860,26 @@
     num.addEventListener('blur', ()=>clampInput(num));
   }
   syncPair(countRange, countNum); syncPair(diffRange, diffNum);
-  function confirmStart(){ startGame(clampInput(countNum), clampInput(diffNum)); }
+  function confirmStart(){ sfx.play('ui'); startGame(clampInput(countNum), clampInput(diffNum)); }
   startBtn.addEventListener('click', confirmStart);
+  // 开始按钮右端的书本按钮 → 玩法教程弹层
+  const ruleBtn = document.getElementById('ruleBtn');
+  const tutEl = document.getElementById('tut');
+  const tutOk = document.getElementById('tutOk'), tutClose = document.getElementById('tutClose');
+  function setTut(open){
+    if(!tutEl) return;
+    tutEl.classList.toggle('open', open);
+    tutEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+    const body = tutEl.querySelector('.tut-body');
+    if(open && body) body.scrollTop = 0;
+  }
+  if(ruleBtn) ruleBtn.addEventListener('click', e => { e.stopPropagation(); sfx.play('ui'); setTut(true); });
+  if(tutClose) tutClose.addEventListener('click', ()=>{ sfx.play('ui'); setTut(false); });
+  if(tutOk) tutOk.addEventListener('click', ()=>{ sfx.play('ui'); setTut(false); });
+  if(tutEl) tutEl.addEventListener('click', e => { if(e.target === tutEl){ sfx.play('ui'); setTut(false); } });
   if(endRestartEl){
     endRestartEl.addEventListener('pointerdown', e => e.stopPropagation());
-    endRestartEl.addEventListener('click', ()=>{ if(started) startGame(menCount, level); });
+    endRestartEl.addEventListener('click', ()=>{ sfx.play('ui'); if(started) startGame(menCount, level); });
   }
   giveupEl.addEventListener('input', ()=>{
     if(giveupEl.value.trim().toLowerCase() === 'fuck') surrender();
@@ -1846,6 +1891,7 @@
   }
   window.addEventListener('keydown', e => {
     if(document.activeElement === giveupEl) return;
+    if(e.key === 'Escape' && tutEl && tutEl.classList.contains('open')){ setTut(false); return; }
     if(started && (e.key==='r' || e.key==='R') && !e.metaKey && !e.ctrlKey && !e.altKey){
       if(won) startGame(menCount, level); else reset(menCount, level);
     }

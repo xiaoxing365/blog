@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>飞机大战</title>
-<link rel="stylesheet" href="style.css?v=20261227">
+<link rel="stylesheet" href="style.css?v=20261228">
 <!-- 访问校验：生产仅认自有域名；本地无凭据一律拒绝 -->
 <script src="guard.js?v=20261227"></script>
 <script>
@@ -21,15 +21,21 @@ var _hmt = _hmt || [];
 <div id="app">
   <header>
     <b>飞机大战</b>
-    <div class="diff">
-      <button data-l="0">简单</button>
-      <button data-l="1" class="on">普通</button>
-      <button data-l="2">困难</button>
-      <button data-l="3">地狱</button>
+    <div class="tools">
+      <div class="mode">
+        <button data-m="1" class="on">单人</button>
+        <button data-m="2">双人</button>
+      </div>
+      <div class="diff">
+        <button data-l="0">简单</button>
+        <button data-l="1" class="on">普通</button>
+        <button data-l="2">困难</button>
+        <button data-l="3">地狱</button>
+      </div>
     </div>
   </header>
   <div class="stage"><canvas id="cv" width="520" height="520"></canvas></div>
-  <footer><span>方向键 / WASD / 鼠标移动 · 自动开火 · 漏机即输 · R 重开</span><span id="score"></span></footer>
+  <footer><span id="hint">方向键 / WASD / 鼠标移动 · 自动开火 · 漏机即输 · R 重开</span><span id="score"></span></footer>
   <br>
   <p class="ad-tag">ads</p>
   <div class="game-ad">
@@ -37,6 +43,7 @@ var _hmt = _hmt || [];
     <div id="container-d965ab7ff1d035e63702c8036ebc5f14"></div>
   </div>
 </div>
-<script src="game.js?v=20261227"></script>
+<script src="../sfx.js?v=20261228"></script>
+<script src="game.js?v=20261228"></script>
 </body>
 </html>

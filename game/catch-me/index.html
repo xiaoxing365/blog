@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>抓住我</title>
 <!-- 小人素材：MScull《Simple animated character 16x16》，OpenGameArt.org，CC0 1.0 公共领域（无需署名） -->
-<link rel="stylesheet" href="style.css?v=20261227">
+<link rel="stylesheet" href="style.css?v=20261228">
 <script>
 var _hmt = _hmt || [];
 (function() {
@@ -39,7 +39,13 @@ var _hmt = _hmt || [];
       <input id="diffNum" type="number" min="1" max="10000" step="1" value="1">
     </div>
     <div class="scale"><span>1</span><span>20</span></div>
-    <button id="startBtn">确认开始</button>
+    <div class="start-row">
+      <button id="startBtn">确认开始</button>
+      <!-- 书本按钮压在开始按钮右端（绝对定位），不改开始按钮的位置和尺寸 -->
+      <button id="ruleBtn" type="button" aria-label="玩法教程" title="玩法教程">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+      </button>
+    </div>
   </div>
   <p class="hint">人数决定要击败几个 · 难度决定反击频率与事件密度（都可填 1~10000）</p>
   <p class="hint">滑动出刀（手机长按 1s 后直线斩）· 长按 1.5s 出弓 · 点中小人 3 次</p>
@@ -54,8 +60,38 @@ var _hmt = _hmt || [];
     </div>
   </div>
 </div>
+<!-- 玩法教程弹层：点开始按钮右端的书本按钮打开 -->
+<div id="tut" class="tut-mask" aria-hidden="true">
+  <div class="tut-card" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+    <div class="tut-head">
+      <h2 id="tutTitle">抓住我 · 玩法教程</h2>
+      <button id="tutClose" type="button" aria-label="关闭教程">×</button>
+    </div>
+    <div class="tut-body">
+      <ol>
+        <li><b>目标</b>：把场上所有小人都抓住才算赢。开局自己调<b>小人数</b>（1~10000）和<b>难度</b>（Lv.1~20，越高小人扔东西、放网、天灾越勤）。</li>
+        <li><b>光标就是你的手</b>：电脑用鼠标移，手机用手指拖。</li>
+        <li><b>点小人</b>：对同一个小人连点 3 下就抓住（每中一下冒 1/3、2/3）。小人会瞬移、放分身骗你，点到假的不算。</li>
+        <li><b>刀（电脑）</b>：按住拖动就出刀，刀经过小人一刀就倒。</li>
+        <li><b>刀（手机）</b>：先长按 1 秒，再朝一个方向滑出去，划出一条直线刀光，最远约 3cm，滑太短不算出刀；继续按到 1.5 秒自动换成弓。</li>
+        <li><b>刀只认身体</b>：刀线必须真的划过小人的身体或头，贴着旁边空气、或者只砍到定身时那圈蓝边都不算。</li>
+        <li><b>弓</b>：按住 1.5 秒变成弓，拖着拉弓、松手往反方向射箭，拉得越远射得越快。射中的小人定身 3 秒，这 3 秒里不跑、不扔东西、不抢炮。</li>
+        <li><b>镭射炮</b>：隔一会儿会从天上掉下来，凑近点一下捡起；炮在小人手里时贴近点它也能抢回来。拿着时甩动鼠标或手指扫射，空白处双击锁定或解锁方向，按住右键暂停开火。同一只小人被连续烧满 3 秒就倒，炮 20 秒后失效掉地上。</li>
+        <li><b>渔网</b>：小人会丢网罩你的手，网飞过来的路上赶紧砍一刀能把网割破；被罩住后 30 秒不能用刀、弓和镭射炮，还会被甩晕。</li>
+        <li><b>被纸团、橡皮、图钉砸到</b>只把光标撞开一段，不算被击中。</li>
+        <li><b>判输</b>：被镭射炮打到、被雷劈、被流星砸中，累计 3 次才输，剩最后一条命时会提示「再中一次就输」。</li>
+        <li><b>流星雨</b>：地上先出现预警圈，随后砸向你的手附近，一次连砸 2~4 颗。被砸中算 1 次被击中，同时会闪烁 2 秒无敌，这 2 秒里激光、雷击、流星都不伤你。</li>
+        <li><b>天气</b>：会轮流切换。下雨时地面冒出水洼，小人踩到会滑倒；下雪时所有东西都变慢，小人只剩约六成速度，你的手也会变迟钝（拉弓按真实指针算，不受影响）；天晴就一切正常。</li>
+        <li><b>别的天灾</b>：阵风会把地上的东西吹飞、还推你的手一下；起雾时画面白茫茫几秒；雷击前地上会闪出一条虚线，别让你的手停在虚线下面。</li>
+        <li><b>结束后</b>：点画面回菜单重选难度，点「重新开始」直接开下一局；电脑按 R 重开、ESC 退全屏。</li>
+      </ol>
+    </div>
+    <div class="tut-foot"><button id="tutOk" type="button">知道了</button></div>
+  </div>
+</div>
 <button id="end-restart" type="button">重新开始</button>
 <div id="end-ad"></div>
-<script src="game.js?v=20261227"></script>
+<script src="../sfx.js?v=20261228"></script>
+<script src="game.js?v=20261228"></script>
 </body>
 </html>

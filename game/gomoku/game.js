@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const sfx = window.GSfx || { play(){}, bgm(){} };
+  sfx.init('gomoku');
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const W = 520, H = 520, GN = 15, GW = 32, GO = (W-(GN-1)*GW)/2;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -12,6 +14,7 @@
     g = {board:Array.from({length:GN},()=>Array(GN).fill(0)),
          over:false, win:null, status:'轮到你', hover:null, think:0};
     refresh();
+    sfx.bgm('gomoku');
   }
   function checkWin(b,r,c,p){
     const dirs = [[1,0],[0,1],[1,1],[1,-1]];
@@ -71,9 +74,10 @@
   function place(r,c){
     if(g.over || g.think>0 || g.board[r][c]) return;
     g.board[r][c]=1;
+    sfx.play('placeP');
     const line = checkWin(g.board,r,c,1);
-    if(line){ g.over=true; g.win=line; g.status='你赢了'; refresh(); return; }
-    if(g.board.every(row=>row.every(v=>v))){ g.over=true; g.status='平局'; refresh(); return; }
+    if(line){ g.over=true; g.win=line; g.status='你赢了'; sfx.play('win'); sfx.bgm(null); refresh(); return; }
+    if(g.board.every(row=>row.every(v=>v))){ g.over=true; g.status='平局'; sfx.play('draw'); sfx.bgm(null); refresh(); return; }
     g.think=0.28; g.status='电脑思考'; refresh();
   }
   function update(dt){
@@ -81,11 +85,12 @@
     g.think -= dt;
     if(g.think>0) return;
     aiMove();
+    sfx.play('placeA');
     let win=null;
     for(let r=0;r<GN&&!win;r++) for(let c=0;c<GN;c++)
       if(g.board[r][c]===2){ const l=checkWin(g.board,r,c,2); if(l){ win=l; break; } }
-    if(win){ g.over=true; g.win=win; g.status='电脑赢'; }
-    else if(g.board.every(row=>row.every(v=>v))){ g.over=true; g.status='平局'; }
+    if(win){ g.over=true; g.win=win; g.status='电脑赢'; sfx.play('lose'); sfx.bgm(null); }
+    else if(g.board.every(row=>row.every(v=>v))){ g.over=true; g.status='平局'; sfx.play('draw'); sfx.bgm(null); }
     else g.status='轮到你';
     refresh();
   }

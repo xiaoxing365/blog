@@ -4,19 +4,26 @@
   body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     display:flex;align-items:center;justify-content:center;padding:12px;user-select:none}
   #app{width:100%;max-width:520px}
-  header{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:8px;font-size:13px}
-  header b{font-weight:600;letter-spacing:2px}
-  .diff{display:flex;gap:14px}
-  .diff button{background:none;border:none;color:var(--dim);font:inherit;font-size:12px;
+  header{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:8px;font-size:13px;gap:10px}
+  header b{font-weight:600;letter-spacing:2px;white-space:nowrap}
+  .tools{display:flex;align-items:center;gap:16px}
+  .mode,.diff{display:flex;gap:12px}
+  .mode button,.diff button{background:none;border:none;color:var(--dim);font:inherit;font-size:12px;
     cursor:pointer;padding:4px 0;position:relative}
-  .diff button:hover{color:var(--ink)}
-  .diff button.on{color:#6fd3ff}
-  .diff button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+  .mode button:hover,.diff button:hover{color:var(--ink)}
+  .mode button.on,.diff button.on{color:#6fd3ff}
+  .mode button.on::after,.diff button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
     background:#6fd3ff;border-radius:2px}
+  @media (max-width:420px){
+    .tools{gap:10px}
+    .mode,.diff{gap:9px}
+    header b{letter-spacing:1px}
+  }
   .stage{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
   canvas{display:block;width:100%;height:100%}
-  footer{display:flex;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--dim);min-height:16px}
-  #score{color:var(--ink);font-variant-numeric:tabular-nums}
+  footer{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:11px;color:var(--dim);min-height:16px}
+  #hint{flex:1;min-width:0}
+  #score{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
   .ad-tag{font-size:14px;color:var(--dim);letter-spacing:2px;margin-top:10px;text-align:center}
   .game-ad{width:100%;margin-top:6px}
 

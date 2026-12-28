@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const sfx = window.GSfx || { play(){}, bgm(){} };
+  sfx.init('snake');
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const W = 520, H = 520, N = 26, CS = W/N;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -13,6 +15,7 @@
     s = {body, dir:{x:1,y:0}, queue:[], food:null, score:0,
          acc:0, step:0.115, dead:false, won:false, paused:false};
     placeFood(); refresh();
+    sfx.bgm('snake');
   }
   function refresh(){ scoreEl.textContent = '分数 ' + s.score; }
   function placeFood(){
@@ -36,14 +39,15 @@
       const head = {x:s.body[0].x+s.dir.x, y:s.body[0].y+s.dir.y};
       if(head.x<0||head.x>=N||head.y<0||head.y>=N ||
          s.body.slice(0,-1).some(b=>b.x===head.x&&b.y===head.y)){
-        s.dead = true; break;
+        s.dead = true; sfx.play('die'); sfx.bgm(null); break;
       }
       s.body.unshift(head);
       if(s.food && head.x===s.food.x && head.y===s.food.y){
         s.score += 10;
         s.step = Math.max(0.065, 0.115 - s.score*0.00035);
+        sfx.play('eat');
         placeFood(); refresh();
-        if(!s.food){ s.dead = true; s.won = true; }
+        if(!s.food){ s.dead = true; s.won = true; sfx.play('win'); sfx.bgm(null); }
       } else s.body.pop();
     }
   }
@@ -86,7 +90,11 @@
     else if(k==='arrowdown'||k==='s') turn(0,1);
     else if(k==='arrowleft'||k==='a') turn(-1,0);
     else if(k==='arrowright'||k==='d') turn(1,0);
-    else if(e.key===' ' && !s.dead){ s.paused=!s.paused; }
+    else if(e.key===' ' && !s.dead){
+      s.paused=!s.paused;
+      sfx.play(s.paused?'pause':'resume');
+      sfx.bgm(s.paused?null:'snake');
+    }
   });
   window.addEventListener('load', () => window.focus());
   document.addEventListener('click', () => window.focus());
