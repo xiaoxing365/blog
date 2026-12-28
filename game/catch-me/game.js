@@ -14,7 +14,6 @@
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const holdEl = document.getElementById('hold'), menuEl = document.getElementById('menu');
   const giveupEl = document.getElementById('giveup');
-  const endAdEl = document.getElementById('end-ad'), adWrapEl = document.querySelector('.ad-wrap');
   const endRestartEl = document.getElementById('end-restart');
   const subEl = document.getElementById('sub');
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
@@ -235,22 +234,16 @@
   function startGame(count, lv){
     started = true;
     menuEl.style.display = 'none';
-    hideEndAd();
+    hideEndBtn();
     document.body.classList.add('playing');
     reset(count, lv);
     sfx.bgm('catchme');
     tryFullscreen();
   }
-  function showEndAd(){
-    if(!endAdEl || !adWrapEl) return;
-    endAdEl.appendChild(adWrapEl);
-    endAdEl.style.display = 'block';
+  function showEndBtn(){
     if(endRestartEl) endRestartEl.style.display = 'block';
   }
-  function hideEndAd(){
-    if(!endAdEl || !adWrapEl) return;
-    if(adWrapEl.parentElement !== menuEl) menuEl.appendChild(adWrapEl);
-    endAdEl.style.display = 'none';
+  function hideEndBtn(){
     if(endRestartEl) endRestartEl.style.display = 'none';
   }
   function backToMenu(){
@@ -258,7 +251,7 @@
     sfx.bgm(null); sfx.laser(false);
     document.body.classList.remove('playing');
     menuEl.style.display = 'flex';
-    hideEndAd();
+    hideEndBtn();
     showHold('');
     if(giveupEl){ giveupEl.value = ''; giveupEl.style.display = ''; if(giveupEl.blur) giveupEl.blur(); }
     const cn = document.getElementById('countNum'), dn = document.getElementById('diffNum');
@@ -288,7 +281,7 @@
   function win(reason){
     if(won) return;
     won = true; winT = 0; winReason = reason;
-    showEndAd();
+    showEndBtn();
     if(giveupEl) giveupEl.style.display = 'none';
     press.active = false; press.mode = 'none'; press.pendingGrab = -1;
     bow.drawing = false; rightDown = false; showHold('');
@@ -300,7 +293,7 @@
     if(!started || won) return;
     gaveUp = true;
     won = true; winT = 0; winReason = '认输';
-    showEndAd();
+    showEndBtn();
     press.active = false; press.mode = 'none'; press.pendingGrab = -1;
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
@@ -312,7 +305,7 @@
     if(won) return;
     defeated = true;
     won = true; winT = 0; winReason = reason || '被击倒';
-    showEndAd();
+    showEndBtn();
     press.active = false; press.mode = 'none'; press.pendingGrab = -1;
     bow.drawing = false; rightDown = false; showHold('');
     net.state = 'idle'; net.trail.length = 0; net.flung = false; net.owner = null;
