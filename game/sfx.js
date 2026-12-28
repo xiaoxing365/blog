@@ -458,10 +458,9 @@
   window.addEventListener('touchstart', unlock, { capture: true, passive: true });
   window.addEventListener('keydown', unlock, { capture: true });
 
-  function init(game) {
+  // 只负责注入按钮；BGM 由各游戏自己在开局时 bgm(名字) 触发（catch-me 菜单页不应该一解锁就放音乐）
+  function init() {
     inject();
-    wantBgm = game || null;
-    if (unlocked && ctx && wantBgm && wantBgm !== curBgm) startBgm(wantBgm);
   }
 
   window.GSfx = { init, play, bgm, laser, isMuted: () => muted };
