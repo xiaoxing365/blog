@@ -548,7 +548,7 @@ keywords: PostgreSQL, MySQL, PostgreSQL和MySQL区别, 数据库选型, PostgreS
 
 最近身边提 PostgreSQL 的人越来越多了，几个项目群里做新工程的时候也总有人问：用 PostgreSQL 还是 MySQL？我自己一直在用 MySQL，一开始没当回事，直到发现朋友也换成了 PostgreSQL，我才意识到：该转过去了，以后用 PostgreSQL 的地方也许会超过 MySQL。于是我赶紧把这两个数据库的区别认真捋了一遍，从性能、索引、事务、安装、运维这些实际用得到的角度逐项对比，一边学一边整理成了这篇文章，方便自己后面学习 PostgreSQL。我不敢说这篇文章是全网最全，但我认为它已经足够全面了。
 
-写这篇文章时（2026 年底），PostgreSQL 最新主版本是 [PostgreSQL 18](https://www.postgresql.org/about/news/postgresql-18-released-3142/)（2025 年 9 月发布）；MySQL 在产线上主要用 [8.4 LTS 和 9.7 LTS](https://blogs.oracle.com/mysql/?p=5419)（LTS 即长期支持版，只修 bug 不加新功能，适合生产环境），另外 Oracle 从 2026 年 7 月起把 Innovation 版本（创新版，每季度发新功能，迭代快）切换成了日历版本号（26.7、26.10 这样的格式）。
+写这篇文章时（2026 年底），PostgreSQL 最新主版本是 [PostgreSQL 19](https://www.postgresql.org/about/press/presskit19/zh)（2026 年 11 月发布，新增不锁表的 `REPACK`、备库 `WAIT FOR LSN` 读己之写、`INSERT ... ON CONFLICT DO SELECT` 等；本文正文基于 18 展开，两代核心机制一致）；MySQL 在产线上主要用 [8.4 LTS 和 9.7 LTS](https://blogs.oracle.com/mysql/?p=5419)（LTS 即长期支持版，只修 bug 不加新功能，适合生产环境），另外 Oracle 从 2026 年 7 月起把 Innovation 版本（创新版，每季度发新功能，迭代快）切换成了日历版本号（26.7、26.10 这样的格式）。
 
 ---
 
@@ -587,7 +587,7 @@ PostgreSQL 没有"企业版"这个概念，所有功能都在社区版里，这�
 
 这个差异带来几个直接后果：
 
-1. **按主键点查，InnoDB 通常更快**（少一次跳转）；按二级索引查，MySQL 要回表，PostgreSQL 要回堆，成本类似，但 PostgreSQL 在可见性映射（visibility map）维护得好的情况下可以走 [index-only scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html)（只扫索引），连回堆都省掉。
+1. **按主键点查，InnoDB 通常更快**（少一次跳转）；按二级索引查，MySQL 要回表，PostgreSQL 要回堆，成本类似。两边都有"免回表"的路径：InnoDB 的二级索引叶子天然带着主键值，查询要的列都在索引里就免回表；PostgreSQL 在可见性映射（visibility map）维护得好的情况下可以走 [index-only scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html)（只扫索引），连回堆都省掉——但表刚更新过、映射还没跟上时，照样要回堆。
 2. **主键设计在 MySQL 上更关键**。InnoDB 用又长又随机的 UUID 当主键，插入会变成随机写，页分裂严重，二级索引也会跟着变胖。MySQL 项目最好坚持用自增 bigint 或有序的 UUIDv7。PostgreSQL 对主键顺序不敏感，[18 还内置了 uuidv7()](https://www.postgresql.org/docs/18/functions-uuid.html)。
 3. **UPDATE 的开销模式不同**。InnoDB 就地更新（配合 undo log 记录旧版本）；PostgreSQL 的 MVCC 是 append-only（只追加）的，一次 UPDATE 会在堆里新增一行新版本，旧版本留给 VACUUM 清理。高并发频繁更新同一张表，PostgreSQL 的表膨胀和 vacuum 压力是需要盯住的东西。
 
@@ -658,7 +658,7 @@ PostgreSQL 没有"企业版"这个概念，所有功能都在社区版里，这�
 
 **模糊搜索**。PostgreSQL 装上 [pg_trgm](https://www.postgresql.org/docs/18/pgtrgm.html) 扩展，给文本列建 GIN 索引，`LIKE '%关键词%'` 这种前后通配符查询也能走索引。MySQL 对这种查询没有索引手段，只能全表扫描或上外部搜索引擎。
 
-> **trigram（三元组）**：pg_trgm 的原理是把文本切成连续三个字符的片段建索引，"关键词"会被拆成若干三字节片段去匹配，所以连 `%关键词%` 这种写法也能用上索引。
+> **trigram（三元组）**：pg_trgm 的原理是把文本按**连续三个字符**（不是字节）切分建索引，"关键词"会被拆成若干三元组去匹配，所以连 `%关键词%` 这种写法也能用上索引。但它至少要凑满三个字符：一两个汉字的 LIKE 走不了索引，仍是全表扫描；要做中文短词模糊搜索，得上 pg_bigm（二元组）或中文分词方案。
 
 **大表归档类数据**。上亿行的日志/流水表，PostgreSQL 建一个 BRIN 索引只有几 MB，配合分区裁剪（只扫描命中的分区），时间范围查询能压到毫秒级。MySQL 没有等价物。
 
@@ -739,7 +739,7 @@ PostgreSQL 没有"企业版"这个概念，所有功能都在社区版里，这�
 
 > **jsonb**：PostgreSQL 的 JSON 二进制存储格式：写入时解析一次，之后查询、建索引都不用再解析文本，配合 GIN 索引可以高效地查"JSON 里某个键等于某值的行"。MySQL 的 json 类型有基本校验和路径取值，但要按 JSON 内部字段建索引得先建虚拟列，链路长一截。
 
-**迁移的实际感受**：从 MySQL 迁到 PostgreSQL，主要工作量在 SQL 方言改写（引号、分页、函数差异）和自增主键处理；从 PostgreSQL 迁到 MySQL，要先砍掉 jsonb、数组、序列、部分索引这些 MySQL 没有的东西，往往是功能降级。这也是前面说"拿不准选 PG"的原因之一——方向不对称。
+**迁移的实际感受**：从 MySQL 迁到 PostgreSQL，主要工作量在 SQL 方言改写（引号、分页、函数差异）和自增主键处理；从 PostgreSQL 迁到 MySQL，要先砍掉 jsonb、数组、序列、部分索引这些 MySQL 没有的东西，往往是功能降级。这也是后面第十三节"拿不准选 PG"的原因之一——方向不对称。
 
 ---
 
@@ -833,7 +833,7 @@ brew services start mysql
 | 操作           | PostgreSQL (psql)                                                    | MySQL (mysql / MySQL Shell)                                      |
 | -------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 连库           | `psql -h host -U user -d db`                                         | `mysql -h host -u user -p db`                                    |
-| 列库/列表现    | `\l` / `\dt`                                                         | `SHOW DATABASES;` / `SHOW TABLES;`                               |
+| 列库/列表      | `\l` / `\dt`                                                         | `SHOW DATABASES;` / `SHOW TABLES;`                               |
 | 看表结构       | `\d table`（索引、约束、触发器一次看全）                             | `DESCRIBE table;`（只看列，索引要 `SHOW INDEX`）                 |
 | 看执行计划     | `EXPLAIN (ANALYZE, BUFFERS)`，信息量大，18 起 ANALYZE 自动带 buffers | `EXPLAIN ANALYZE`，8.0.18+ 格式也不错                            |
 | 看正在跑的查询 | `SELECT * FROM pg_stat_activity;`                                    | `SHOW PROCESSLIST;`                                              |
@@ -910,7 +910,7 @@ brew services start mysql
 **MySQL 侧：**
 
 1. `utf8` 不是真 UTF-8（最多 3 字节，存不下 emoji），建库一律 `utf8mb4`（这才是完整的 4 字节 UTF-8）。
-2. 老版本 CHECK 约束、FOREIGN KEY 的静默不生效问题——8.0.16 前写的约束可能只是"看上去有"。
+2. 老版本 CHECK 约束的静默不生效问题——8.0.16 前写的 CHECK 可能只是"看上去有"。FOREIGN KEY 是另一回事：InnoDB 一直强制外键，静默不生效是 MyISAM 引擎的历史问题（外键定义直接被丢弃），老项目用 MyISAM 建表时要注意。
 3. RR 隔离级别下 next-key lock 锁住范围，批量更新没走索引直接锁全表，高并发下死锁。
 4. 主键用随机 UUID，表越大插入越慢，二级索引体积爆炸。
 5. `lower_case_table_names` 跨平台迁移（Linux 区分大小写、Windows 不区分）导致表"找不到"。
@@ -954,7 +954,7 @@ brew services start mysql
 - **读多写少的典型 Web 业务、团队熟悉 MySQL 生态、或者依赖某个只支持 MySQL 的成熟产品（比如大量国内开源系统、WordPress 之类），选 MySQL。** 它的学习曲线和运维心智负担更低，招人更容易，周边工具链在国内更成熟。
 - **拿不准的时候选 PostgreSQL。** 理由是它把"以后可能要做的功能"提前兜底了，而从 MySQL 迁移到 PostgreSQL 的代价比反过来大。
 
-> **GIS 与向量检索**：GIS（Geographic Information System，地理信息系统）处理地图坐标、距离、区域计算，比如"查附近 3 公里的门店"；向量检索是 AI 语义搜索的基础，后面第六章会展开讲。
+> **GIS 与向量检索**：GIS（Geographic Information System，地理信息系统）处理地图坐标、距离、区域计算，比如"查附近 3 公里的门店"；向量检索是 AI 语义搜索的基础，前面第六章已经展开讲过。
 
 
 ---
