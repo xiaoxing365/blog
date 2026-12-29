@@ -4,7 +4,7 @@
 
 - 站点：https://xiaoxing365.com/
 - 语言：简体中文
-- 文章数：32
+- 文章数：33
 - 生成日期：2026-12-29
 
 ## 作者
@@ -40,6 +40,7 @@
 
 ### MySQL 与大数据
 
+- [PostgreSQL 与 MySQL 全面对比](https://xiaoxing365.com/posts/202612291/): PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议…
 - [Hadoop高可用集群搭建](https://xiaoxing365.com/posts/202502241/): 记录 Hadoop HA 集群从零搭建的过程：ZooKeeper 过半存活机制、双 NameNode、JournalNode、ZKFC 自动切换、YARN 双 RM 与启动顺序。
 - [Hadoop与MySQL与Hive三节点搭建](https://xiaoxing365.com/posts/202502161/): Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步…
 - [MySQL权限备份与性能诊断](https://xiaoxing365.com/posts/202502111/): 面向运维与开发人员的 MySQL 权限备份与性能诊断指南，涵盖 CREATE USER 建用户与加密插件切换、8.0 角色批量授权…
@@ -520,6 +521,467 @@ html[data-theme="dark"] body:has(#links-page) .navbar-custom .theme-btn[aria-pre
 <small>最后更新：2026-12-26</small>
 
 </div>
+
+---
+
+### PostgreSQL 与 MySQL 全面对比
+
+- 链接：https://xiaoxing365.com/posts/202612291/
+- 发布：2026-12-29
+- 更新：2026-12-29
+- 分类：开发笔记与站点
+- 标签：MySQL、PostgreSQL、数据库
+- 摘要：PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。
+
+---
+title: PostgreSQL 与 MySQL 全面对比
+date: 2026-12-29 17:01:41
+tags:
+  - PostgreSQL
+  - MySQL
+  - 数据库
+categories:
+  - 开发笔记与站点
+description: PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。
+keywords: PostgreSQL, MySQL, PostgreSQL和MySQL区别, 数据库选型, PostgreSQL vs MySQL, 数据库对比, MVCC, 索引, 事务隔离, 数据库安装
+---
+
+最近身边提 PostgreSQL 的人越来越多了，几个项目群里做新工程的时候也总有人问：用 PostgreSQL 还是 MySQL？我自己一直在用 MySQL，一开始没当回事，直到发现朋友也换成了 PostgreSQL，我才意识到：该转过去了，以后用 PostgreSQL 的地方也许会超过 MySQL。于是我赶紧把这两个数据库的区别认真捋了一遍，从性能、索引、事务、安装、运维这些实际用得到的角度逐项对比，一边学一边整理成了这篇文章，方便自己后面学习 PostgreSQL。我不敢说这篇文章是全网最全，但我认为它已经足够全面了。
+
+写这篇文章时（2026 年底），PostgreSQL 最新主版本是 [PostgreSQL 18](https://www.postgresql.org/about/news/postgresql-18-released-3142/)（2025 年 9 月发布）；MySQL 在产线上主要用 [8.4 LTS 和 9.7 LTS](https://blogs.oracle.com/mysql/?p=5419)（LTS 即长期支持版，只修 bug 不加新功能，适合生产环境），另外 Oracle 从 2026 年 7 月起把 Innovation 版本（创新版，每季度发新功能，迭代快）切换成了日历版本号（26.7、26.10 这样的格式）。
+
+---
+
+## 一、许可证和治理模式
+
+这一节看着虚，但直接影响商业项目能不能放心用。
+
+| 维度         | PostgreSQL                                                                      | MySQL                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 许可证       | [PostgreSQL License](https://www.postgresql.org/about/licence/)（类 BSD，宽松） | [GPL v2](https://dev.mysql.com/doc/refman/8.4/en/faqs-license.html) + Oracle 商业双许可                          |
+| 归属         | 全球社区共同持有，多公司参与开发                                                | Oracle 公司控制                                                                                                  |
+| 商业使用限制 | 几乎没有，可以随意修改、嵌入、闭源再分发                                        | 修改后再分发受 GPL 约束；客户端连接库有 [FOSS 例外](https://www.mysql.com/about/legal/licensing/foss-exception/) |
+| 衍生版本     | 各家云厂商的 Aurora PostgreSQL、PolarDB PG 等                                   | MariaDB（社区分叉）、Percona Server、Aurora MySQL 等                                                             |
+
+> **GPL 与双许可**：GPL 是带"传染性"的开源协议——你修改了 GPL 软件的代码再分发，衍生作品原则上也必须开源。MySQL 采用"GPL + 商业许可"双轨制：遵守 GPL 就免费用，不想被 GPL 约束（比如想把 MySQL 改一改打包进闭源产品卖）就得买 Oracle 的商业授权。
+
+实际影响是这样的：你做一个 SaaS 产品，把数据库嵌进去卖给客户，PostgreSQL 没有任何障碍；MySQL 社区版理论上也没问题（你只是"使用"它，不修改不分发它），但一旦涉及把 MySQL 打包进自己的产品分发，就要仔细看 GPL 条款。更大的隐性风险是 Oracle 的治理风格——MySQL 的商业功能（企业备份、审计、防火墙、以前的线程池）都放在收费的企业版里，社区版的功能边界由 Oracle 一家说了算。一个可以佐证的细节：[线程池插件直到 26.7（2026 年 7 月）才下放到社区版](https://planet.mysql.com/entry/?id=6054669&return=%2F%3Fpage%3D1%26page_size%3D10%26tag_search%3D10212)，在此之前高并发连接场景要么买企业版，要么换 MariaDB/Percona。
+
+PostgreSQL 没有"企业版"这个概念，所有功能都在社区版里，这直接决定了它后面很多能力的完整度。
+
+---
+
+## 二、性能对比
+
+先说一个前提：**绝大多数项目的性能瓶颈不在数据库选型上，在索引和 SQL 写法上。** 两个数据库在常规 CRUD（增删改查）上都能轻松撑住中小型业务，下面说的是有实际差异的场景。
+
+### 2.1 读写模型：两种存储结构决定了各自的基本盘
+
+**MySQL InnoDB 是索引组织表（聚簇索引）**：表数据按主键顺序存在 B+ 树的叶子节点里，主键查询一次 B+ 树定位就拿到整行数据。二级索引的叶子存的是主键值，查到之后要按主键再查一次，也就是常说的"回表"。
+
+> **B+ 树、聚簇索引与回表**：B+ 树是数据库索引的主流结构，数据只存在最底层的叶子节点，叶子之间还有链表相连，天然适合范围查询。"聚簇"指数据行本身就按主键顺序存在索引叶子里，主键查找一步到位；二级索引（普通索引）的叶子里只存主键值，查到后要拿着主键再去主键索引里找完整行，这第二次查找就叫"回表"。
+
+**PostgreSQL 是堆表（heap table）**：数据无序存放，所有索引地位平等，索引项只存指向堆中行的物理位置（ctid）。任何索引查到之后都要回堆取数据，代价相对均匀。
+
+> **堆表与 ctid**："堆"就是数据无序堆放的存储方式，和索引完全分离。ctid 是 PostgreSQL 内部记录"某行存在磁盘哪个页、页内第几个位置"的物理指针，所有索引里存的其实都是它。
+
+这个差异带来几个直接后果：
+
+1. **按主键点查，InnoDB 通常更快**（少一次跳转）；按二级索引查，MySQL 要回表，PostgreSQL 要回堆，成本类似，但 PostgreSQL 在可见性映射（visibility map）维护得好的情况下可以走 [index-only scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html)（只扫索引），连回堆都省掉。
+2. **主键设计在 MySQL 上更关键**。InnoDB 用又长又随机的 UUID 当主键，插入会变成随机写，页分裂严重，二级索引也会跟着变胖。MySQL 项目最好坚持用自增 bigint 或有序的 UUIDv7。PostgreSQL 对主键顺序不敏感，[18 还内置了 uuidv7()](https://www.postgresql.org/docs/18/functions-uuid.html)。
+3. **UPDATE 的开销模式不同**。InnoDB 就地更新（配合 undo log 记录旧版本）；PostgreSQL 的 MVCC 是 append-only（只追加）的，一次 UPDATE 会在堆里新增一行新版本，旧版本留给 VACUUM 清理。高并发频繁更新同一张表，PostgreSQL 的表膨胀和 vacuum 压力是需要盯住的东西。
+
+> **可见性映射与 index-only scan**：可见性映射是 PostgreSQL 给每个数据页记的标记："这一页里的行对所有事务都可见"。标记齐了，走索引时就不用回堆验证，直接返回索引里的数据，这就是 index-only scan。这个标记靠 vacuum 维护，所以 vacuum 不只是清垃圾，还直接影响查询性能。
+
+> **MVCC 与 undo log**：MVCC（Multi-Version Concurrency Control，多版本并发控制）是数据库给每行数据保留多个版本的机制：你读到的是事务开始时刻的快照，因此读不阻塞写、写不阻塞读。PostgreSQL 把旧版本留在表里，MySQL 把旧版本记进 undo log（回滚日志，事务回滚时靠它还原数据）。后面两节关于并发和清理的所有差异，都是从这里长出来的。
+
+### 2.2 读性能与复杂查询
+
+简单点查两者差距不大，差距出现在查询变复杂之后：
+
+- **优化器能力**。PostgreSQL 的基于成本的优化器更成熟，join（表连接）顺序、哈希/合并/嵌套循环连接的选择、CTE 的优化（12 之后可以内联）都更聪明。MySQL 的优化器在多表 join、子查询场景下偶尔会出现让人费解的执行计划，需要 `STRAIGHT_JOIN` 或 `FORCE INDEX` 这类 hint（提示）去纠正。
+- **并行查询**。PostgreSQL 从 9.6 开始支持并行顺序扫描、并行 join、并行聚合，到 18 已经相当成熟，还能并行建 B-tree/GIN/BRIN 索引。举个直观的例子：全表扫一张 1 亿行的表，单进程要从头扫到尾；开 4 个 worker 并行，每人扫 2500 万行再汇总结果，耗时接近四分之一。MySQL 社区版基本没有通用并行查询能力（分析型需求 Oracle 的答案是收费的 HeatWave 云服务）。
+- **I/O 子系统**。这是 PostgreSQL 18 的重头戏：新引入的[异步 I/O（AIO）子系统](https://www.postgresql.org/docs/18/release-18.html)让顺序扫描、位图堆扫描、VACUUM 可以并发发出多个 I/O 请求，官方基准显示部分场景读性能提升最高 3 倍，Linux 下可以用 io_uring。以前"PostgreSQL 大表全表扫描慢"的老印象，在这个版本之后要更新了。
+- **窗口函数和 CTE**。两边都有（MySQL 8.0 才补上），但 PostgreSQL 的实现更完整，还支持 `LATERAL` join（让子查询引用前面表的列，做"每组取前 N 条"这类需求很顺手）、递归 CTE、`FILTER` 子句等高级写法。
+
+> **异步 I/O 与 io_uring**：同步 I/O 是"发出一个读请求 → 干等磁盘 → 再发下一个"，异步 I/O 可以一次性排进多个请求，磁盘自己排序处理，吞吐自然高。io_uring 是 Linux 内核（5.1 以上）提供的高性能异步 I/O 接口。
+
+> **CTE 与窗口函数**：CTE（`WITH ... AS`，公用表表达式）把子查询写成可复用的临时结果集，SQL 可读性好很多；窗口函数（`row_number() OVER (...)` 这类）在不合并行的前提下做排名、累计、同比环比——比如"每个班成绩排名前三的学生"，用窗口函数一次查出来，不用写嵌套子查询，写报表几乎绕不开。
+
+### 2.3 批量写入
+
+| 方式         | PostgreSQL                                                                                | MySQL                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 原生批量导入 | [COPY](https://www.postgresql.org/docs/18/sql-copy.html)，单命令导入 CSV 可达每秒数十万行 | [LOAD DATA INFILE](https://dev.mysql.com/doc/refman/8.4/en/load-data.html)，速度同样很快，但默认受 `local_infile` 安全开关限制 |
+| 多行 INSERT  | 支持，配合事务一次提交几万行很稳                                                          | 支持，注意 `max_allowed_packet` 限制单条 SQL 大小                                                                              |
+| Upsert       | `INSERT ... ON CONFLICT`，语法干净，支持部分索引条件                                      | `INSERT ... ON DUPLICATE KEY UPDATE` / `REPLACE INTO`（后者是 delete+insert，有副作用）                                        |
+| 批量更新     | `UPDATE ... FROM`、18 起 RETURNING 还能同时拿 OLD/NEW                                     | `UPDATE ... JOIN`                                                                                                              |
+
+> **Upsert**："有就更新、没有就插入"的合并写法（update + insert 的合成词），一条 SQL 代替应用层的"先查再决定插还是改"，避免并发下两条请求同时判断"不存在"然后都插入的问题。
+
+纯吞吐测试里两者批量导入都很快，实际项目的差异更多在周边：PostgreSQL 的 COPY 用起来没有安全开关的历史包袱，`\copy` 在客户端本地就能跑；MySQL 的 LOAD DATA 经常要先解决 `local_infile` 和文件权限问题。
+
+### 2.4 写入放大与后台清理
+
+两个数据库都要为 MVCC 付出后台清理成本，只是表现不同：
+
+- **PostgreSQL**：旧版本行留在堆里，靠 autovacuum（自动清理进程）回收。写入密集、更新频繁的表如果 autovacuum 参数没跟上，会出现表膨胀、事务 ID 回卷风险（这是 PostgreSQL 最严重的生产事故类型之一）。18 在 vacuum 策略上做了改进，常规 vacuum 会主动冻结更多页面，降低激进清理的开销。
+- **MySQL**：旧版本集中在 undo log 里，由 purge 线程清理。长事务会拖住 purge，导致 undo log 膨胀、`history list length` 暴涨。症状比 PostgreSQL 的事务 ID 回卷温和，但同样要监控。
+
+> **purge 与 history list length**：purge 是 InnoDB 专门清理 undo 旧版本的后台线程；history list length 是"还没被清理掉的旧版本数量"。这个值持续上涨，基本等于告诉你"有个长事务拖着不放"。
+
+> **事务 ID 回卷**：PostgreSQL 的事务 ID 是 32 位整数，用超过约 20 亿会"绕回"起点，旧数据看起来比新数据还"新"，数据库会进入只读保护来保命。听着吓人，但只要 autovacuum 正常工作、日常监控表年龄（age），这个事故轮不到你。
+
+---
+
+## 三、索引能力与维护成本
+
+这是 PostgreSQL 拉开差距最大的地方之一。
+
+| 能力           | PostgreSQL                                                                                                    | MySQL (InnoDB)                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| B-tree         | 有，18 起多列索引支持 [skip scan](https://www.postgresql.org/docs/18/release-18.html)（跳过前缀列也能用索引） | 有（B+树）                                                                                                                              |
+| 哈希索引       | 有                                                                                                            | InnoDB 只有自适应哈希索引，不可控                                                                                                       |
+| GIN（倒排）    | 有，支撑 jsonb、数组、全文检索                                                                                | 无                                                                                                                                      |
+| GiST / SP-GiST | 有，支撑范围类型、GIS、KNN                                                                                    | 无                                                                                                                                      |
+| BRIN（块范围） | 有，适合超大时序表，索引极小                                                                                  | 无                                                                                                                                      |
+| 部分索引       | 有（`WHERE` 条件建索引）                                                                                      | 无                                                                                                                                      |
+| 表达式索引     | 直接支持                                                                                                      | 8.0.13+ 通过[函数索引](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-functional-key-parts)支持，本质基于生成列 |
+| 覆盖索引       | `INCLUDE` 子句 + index-only scan                                                                              | 天然支持（二级索引带主键）                                                                                                              |
+| 降序索引       | 有                                                                                                            | 8.0 起支持                                                                                                                              |
+| 并行建索引     | 有（B-tree/GIN/BRIN）                                                                                         | 无                                                                                                                                      |
+| 在线重建       | `REINDEX CONCURRENTLY`                                                                                        | Online DDL                                                                                                                              |
+
+> **术语速记：PostgreSQL 的几种索引**。GIN 是"倒排索引"，记录"每个值出现在哪些行"，适合一个字段含多个值的场景（数组、JSON、全文分词）；GiST 是通用搜索树框架，范围类型、地理坐标、最近邻查询靠它；BRIN 只记录"每个数据块里这列的最小最大值"，索引小到可以忽略，适合天然按时间或 ID 顺序增长的超大表；skip scan 指多列索引里即使查询没给前几列的等值条件，也能"跳着"用上索引——比如索引建在（省， 市）两列上，查询只给了"市=杭州"，以前这种 SQL 用不上索引，skip scan 会按"省"去重后逐段跳查。部分索引是"只给满足条件的行建索引"，比如只给未删除的数据建，省空间也快。
+
+两个有实际意义的例子：
+
+**模糊搜索**。PostgreSQL 装上 [pg_trgm](https://www.postgresql.org/docs/18/pgtrgm.html) 扩展，给文本列建 GIN 索引，`LIKE '%关键词%'` 这种前后通配符查询也能走索引。MySQL 对这种查询没有索引手段，只能全表扫描或上外部搜索引擎。
+
+> **trigram（三元组）**：pg_trgm 的原理是把文本切成连续三个字符的片段建索引，"关键词"会被拆成若干三字节片段去匹配，所以连 `%关键词%` 这种写法也能用上索引。
+
+**大表归档类数据**。上亿行的日志/流水表，PostgreSQL 建一个 BRIN 索引只有几 MB，配合分区裁剪（只扫描命中的分区），时间范围查询能压到毫秒级。MySQL 没有等价物。
+
+维护成本的另一面是：PostgreSQL 的索引也会膨胀，长期高更新负载下需要定期 `REINDEX` 或依赖 [pg_repack](https://github.com/reorg/pg_repack) 这类第三方工具在线整理；MySQL 的 B+ 树也有页分裂和碎片化问题，但 Online DDL（在线改表结构，不锁表）成熟，感知上的问题少一些。这块成本两边都有，只是账单寄到的地址不同。
+
+---
+
+## 四、并发、锁与事务
+
+### 4.1 事务隔离级别
+
+| 隔离级别         | PostgreSQL                                                                                                                            | MySQL (InnoDB)                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| READ UNCOMMITTED | 不支持（写法接受，实际等价 READ COMMITTED）                                                                                           | 支持                                                                                                                         |
+| READ COMMITTED   | 支持，**默认**                                                                                                                        | 支持                                                                                                                         |
+| REPEATABLE READ  | 支持（快照隔离语义，读不到幻行）                                                                                                      | 支持，**默认**，靠 [next-key lock](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html#innodb-next-key-locks) 防幻读 |
+| SERIALIZABLE     | 支持，基于 [SSI](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE)，是真正的可串行化，冲突时牺牲并发换正确性 | 支持，但实现是把所有读加共享锁，基本退化成悲观锁，没人这么用                                                                 |
+
+> **隔离级别与幻读**：隔离级别从低到高是"读未提交 → 读已提交 → 可重复读 → 串行化"，级别越高并发越差但数据越"干净"。幻读指同一事务里两次相同的范围查询，结果集行数变了——你先查"年龄 20 到 30 岁的用户"，另一个事务插入了一个 25 岁的新用户，你在自己事务里再执行同一条 SQL，凭空多出一行，这就是幻读，是"可重复读"级别要专门解决的问题。
+
+> **next-key lock**：MySQL 防幻读的办法：范围更新时不仅锁住查到的行，还锁住行与行之间的"间隙"，让别人插不进来。比如表里已有主键 10 和 20，你更新"id 在 10 到 20 之间"的记录时，这个区间连同间隙一起被锁，别人插一条 id=15 会被卡住等锁。防住了幻读，也把锁的范围放大了——锁的可能是一条根本不存在的行。
+
+> **SSI（可串行化快照隔离）**：PostgreSQL 实现串行化的思路是"先按快照隔离放开跑，后台检测到可能造成不一致的读写冲突结构时，把其中一个事务回滚掉"。经典场景是扣库存：两个事务同时读到库存为 1，都判断"够扣"然后各自写入——快照隔离下两个都能提交，库存被扣成负数；SSI 能识别出这种冲突结构，回滚其中一个让它重试。相比传统"全部加锁串行化"，它保住了大部分并发度，是学术成果（2008 年论文）落进工业界数据库的代表案例。
+
+两个工程上真正重要的差异：
+
+1. **MySQL 默认隔离级别是 REPEATABLE READ，而且靠 next-key lock 实现**。这意味着一个范围 UPDATE 会锁住一个区间甚至间隙，防止别的事务插入。好处是防幻读，坏处是锁范围比直觉大，高并发下死锁概率上升，排查死锁时经常发现锁的是"不存在的行"。PostgreSQL 默认 READ COMMITTED，锁只落在实际触及的行上，行为更容易预测。
+2. **PostgreSQL 的 SERIALIZABLE 是工业界最严谨的开源实现**（SSI），金融级正确性要求下是真能用的；MySQL 的 SERIALIZABLE 实际没人用，正确性需求一般靠显式 `SELECT ... FOR UPDATE`（查询时直接加行锁）自己兜。
+
+### 4.2 MVCC 实现差异
+
+前面提过：PostgreSQL 的多版本存在堆表里，MySQL 的多版本走 undo log。对并发行为的实际影响：
+
+- **读一致性**：两者读都不阻塞写、写不阻塞读，这点打平。
+- **长事务的代价**：MySQL 里一个开了几小时的事务会让 purge 停滞、undo 表空间膨胀，DBA（数据库管理员）要盯着 `history list length`；PostgreSQL 里长事务会阻止 vacuum 回收，导致表膨胀。两边都怕长事务，但怕的部位不同。
+- **回滚成本**：MySQL 回滚一个大事务要回放 undo，可能比重做还慢；PostgreSQL 回滚基本是瞬间的（标记事务状态即可），这点 PostgreSQL 明显舒服。
+
+### 4.3 DDL 与锁
+
+> **DDL 与 DML**：DDL（数据定义语言）是改表结构的语句：CREATE、ALTER、DROP；DML（数据操作语言）是改数据的语句：INSERT、UPDATE、DELETE。
+
+**PostgreSQL 的 DDL 是事务性的**：建表、改列、建索引可以包在事务里，失败整体回滚，甚至可以`BEGIN; ALTER; ROLLBACK;`验证改动。对迁移脚本极其友好——一个 Flyway 迁移脚本跑挂了，要么全成要么全败，不会留下半拉子结构。
+
+**MySQL 8.0 引入原子 DDL** 之后情况改善了很多，DDL 要么成功要么回滚，但 DDL 本身不能和其他语句混在一个多语句事务里。另外 `ALTER TABLE` 大表加列，8.0.12 之后的 [INSTANT 算法](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html)能秒级完成（只改元数据不动数据），这一点反而比 PostgreSQL 某些改列操作（重写整表）更痛快。
+
+### 4.4 连接模型与并发上限
+
+- **PostgreSQL 一个连接一个进程**，每个连接内存开销数 MB，几千连接就能把内存吃光，所以生产环境标配 [PgBouncer](https://www.pgbouncer.org/) 这类连接池。这是 PostgreSQL 运维里最固定的"附加组件"。
+- **MySQL 是线程模型**，一个连接一个线程，开销小一些，原生能扛的连接数更多。但如前所述，线程池插件（连接数爆炸时防雪崩的关键）长期是企业版专属，2026 年 7 月的 26.7 才进社区版；用 8.4 LTS 的话，这个能力依然要靠 MariaDB/Percona 或者应用侧连接池。
+
+> **进程模型、线程模型与连接池**：PostgreSQL 每来一个连接就启动一个独立的操作系统进程，隔离性好但每个都要吃内存；MySQL 用线程，轻量一些。连接池的作用是在数据库前面挡一层：应用侧成千上万个连接，复用到池子里的少数数据库连接上，数据库看到的连接数永远可控。Java 里的 HikariCP、Go 里的 database/sql 都是这个思路，PgBouncer 则是独立部署的中间件版本。
+
+---
+
+## 五、SQL 兼容性与语法差异
+
+如果项目有跨库需求或者准备迁移，这一节的坑最密。
+
+**标准符合度**：PostgreSQL 是开源数据库里 SQL 标准符合度最高的，文档里专门有一章列[与 SQL 标准的一致性和偏差](https://www.postgresql.org/docs/18/features.html)。MySQL 历史包袱重，8.0 之后改善明显，但仍有一些默认行为偏离标准。
+
+常见的实际差异：
+
+| 点              | PostgreSQL                                                  | MySQL                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 标识符大小写    | 未加引号自动转小写；加了双引号严格区分                      | 表名是否区分大小写取决于 `lower_case_table_names` 和文件系统，跨平台迁移是经典坑                                                                        |
+| 字符串引号      | 单引号是字符串，双引号是标识符                              | 默认单双引号都能当字符串（ANSI_QUOTES 模式才严格）                                                                                                      |
+| GROUP BY 严格性 | 严格（SELECT 的列必须聚合或在 GROUP BY 里）                 | 8.0 默认开启 `ONLY_FULL_GROUP_BY`，也是严格的；老库升级时一堆历史 SQL 会炸                                                                              |
+| CHECK 约束      | 完整支持                                                    | [8.0.16 之前会被静默忽略](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)——写了不报错也不生效，这是老 MySQL 最著名的坑之一 |
+| 序列            | 原生 sequence，跨表共用、可回退                             | 只有 AUTO_INCREMENT，跟表绑定                                                                                                                           |
+| RETURNING       | INSERT/UPDATE/DELETE/MERGE 都支持，18 还能同时取 OLD 和 NEW | 不支持                                                                                                                                                  |
+| JSON            | jsonb 二进制存储，可建 GIN 索引，操作符丰富，适合当文档库用 | json 类型有基本校验和路径操作，索引要绕道虚拟列                                                                                                         |
+| 递归查询        | `WITH RECURSIVE` 完整支持                                   | 8.0 起支持                                                                                                                                              |
+| 物化视图        | 有                                                          | 无                                                                                                                                                      |
+| 布尔类型        | 真 boolean                                                  | TINYINT(1)                                                                                                                                              |
+| LIMIT           | `LIMIT n OFFSET m`                                          | 额外支持 `LIMIT m, n` 这种方言写法                                                                                                                      |
+
+> **序列、RETURNING 与物化视图**：序列（sequence）是独立于表的自增号生成器，可以多张表共用一个号段，还能取下一个值再决定用不用；RETURNING 让写操作直接返回受影响行的字段，省掉一次回查；物化视图是把查询结果预先算好、定期刷新的"缓存表"，适合报表类"查得慢但允许数据有点延迟"的场景。MySQL 这三样都没有，只能靠应用层绕。
+
+> **jsonb**：PostgreSQL 的 JSON 二进制存储格式：写入时解析一次，之后查询、建索引都不用再解析文本，配合 GIN 索引可以高效地查"JSON 里某个键等于某值的行"。MySQL 的 json 类型有基本校验和路径取值，但要按 JSON 内部字段建索引得先建虚拟列，链路长一截。
+
+**迁移的实际感受**：从 MySQL 迁到 PostgreSQL，主要工作量在 SQL 方言改写（引号、分页、函数差异）和自增主键处理；从 PostgreSQL 迁到 MySQL，要先砍掉 jsonb、数组、序列、部分索引这些 MySQL 没有的东西，往往是功能降级。这也是前面说"拿不准选 PG"的原因之一——方向不对称。
+
+---
+
+## 六、扩展能力
+
+**PostgreSQL 的扩展机制是它的核心护城河。** 扩展可以直接挂钩进索引、类型、函数、规划器，官方扩展目录在 [PGXN](https://pgxn.org/)。生产里真正常用的：
+
+- [PostGIS](https://postgis.net/)：地理信息系统事实上的标准，选址、围栏、路径计算这类需求直接免掉一个专用 GIS（地理信息系统）组件；
+- [TimescaleDB](https://www.timescale.com/)：时序数据（监控指标、传感器读数这类按时间持续写入的数据），自动分区、连续聚合；
+- [pg_trgm](https://www.postgresql.org/docs/18/pgtrgm.html)：三元组索引，模糊搜索；
+- [pgvector](https://github.com/pgvector/pgvector)：向量检索，AI 应用标配；
+- [postgres_fdw](https://www.postgresql.org/docs/18/postgres-fdw.html) 等 FDW：跨库、跨实例甚至跨数据源查询；
+- Citus：分库分表做分布式。
+
+> **向量检索与 RAG**：向量检索是把文本、图片等内容转成高维向量（一串浮点数），按"距离远近"找相似内容——语义搜索、AI 应用的 RAG（检索增强生成，先检索资料再让大模型回答）都建立在这上面。pgvector 让 PostgreSQL 一个库就能干向量数据库的活。
+
+> **FDW（外部数据包装器）**：让 PostgreSQL 像查本地表一样查询外部数据源：另一个 PostgreSQL、MySQL、甚至 CSV 文件和 API。做数据汇总、跨库对账时不用先导数据。
+
+**MySQL 的插件机制主要面向存储引擎和内部功能**，没有面向用户的等价扩展生态。GIS 支持有但深度远不如 PostGIS；全文检索 InnoDB 自带，但中文分词要靠 ngram 或外挂 Elasticsearch；向量检索在 9.x 才开始补，成熟度落后于 pgvector。MySQL 的强项从来不是"一个库干所有事"，而是把关系型读写这一件事做简单，复杂需求通过外挂中间件解决（ShardingSphere 分库分表、Canal 数据同步、Elasticsearch 搜索）。
+
+---
+
+## 七、安装：三平台对比
+
+这部分按 2026 年底的最新版本说。
+
+### 7.1 Windows
+
+**MySQL**：官方提供 [MySQL Installer](https://dev.mysql.com/downloads/installer/)，分 web 版（约 2 MB，安装时按需下载组件）和完整版（约 450 MB）。向导式安装，从配置类型（开发机/服务器/专用机）、端口、认证方式到注册 Windows 服务、配防火墙规则全部带默认值走完，装完服务自动启动，对新手极其友好。也可以单独下 [MSI（8.4.13 约 130 MB）](https://dev.mysql.com/downloads/mysql/8.4.html?os=3)或免安装 ZIP（约 268 MB，需要自己跑 `mysqld --initialize` 初始化）。
+
+**PostgreSQL**：Windows 版由 [EDB 提供安装包](https://www.postgresql.org/download/windows/)，包含服务器、pgAdmin 和 StackBuilder 扩展管理器。同样是向导式，步骤清晰，会创建 postgres 系统账户、初始化数据目录、注册服务。体积稍大：免安装 binaries zip 约 335 MB（以 18.1 为例），安装包在 400 MB 量级。和 MySQL 体验差别不大，只是 pgAdmin 这个捆绑的图形工具又重又慢，多数人装完会另找客户端。
+
+### 7.2 Linux
+
+两边体验几乎一致，都是加官方仓库然后一条命令：
+
+```bash
+# PostgreSQL（官方 PGDG 仓库，https://www.postgresql.org/download/linux/）
+sudo apt install postgresql-18          # Debian/Ubuntu
+sudo dnf install postgresql18-server     # RHEL/Fedora
+
+# MySQL（官方 apt/yum 仓库，https://dev.mysql.com/downloads/）
+sudo apt install mysql-server            # 或 dnf install mysql-server
+```
+
+装完的差异：**PostgreSQL 默认只监听 localhost，且通过 [pg_hba.conf](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html) 控制认证**，想远程访问要改两个文件（`postgresql.conf` 的 `listen_addresses` + `pg_hba.conf` 加一条 host 规则）再 reload。这个机制第一次接触会觉得麻烦，用熟之后会发现它把"谁能从哪用什么方式连"管得比 MySQL 的"账号@主机"模式清晰。**MySQL 装完 root 远程访问也要手动授权**，两边在这一步上扯平，只是 PostgreSQL 的配置更"显式"。
+
+> **pg_hba.conf**：PostgreSQL 的访问控制文件，每一行规则回答一个问题："哪个用户、从哪个 IP、连哪个库、用什么方式认证（密码/证书/免密）"。防火墙管"到不到得了机器"，pg_hba 管"到了之后让不让你进"。
+
+### 7.3 macOS
+
+```bash
+brew install postgresql@18
+brew services start postgresql@18
+
+brew install mysql
+brew services start mysql
+```
+
+打平。macOS 上 PostgreSQL 也可以用 [Postgres.app](https://postgresapp.com/)，一个菜单栏应用搞定，开发体验很好。
+
+### 7.4 初始化配置
+
+- **MySQL**：初始化时生成临时 root 密码（`mysqld --initialize`），首次登录强制改密。默认配置相对可用，小项目不调参数也能跑。
+- **PostgreSQL**：`initdb` 建数据目录，创建 postgres 超级用户。**默认配置非常保守**（`shared_buffers` 只有 128 MB），拿到生产机上第一步就是调内存参数，好在有 [PGTune](https://pgtune.leopard.in.ua/) 这类工具按机器规格生成配置。18 起 `initdb` 默认开启数据页校验和，是个省心的安全改进。
+
+> **shared_buffers 与 work_mem**：shared_buffers 是 PostgreSQL 自己的数据缓存池（一般建议给到内存的 1/4 左右），work_mem 是单次排序/哈希操作允许用的内存。默认值都很小，生产机不调约等于白瞎了硬件——这也是很多人说"PostgreSQL 慢"的第一大误会来源。
+
+> **页校验和**：给每个磁盘页算一个校验值，读到坏页能立刻发现（磁盘"静默损坏"——读出来的数据悄悄错了——是真实存在的故障），代价是一点 CPU 开销。
+
+### 7.5 安装包与压缩包体积
+
+按 2026 年底的实际下载数据：
+
+| 形式               | PostgreSQL 18                                                                           | MySQL 8.4 LTS                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 源码压缩包         | [tar.bz2 约 21.4 MB / tar.gz 约 27.9 MB](https://www.postgresql.org/ftp/source/v18.0/)  | 源码包带 Boost 等依赖，数百 MB 量级                                                        |
+| Windows 安装器     | EDB 安装包约 400 MB（含 pgAdmin、StackBuilder）                                         | MSI 约 130 MB；完整 Installer 约 450 MB（含 Workbench 等全家桶）；web 版约 2 MB            |
+| Windows 免安装 zip | 约 335 MB（[18.1 binaries](https://github.com/EnterpriseDB/edb-installers/issues/824)） | [约 268 MB](https://dev.mysql.com/downloads/mysql/8.4.html?os=3)（debug+test 包约 759 MB） |
+| Linux 包           | server 包几十 MB                                                                        | server 包几十 MB                                                                           |
+
+解读一下：单看服务器本身，两边差距不大（PostgreSQL 的 zip 体积大是因为把 pgAdmin、文档、各语言接口都打了进去）。**源码包的差距是数量级的**——PostgreSQL 二十几 MB 对 MySQL 几百 MB，想自己编译研究源码的话，PostgreSQL 的门槛低得多。日常用包管理器安装的话，这个差异无感。
+
+结论：**两个数据库在三个平台上的安装都不算难，Linux 包管理器体验打平；Windows 上 MySQL 的向导更保姆，PostgreSQL 稍正式；macOS 都是一行 brew。**
+---
+
+## 八、常用命令和管理操作顺手程度
+
+两个客户端的风格差异很大，用熟哪个都会觉得另一个别扭，客观对比一下：
+
+| 操作           | PostgreSQL (psql)                                                    | MySQL (mysql / MySQL Shell)                                      |
+| -------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 连库           | `psql -h host -U user -d db`                                         | `mysql -h host -u user -p db`                                    |
+| 列库/列表现    | `\l` / `\dt`                                                         | `SHOW DATABASES;` / `SHOW TABLES;`                               |
+| 看表结构       | `\d table`（索引、约束、触发器一次看全）                             | `DESCRIBE table;`（只看列，索引要 `SHOW INDEX`）                 |
+| 看执行计划     | `EXPLAIN (ANALYZE, BUFFERS)`，信息量大，18 起 ANALYZE 自动带 buffers | `EXPLAIN ANALYZE`，8.0.18+ 格式也不错                            |
+| 看正在跑的查询 | `SELECT * FROM pg_stat_activity;`                                    | `SHOW PROCESSLIST;`                                              |
+| 看用户/权限    | `\du` / `\dp`                                                        | `SELECT user,host FROM mysql.user;` / `SHOW GRANTS`              |
+| 导入导出       | `\copy`、`pg_dump` / `pg_restore`                                    | `SOURCE file.sql`、`mysqldump` / MySQL Shell `util.dumpInstance` |
+| 纵向显示结果   | `\x` 切换                                                            | 语句结尾用 `\G`                                                  |
+
+> **执行计划（EXPLAIN）**：数据库告诉你"这条 SQL 打算怎么跑"：走不走索引、表怎么连接、预计扫多少行。排查慢查询的第一步永远是看执行计划，不是猜。`ANALYZE` 参数会让 SQL 真跑一遍并返回实际耗时（注意：对写操作慎用，会真改数据，可以包在事务里再回滚）。
+
+主观感受（可以不同意）：**psql 的 `\d` 系列反斜杠命令信息密度高**，一张表的列、类型、默认值、索引、约束、外键引用一页全出，不用连敲三条命令；mysql 客户端的 `SHOW` 系列更接近口语，新手门槛低。[MySQL Shell](https://dev.mysql.com/doc/mysql-shell/8.4/en/) 是 Oracle 这几年推的现代客户端，支持 JS/Python 模式和并行导入导出，比老的 mysql 客户端强不少，但普及度还没跟上。
+
+**配置管理**：MySQL 一个 `my.cnf` 走天下，参数多但常用就那十几个；PostgreSQL 的配置文件拆成 `postgresql.conf`（运行参数）+ `pg_hba.conf`（访问控制）+ `pg_ident.conf`（用户映射），参数体系更庞大（好消息是文档质量极高，[每个参数都有完整说明](https://www.postgresql.org/docs/18/runtime-config.html)）。
+
+---
+
+## 九、备份恢复与高可用
+
+### 9.1 备份
+
+| 方式            | PostgreSQL                                                                                   | MySQL                                                                                                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 逻辑备份        | [pg_dump](https://www.postgresql.org/docs/18/app-pgdump.html) / pg_dumpall，一致性好，大库慢 | mysqldump（8.4 起官方方向转向 MySQL Shell）；[MySQL Shell dump & load](https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-shell-utilities-dump-instance-schema.html) 支持并行，快很多 |
+| 物理备份        | pg_basebackup + WAL 归档；第三方 [pgBackRest](https://pgbackrest.org/)、Barman、WAL-G 很成熟 | 社区没有官方物理热备，主流用 [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup)；MySQL Enterprise Backup 收费                                   |
+| PITR 时间点恢复 | WAL 归档 + recovery target，原生支持                                                         | binlog 回放，同样成熟                                                                                                                                                                 |
+
+> **逻辑备份 vs 物理备份**：逻辑备份导出的是 SQL 语句或数据文本，可以跨版本恢复、能挑表恢复，但大库又慢又占空间；物理备份直接拷贝数据文件，快且能整实例恢复，但通常只能在相同大版本之间用。
+
+> **WAL、binlog 与 PITR**：WAL（Write-Ahead Logging，预写日志）之于 PostgreSQL、binlog（二进制日志）之于 MySQL，都是"先把变更记日志、再刷数据页"的机制，崩溃恢复和主从复制都靠它们。PITR（Point-in-Time Recovery，时间点恢复）= 一份物理备份 + 把日志回放到任意指定时刻——误删表能救回到删除前一秒，这是生产环境的最后一道保险。
+
+这一节两边的核心差别：**PostgreSQL 的物理备份和 PITR 工具链完全开源免费且成熟；MySQL 的官方物理热备在企业版里，社区要靠 Percona 兜底。** Percona XtraBackup 很好用，但这是"生态补位"而不是官方能力。
+
+### 9.2 高可用
+
+> **高可用（HA）与主从复制**：高可用指"主库挂了，服务不中断"：平时把数据实时复制到一台或多台从库，主库宕机时把其中一台从库提升为新主。复制方式分物理复制（按数据块/日志字节级同步，快而精确）和逻辑复制（按 SQL 或行变更同步，灵活，可跨版本、可只复制部分表）。
+
+- **PostgreSQL**：原生流复制（物理复制，字节级同步）+ 逻辑复制（表级，可跨版本）。但内置的只有复制本身，**自动故障转移要靠第三方**：主流方案是 [Patroni](https://patroni.readthedocs.io/) + etcd，云厂商托管版则帮你做好了。复制的搭建步骤比 MySQL 繁琐一档。
+- **MySQL**：binlog 复制用了很多年，GTID、半同步、延迟复制都齐全。[Group Replication（MGR）](https://dev.mysql.com/doc/refman/8.4/en/group-replication.html)基于 Paxos，配合 InnoDB Cluster / MySQL Router 能搭出官方的一站式高可用，开箱程度比 PostgreSQL 社区方案高。缺点是 MGR 对网络质量和配置比较敏感，排障不轻松。
+
+> **GTID、半同步与 Paxos**：GTID（全局事务 ID）给每个事务一个全局唯一编号，主从切换时不用手工对位 binlog 文件和偏移量；半同步复制要求至少一个从库确认收到日志，主库才向客户端返回成功，牺牲一点延迟换不丢数据；Paxos 是分布式一致性算法，MGR 用它让一组节点投票决定事务是否生效，多数派存活就不丢数据。Patroni 是 PostgreSQL 生态里的对应角色：管复制、管切换，配合 etcd（分布式键值存储，用来存"现在谁是主库"这个共识）。
+
+托管服务场景（RDS、Aurora、各家云）下这些差异基本被抹平，选型的权重应该放回前面几节。
+
+---
+
+## 十、运维成本与日常盯什么
+
+**MySQL 的运维心智负担更低**，这是它在国内中小团队流行的真实原因。参数调优集中在 InnoDB（`innodb_buffer_pool_size`——InnoDB 的数据缓存池，吃一半到七成内存基本不会错），慢查询开 `slow_query_log` 就能干活，出了问题中文资料一搜一大把。
+
+**PostgreSQL 的运维要盯的东西多一两样**：
+
+- autovacuum 是否跟得上写入（`pg_stat_user_tables` 里的 dead tuple 数）；
+- 连接数（前面说过，标配 PgBouncer）；
+- 主版本升级：大版本每年一个，支持五年，升级用 [pg_upgrade](https://www.postgresql.org/docs/18/pgupgrade.html)。18 有个重要改进是 [pg_upgrade 能保留优化器统计信息](https://www.postgresql.org/docs/18/release-18.html)了——以前升级完统计信息清零，忙的系统会在 ANALYZE（重新收集统计）跑完前经历一段查询性能劣化，这个痛点没了。
+
+> **dead tuple（死元组）与统计信息**：dead tuple 是 PostgreSQL 里被更新/删除后留下的旧行版本，vacuum 回收之前一直占空间，监控它就是在监控"表胀气的速度"。统计信息是优化器选执行计划的依据（每列的值分布、行数估算等），它不准，再好的优化器也会选错路。
+
+监控方面，PostgreSQL 靠 [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html)（事实标配扩展）+ `pg_stat_io`；MySQL 靠 [performance_schema](https://dev.mysql.com/doc/refman/8.4/en/performance-schema.html) + slow log + sys schema。两边都够用，MySQL 的 performance_schema 功能全但开销要控制。
+
+> **pg_stat_statements 与 performance_schema**：两者都是"SQL 级慢查询账本"：哪条 SQL 跑了多少次、平均多久、扫了多少行。前者是 PostgreSQL 扩展（需要在配置里手动开启），后者是 MySQL 内置的性能采集框架（开全了有明显开销，生产上一般只开关键项）。
+
+---
+
+## 十一、客户端工具
+
+- **通用 GUI**：[DBeaver](https://dbeaver.io/)（免费，两边都支持）、DataGrip（JetBrains 出品，付费，体验最好）、Navicat（付费，国内普及率高）、TablePlus。
+- **MySQL 专属**：[MySQL Workbench](https://www.mysql.com/products/workbench/)，官方出品，建模和 ER 图（实体关系图）功能完整，免费。
+- **PostgreSQL 专属**：[pgAdmin](https://www.pgadmin.org/)，官方捆绑，功能全但 Web 套壳又重又慢，很多人装完不用。
+- **命令行**：psql 和 mysql/MySQL Shell，前面第八节说过。第三方增强有 pgcli / mycli（自动补全、语法高亮），值得一试。
+
+---
+
+## 十二、常见坑速查
+
+**MySQL 侧：**
+
+1. `utf8` 不是真 UTF-8（最多 3 字节，存不下 emoji），建库一律 `utf8mb4`（这才是完整的 4 字节 UTF-8）。
+2. 老版本 CHECK 约束、FOREIGN KEY 的静默不生效问题——8.0.16 前写的约束可能只是"看上去有"。
+3. RR 隔离级别下 next-key lock 锁住范围，批量更新没走索引直接锁全表，高并发下死锁。
+4. 主键用随机 UUID，表越大插入越慢，二级索引体积爆炸。
+5. `lower_case_table_names` 跨平台迁移（Linux 区分大小写、Windows 不区分）导致表"找不到"。
+6. 隐式类型转换（字符串列拿数字查）导致索引失效，这类慢查询很隐蔽。
+
+**PostgreSQL 侧：**
+
+1. 默认配置太保守，`shared_buffers`、`work_mem` 不调，性能只能发挥零头。
+2. 忘记连 PgBouncer，连接数上去后内存耗尽。
+3. autovacuum 跟不上导致表膨胀，极端情况事务 ID 回卷把库打停——监控 dead tuples 和表年龄是日常功课。
+4. 标识符自动转小写：ORM（对象关系映射框架，如 MyBatis、JPA、SQLAlchemy）生成的带引号表名和手写 SQL 大小写不一致会找不到表。
+5. `ALTER TABLE` 加带默认值的列在老版本会重写整表（11 之后已优化为快速默认值），大表 DDL 前先查会不会锁表重写。
+6. 大事务回滚快，但 DDL 长事务一样会卡住其他会话的锁，迁移脚本别和高峰期撞车。
+
+---
+
+## 十三、怎么选：按场景对号入座
+
+**选 PostgreSQL 的场景：**
+
+- 查询复杂：多表关联、报表分析、窗口函数、CTE 写得多的系统；
+- 需要 GIS（PostGIS）、时序（TimescaleDB）、向量检索（pgvector）、模糊搜索（pg_trgm）其中任何一个；
+- 数据一致性要求高，需要真正可用的 SERIALIZABLE 或事务性 DDL；
+- 做产品要分发、嵌入数据库，不想碰 GPL 和 Oracle 的许可问题；
+- 团队有能力维护 vacuum、连接池这些"PG 特色运维项"。
+
+**选 MySQL 的场景：**
+
+- 典型 CRUD 型 Web 业务，读多写少，查询模式简单固定；
+- 用的框架或产品强绑定 MySQL（大量国内开源项目、WordPress、各种电商系统）；
+- 团队 DBA 资源有限，优先"少出事、出事好查"，中文资料和人才储备 MySQL 占优；
+- 已经在 MySQL 生态里有复制、备份、监控的现成基建。
+
+**两边都不合适时**：纯分析型海量数据请直接看 ClickHouse / DuckDB；纯 KV（键值）高并发缓存看 Redis。选型是选工具，不是选信仰。
+
+---
+
+总结一下：
+
+- **查询复杂、数据模型多变、需要 GIS/全文检索/向量这类扩展能力的项目，选 PostgreSQL。** 它的优化器、索引类型和 SQL 表达能力明显更强，许可证也没有商业隐患。
+- **读多写少的典型 Web 业务、团队熟悉 MySQL 生态、或者依赖某个只支持 MySQL 的成熟产品（比如大量国内开源系统、WordPress 之类），选 MySQL。** 它的学习曲线和运维心智负担更低，招人更容易，周边工具链在国内更成熟。
+- **拿不准的时候选 PostgreSQL。** 理由是它把"以后可能要做的功能"提前兜底了，而从 MySQL 迁移到 PostgreSQL 的代价比反过来大。
+
+> **GIS 与向量检索**：GIS（Geographic Information System，地理信息系统）处理地图坐标、距离、区域计算，比如"查附近 3 公里的门店"；向量检索是 AI 语义搜索的基础，后面第六章会展开讲。
+
+
+---
+
+## 参考资料
+
+- [PostgreSQL 18 Release Notes（官方）](https://www.postgresql.org/docs/18/release-18.html)
+- [PostgreSQL 18 发布公告（官方）](https://www.postgresql.org/about/news/postgresql-18-released-3142/)
+- [PostgreSQL 许可证（官方）](https://www.postgresql.org/about/licence/)
+- [PostgreSQL SQL 标准符合度（官方文档）](https://www.postgresql.org/docs/18/features.html)
+- [PostgreSQL 事务隔离（官方文档）](https://www.postgresql.org/docs/18/transaction-iso.html)
+- [PostgreSQL pg_hba.conf 认证配置（官方文档）](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html)
+- [PostgreSQL 18 源码下载与体积（官方 FTP）](https://www.postgresql.org/ftp/source/v18.0/)
+- [PostgreSQL Windows 下载（官方）](https://www.postgresql.org/download/windows/)
+- [MySQL 2026 年 10 月版本发布公告（Oracle 官方博客）](https://blogs.oracle.com/mysql/?p=5419)
+- [MySQL 2026 年 7 月版本与日历版本号说明（Oracle 官方博客）](https://blogs.oracle.com/mysql/mysql-july-2026-ga-releases-now-available)
+- [MySQL 8.4 下载页（含各平台安装包体积）](https://dev.mysql.com/downloads/mysql/8.4.html?os=3)
+- [MySQL InnoDB 锁机制（官方文档）](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)
+- [MySQL CHECK 约束（官方文档）](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+- [MySQL Online DDL（官方文档）](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html)
+- [MySQL Group Replication（官方文档）](https://dev.mysql.com/doc/refman/8.4/en/group-replication.html)
+- [Meet MySQL 26.7：版本号变革与线程池下放社区版（Percona）](https://planet.mysql.com/entry/?id=6054669&return=%2F%3Fpage%3D1%26page_size%3D10%26tag_search%3D10212)
+- [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup)
+- [pgBackRest](https://pgbackrest.org/)
+- [Patroni](https://patroni.readthedocs.io/)
+- [PostGIS](https://postgis.net/)
+- [pgvector](https://github.com/pgvector/pgvector)
 
 ---
 

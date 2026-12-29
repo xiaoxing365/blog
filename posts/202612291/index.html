@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>PostgreSQL 与 MySQL 全面对比 | 小兴365的自留地</title>
+<meta name="description" content="PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。">
+
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://xiaoxing365.com/posts/202612291/">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="PostgreSQL 与 MySQL 全面对比 | 小兴365的自留地">
+<meta property="og:description" content="PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。">
+<meta property="og:url" content="https://xiaoxing365.com/posts/202612291/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PostgreSQL 与 MySQL 全面对比 | 小兴365的自留地">
+<meta name="twitter:description" content="PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+<meta property="article:published_time" content="2026-12-29T09:01:41.000Z">
+<meta property="article:modified_time" content="2026-12-29T09:11:12.865Z">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- Google Analytics（GA4）：按用户要求原样输出，没补 gtag('config') 行，所以目前不会上报数据 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-VKLNR41T5W"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+
+
+<!-- Google AdSense：与下方 title 防护共用同一判定（归档 / 文章不足 2 篇的标签分类 / noindex 的 404 等都不加载；游戏页是独立静态页，不走本模板） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/css/style.css?v=20261228b">
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/202612291/#article","headline":"PostgreSQL 与 MySQL 全面对比","description":"PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。","url":"https://xiaoxing365.com/posts/202612291/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/202612291/"},"datePublished":"2026-12-29T09:01:41.000Z","dateModified":"2026-12-29T09:11:12.865Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"MySQL, PostgreSQL, 数据库","articleSection":"开发笔记与站点","wordCount":10183}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"PostgreSQL 与 MySQL 全面对比","item":"https://xiaoxing365.com/posts/202612291/"}]}</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/MySQL/"
+                           title="MySQL">MySQL</a>
+                        
+                        <a class="tag" href="/tags/PostgreSQL/"
+                           title="PostgreSQL">PostgreSQL</a>
+                        
+                        <a class="tag" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"
+                           title="数据库">数据库</a>
+                        
+                    </div>
+                    <h1>PostgreSQL 与 MySQL 全面对比</h1>
+                    <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
+                    <span class="meta">
+                            Posted by 小兴365 on
+                        <time datetime="2026-12-29T09:01:41.000Z">2026-12-29</time>
+                        </span>
+                </div>
+                <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li class="nav-dropdown">
+                        <a class="nav-dropdown-toggle nav-dropdown-toggle--nolink" href="#" role="button" aria-haspopup="true" aria-expanded="false">小游戏</a>
+                        <ul class="nav-dropdown-menu">
+                            
+                            <li><a href="/game/snake/">贪吃蛇</a></li>
+                            
+                            <li><a href="/game/gomoku/">五子棋</a></li>
+                            
+                            <li><a href="/game/shooter/">飞机大战</a></li>
+                            
+                            <li><a href="/game/catch-me/">抓住我</a></li>
+                            
+                        </ul>
+                    </li>
+                    
+                    <li><a href="/friends/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+<!-- 导航下拉（小游戏）：桌面悬停展开；无链接的主项（小游戏）点击展开/收起；触屏一律点击展开；有链接的主项桌面点击仍直达 -->
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (!dropdowns.length) return;
+    var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+    function closeAll(except) {
+        for (var i = 0; i < dropdowns.length; i++) {
+            if (dropdowns[i] === except) continue;
+            dropdowns[i].classList.remove('open');
+            var t = dropdowns[i].querySelector('.nav-dropdown-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        (function (dd) {
+            var toggle = dd.querySelector('.nav-dropdown-toggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', function (e) {
+                var nolink = toggle.classList.contains('nav-dropdown-toggle--nolink');
+                if (!isTouch && !nolink) return;
+                e.preventDefault();
+                var willOpen = !dd.classList.contains('open');
+                closeAll(dd);
+                dd.classList.toggle('open', willOpen);
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        })(dropdowns[i]);
+    }
+
+    document.addEventListener('click', function (e) {
+        var node = e.target;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains('nav-dropdown')) return;
+            node = node.parentNode;
+        }
+        closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) closeAll(null);
+    });
+})();
+</script>
+
+
+<!-- Content -->
+
+<main id="main-content">
+<!-- Content -->
+<div class="container">
+    <div class="row">
+        <!-- Post container -->
+
+        <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            <article class="post-article">
+                <p>最近身边提 PostgreSQL 的人越来越多了，几个项目群里做新工程的时候也总有人问：用 PostgreSQL 还是 MySQL？我自己一直在用 MySQL，一开始没当回事，直到发现朋友也换成了 PostgreSQL，我才意识到：该转过去了，以后用 PostgreSQL 的地方也许会超过 MySQL。于是我赶紧把这两个数据库的区别认真捋了一遍，从性能、索引、事务、安装、运维这些实际用得到的角度逐项对比，一边学一边整理成了这篇文章，方便自己后面学习 PostgreSQL。我不敢说这篇文章是全网最全，但我认为它已经足够全面了。</p>
+<p>写这篇文章时（2026 年底），PostgreSQL 最新主版本是 <a href="https://www.postgresql.org/about/news/postgresql-18-released-3142/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 18</a>（2025 年 9 月发布）；MySQL 在产线上主要用 <a href="https://blogs.oracle.com/mysql/?p=5419" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">8.4 LTS 和 9.7 LTS</a>（LTS 即长期支持版，只修 bug 不加新功能，适合生产环境），另外 Oracle 从 2026 年 7 月起把 Innovation 版本（创新版，每季度发新功能，迭代快）切换成了日历版本号（26.7、26.10 这样的格式）。</p>
+<hr>
+<h2 id="一、许可证和治理模式"><a href="#一、许可证和治理模式" class="headerlink" title="一、许可证和治理模式"></a>一、许可证和治理模式</h2><p>这一节看着虚，但直接影响商业项目能不能放心用。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>许可证</td>
+<td><a href="https://www.postgresql.org/about/licence/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL License</a>（类 BSD，宽松）</td>
+<td><a href="https://dev.mysql.com/doc/refman/8.4/en/faqs-license.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">GPL v2</a> + Oracle 商业双许可</td>
+</tr>
+<tr>
+<td>归属</td>
+<td>全球社区共同持有，多公司参与开发</td>
+<td>Oracle 公司控制</td>
+</tr>
+<tr>
+<td>商业使用限制</td>
+<td>几乎没有，可以随意修改、嵌入、闭源再分发</td>
+<td>修改后再分发受 GPL 约束；客户端连接库有 <a href="https://www.mysql.com/about/legal/licensing/foss-exception/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">FOSS 例外</a></td>
+</tr>
+<tr>
+<td>衍生版本</td>
+<td>各家云厂商的 Aurora PostgreSQL、PolarDB PG 等</td>
+<td>MariaDB（社区分叉）、Percona Server、Aurora MySQL 等</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>GPL 与双许可</strong>：GPL 是带”传染性”的开源协议——你修改了 GPL 软件的代码再分发，衍生作品原则上也必须开源。MySQL 采用”GPL + 商业许可”双轨制：遵守 GPL 就免费用，不想被 GPL 约束（比如想把 MySQL 改一改打包进闭源产品卖）就得买 Oracle 的商业授权。</p>
+</blockquote>
+<p>实际影响是这样的：你做一个 SaaS 产品，把数据库嵌进去卖给客户，PostgreSQL 没有任何障碍；MySQL 社区版理论上也没问题（你只是”使用”它，不修改不分发它），但一旦涉及把 MySQL 打包进自己的产品分发，就要仔细看 GPL 条款。更大的隐性风险是 Oracle 的治理风格——MySQL 的商业功能（企业备份、审计、防火墙、以前的线程池）都放在收费的企业版里，社区版的功能边界由 Oracle 一家说了算。一个可以佐证的细节：<a href="https://planet.mysql.com/entry/?id=6054669&return=/?page=1&page_size=10&tag_search=10212" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">线程池插件直到 26.7（2026 年 7 月）才下放到社区版</a>，在此之前高并发连接场景要么买企业版，要么换 MariaDB&#x2F;Percona。</p>
+<p>PostgreSQL 没有”企业版”这个概念，所有功能都在社区版里，这直接决定了它后面很多能力的完整度。</p>
+<hr>
+<h2 id="二、性能对比"><a href="#二、性能对比" class="headerlink" title="二、性能对比"></a>二、性能对比</h2><p>先说一个前提：<strong>绝大多数项目的性能瓶颈不在数据库选型上，在索引和 SQL 写法上。</strong> 两个数据库在常规 CRUD（增删改查）上都能轻松撑住中小型业务，下面说的是有实际差异的场景。</p>
+<h3 id="2-1-读写模型：两种存储结构决定了各自的基本盘"><a href="#2-1-读写模型：两种存储结构决定了各自的基本盘" class="headerlink" title="2.1 读写模型：两种存储结构决定了各自的基本盘"></a>2.1 读写模型：两种存储结构决定了各自的基本盘</h3><p><strong>MySQL InnoDB 是索引组织表（聚簇索引）</strong>：表数据按主键顺序存在 B+ 树的叶子节点里，主键查询一次 B+ 树定位就拿到整行数据。二级索引的叶子存的是主键值，查到之后要按主键再查一次，也就是常说的”回表”。</p>
+<blockquote>
+<p><strong>B+ 树、聚簇索引与回表</strong>：B+ 树是数据库索引的主流结构，数据只存在最底层的叶子节点，叶子之间还有链表相连，天然适合范围查询。”聚簇”指数据行本身就按主键顺序存在索引叶子里，主键查找一步到位；二级索引（普通索引）的叶子里只存主键值，查到后要拿着主键再去主键索引里找完整行，这第二次查找就叫”回表”。</p>
+</blockquote>
+<p><strong>PostgreSQL 是堆表（heap table）</strong>：数据无序存放，所有索引地位平等，索引项只存指向堆中行的物理位置（ctid）。任何索引查到之后都要回堆取数据，代价相对均匀。</p>
+<blockquote>
+<p><strong>堆表与 ctid</strong>：”堆”就是数据无序堆放的存储方式，和索引完全分离。ctid 是 PostgreSQL 内部记录”某行存在磁盘哪个页、页内第几个位置”的物理指针，所有索引里存的其实都是它。</p>
+</blockquote>
+<p>这个差异带来几个直接后果：</p>
+<ol>
+<li><strong>按主键点查，InnoDB 通常更快</strong>（少一次跳转）；按二级索引查，MySQL 要回表，PostgreSQL 要回堆，成本类似，但 PostgreSQL 在可见性映射（visibility map）维护得好的情况下可以走 <a href="https://www.postgresql.org/docs/18/indexes-index-only-scans.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">index-only scan</a>（只扫索引），连回堆都省掉。</li>
+<li><strong>主键设计在 MySQL 上更关键</strong>。InnoDB 用又长又随机的 UUID 当主键，插入会变成随机写，页分裂严重，二级索引也会跟着变胖。MySQL 项目最好坚持用自增 bigint 或有序的 UUIDv7。PostgreSQL 对主键顺序不敏感，<a href="https://www.postgresql.org/docs/18/functions-uuid.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">18 还内置了 uuidv7()</a>。</li>
+<li><strong>UPDATE 的开销模式不同</strong>。InnoDB 就地更新（配合 undo log 记录旧版本）；PostgreSQL 的 MVCC 是 append-only（只追加）的，一次 UPDATE 会在堆里新增一行新版本，旧版本留给 VACUUM 清理。高并发频繁更新同一张表，PostgreSQL 的表膨胀和 vacuum 压力是需要盯住的东西。</li>
+</ol>
+<blockquote>
+<p><strong>可见性映射与 index-only scan</strong>：可见性映射是 PostgreSQL 给每个数据页记的标记：”这一页里的行对所有事务都可见”。标记齐了，走索引时就不用回堆验证，直接返回索引里的数据，这就是 index-only scan。这个标记靠 vacuum 维护，所以 vacuum 不只是清垃圾，还直接影响查询性能。</p>
+</blockquote>
+<blockquote>
+<p><strong>MVCC 与 undo log</strong>：MVCC（Multi-Version Concurrency Control，多版本并发控制）是数据库给每行数据保留多个版本的机制：你读到的是事务开始时刻的快照，因此读不阻塞写、写不阻塞读。PostgreSQL 把旧版本留在表里，MySQL 把旧版本记进 undo log（回滚日志，事务回滚时靠它还原数据）。后面两节关于并发和清理的所有差异，都是从这里长出来的。</p>
+</blockquote>
+<h3 id="2-2-读性能与复杂查询"><a href="#2-2-读性能与复杂查询" class="headerlink" title="2.2 读性能与复杂查询"></a>2.2 读性能与复杂查询</h3><p>简单点查两者差距不大，差距出现在查询变复杂之后：</p>
+<ul>
+<li><strong>优化器能力</strong>。PostgreSQL 的基于成本的优化器更成熟，join（表连接）顺序、哈希&#x2F;合并&#x2F;嵌套循环连接的选择、CTE 的优化（12 之后可以内联）都更聪明。MySQL 的优化器在多表 join、子查询场景下偶尔会出现让人费解的执行计划，需要 <code>STRAIGHT_JOIN</code> 或 <code>FORCE INDEX</code> 这类 hint（提示）去纠正。</li>
+<li><strong>并行查询</strong>。PostgreSQL 从 9.6 开始支持并行顺序扫描、并行 join、并行聚合，到 18 已经相当成熟，还能并行建 B-tree&#x2F;GIN&#x2F;BRIN 索引。举个直观的例子：全表扫一张 1 亿行的表，单进程要从头扫到尾；开 4 个 worker 并行，每人扫 2500 万行再汇总结果，耗时接近四分之一。MySQL 社区版基本没有通用并行查询能力（分析型需求 Oracle 的答案是收费的 HeatWave 云服务）。</li>
+<li><strong>I&#x2F;O 子系统</strong>。这是 PostgreSQL 18 的重头戏：新引入的<a href="https://www.postgresql.org/docs/18/release-18.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">异步 I&#x2F;O（AIO）子系统</a>让顺序扫描、位图堆扫描、VACUUM 可以并发发出多个 I&#x2F;O 请求，官方基准显示部分场景读性能提升最高 3 倍，Linux 下可以用 io_uring。以前”PostgreSQL 大表全表扫描慢”的老印象，在这个版本之后要更新了。</li>
+<li><strong>窗口函数和 CTE</strong>。两边都有（MySQL 8.0 才补上），但 PostgreSQL 的实现更完整，还支持 <code>LATERAL</code> join（让子查询引用前面表的列，做”每组取前 N 条”这类需求很顺手）、递归 CTE、<code>FILTER</code> 子句等高级写法。</li>
+</ul>
+<blockquote>
+<p><strong>异步 I&#x2F;O 与 io_uring</strong>：同步 I&#x2F;O 是”发出一个读请求 → 干等磁盘 → 再发下一个”，异步 I&#x2F;O 可以一次性排进多个请求，磁盘自己排序处理，吞吐自然高。io_uring 是 Linux 内核（5.1 以上）提供的高性能异步 I&#x2F;O 接口。</p>
+</blockquote>
+<blockquote>
+<p><strong>CTE 与窗口函数</strong>：CTE（<code>WITH ... AS</code>，公用表表达式）把子查询写成可复用的临时结果集，SQL 可读性好很多；窗口函数（<code>row_number() OVER (...)</code> 这类）在不合并行的前提下做排名、累计、同比环比——比如”每个班成绩排名前三的学生”，用窗口函数一次查出来，不用写嵌套子查询，写报表几乎绕不开。</p>
+</blockquote>
+<h3 id="2-3-批量写入"><a href="#2-3-批量写入" class="headerlink" title="2.3 批量写入"></a>2.3 批量写入</h3><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原生批量导入</td>
+<td><a href="https://www.postgresql.org/docs/18/sql-copy.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">COPY</a>，单命令导入 CSV 可达每秒数十万行</td>
+<td><a href="https://dev.mysql.com/doc/refman/8.4/en/load-data.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">LOAD DATA INFILE</a>，速度同样很快，但默认受 <code>local_infile</code> 安全开关限制</td>
+</tr>
+<tr>
+<td>多行 INSERT</td>
+<td>支持，配合事务一次提交几万行很稳</td>
+<td>支持，注意 <code>max_allowed_packet</code> 限制单条 SQL 大小</td>
+</tr>
+<tr>
+<td>Upsert</td>
+<td><code>INSERT ... ON CONFLICT</code>，语法干净，支持部分索引条件</td>
+<td><code>INSERT ... ON DUPLICATE KEY UPDATE</code> &#x2F; <code>REPLACE INTO</code>（后者是 delete+insert，有副作用）</td>
+</tr>
+<tr>
+<td>批量更新</td>
+<td><code>UPDATE ... FROM</code>、18 起 RETURNING 还能同时拿 OLD&#x2F;NEW</td>
+<td><code>UPDATE ... JOIN</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Upsert</strong>：”有就更新、没有就插入”的合并写法（update + insert 的合成词），一条 SQL 代替应用层的”先查再决定插还是改”，避免并发下两条请求同时判断”不存在”然后都插入的问题。</p>
+</blockquote>
+<p>纯吞吐测试里两者批量导入都很快，实际项目的差异更多在周边：PostgreSQL 的 COPY 用起来没有安全开关的历史包袱，<code>\copy</code> 在客户端本地就能跑；MySQL 的 LOAD DATA 经常要先解决 <code>local_infile</code> 和文件权限问题。</p>
+<h3 id="2-4-写入放大与后台清理"><a href="#2-4-写入放大与后台清理" class="headerlink" title="2.4 写入放大与后台清理"></a>2.4 写入放大与后台清理</h3><p>两个数据库都要为 MVCC 付出后台清理成本，只是表现不同：</p>
+<ul>
+<li><strong>PostgreSQL</strong>：旧版本行留在堆里，靠 autovacuum（自动清理进程）回收。写入密集、更新频繁的表如果 autovacuum 参数没跟上，会出现表膨胀、事务 ID 回卷风险（这是 PostgreSQL 最严重的生产事故类型之一）。18 在 vacuum 策略上做了改进，常规 vacuum 会主动冻结更多页面，降低激进清理的开销。</li>
+<li><strong>MySQL</strong>：旧版本集中在 undo log 里，由 purge 线程清理。长事务会拖住 purge，导致 undo log 膨胀、<code>history list length</code> 暴涨。症状比 PostgreSQL 的事务 ID 回卷温和，但同样要监控。</li>
+</ul>
+<blockquote>
+<p><strong>purge 与 history list length</strong>：purge 是 InnoDB 专门清理 undo 旧版本的后台线程；history list length 是”还没被清理掉的旧版本数量”。这个值持续上涨，基本等于告诉你”有个长事务拖着不放”。</p>
+</blockquote>
+<blockquote>
+<p><strong>事务 ID 回卷</strong>：PostgreSQL 的事务 ID 是 32 位整数，用超过约 20 亿会”绕回”起点，旧数据看起来比新数据还”新”，数据库会进入只读保护来保命。听着吓人，但只要 autovacuum 正常工作、日常监控表年龄（age），这个事故轮不到你。</p>
+</blockquote>
+<hr>
+<h2 id="三、索引能力与维护成本"><a href="#三、索引能力与维护成本" class="headerlink" title="三、索引能力与维护成本"></a>三、索引能力与维护成本</h2><p>这是 PostgreSQL 拉开差距最大的地方之一。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>PostgreSQL</th>
+<th>MySQL (InnoDB)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B-tree</td>
+<td>有，18 起多列索引支持 <a href="https://www.postgresql.org/docs/18/release-18.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">skip scan</a>（跳过前缀列也能用索引）</td>
+<td>有（B+树）</td>
+</tr>
+<tr>
+<td>哈希索引</td>
+<td>有</td>
+<td>InnoDB 只有自适应哈希索引，不可控</td>
+</tr>
+<tr>
+<td>GIN（倒排）</td>
+<td>有，支撑 jsonb、数组、全文检索</td>
+<td>无</td>
+</tr>
+<tr>
+<td>GiST &#x2F; SP-GiST</td>
+<td>有，支撑范围类型、GIS、KNN</td>
+<td>无</td>
+</tr>
+<tr>
+<td>BRIN（块范围）</td>
+<td>有，适合超大时序表，索引极小</td>
+<td>无</td>
+</tr>
+<tr>
+<td>部分索引</td>
+<td>有（<code>WHERE</code> 条件建索引）</td>
+<td>无</td>
+</tr>
+<tr>
+<td>表达式索引</td>
+<td>直接支持</td>
+<td>8.0.13+ 通过<a href="https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-functional-key-parts" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">函数索引</a>支持，本质基于生成列</td>
+</tr>
+<tr>
+<td>覆盖索引</td>
+<td><code>INCLUDE</code> 子句 + index-only scan</td>
+<td>天然支持（二级索引带主键）</td>
+</tr>
+<tr>
+<td>降序索引</td>
+<td>有</td>
+<td>8.0 起支持</td>
+</tr>
+<tr>
+<td>并行建索引</td>
+<td>有（B-tree&#x2F;GIN&#x2F;BRIN）</td>
+<td>无</td>
+</tr>
+<tr>
+<td>在线重建</td>
+<td><code>REINDEX CONCURRENTLY</code></td>
+<td>Online DDL</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>术语速记：PostgreSQL 的几种索引</strong>。GIN 是”倒排索引”，记录”每个值出现在哪些行”，适合一个字段含多个值的场景（数组、JSON、全文分词）；GiST 是通用搜索树框架，范围类型、地理坐标、最近邻查询靠它；BRIN 只记录”每个数据块里这列的最小最大值”，索引小到可以忽略，适合天然按时间或 ID 顺序增长的超大表；skip scan 指多列索引里即使查询没给前几列的等值条件，也能”跳着”用上索引——比如索引建在（省， 市）两列上，查询只给了”市&#x3D;杭州”，以前这种 SQL 用不上索引，skip scan 会按”省”去重后逐段跳查。部分索引是”只给满足条件的行建索引”，比如只给未删除的数据建，省空间也快。</p>
+</blockquote>
+<p>两个有实际意义的例子：</p>
+<p><strong>模糊搜索</strong>。PostgreSQL 装上 <a href="https://www.postgresql.org/docs/18/pgtrgm.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_trgm</a> 扩展，给文本列建 GIN 索引，<code>LIKE &#39;%关键词%&#39;</code> 这种前后通配符查询也能走索引。MySQL 对这种查询没有索引手段，只能全表扫描或上外部搜索引擎。</p>
+<blockquote>
+<p><strong>trigram（三元组）</strong>：pg_trgm 的原理是把文本切成连续三个字符的片段建索引，”关键词”会被拆成若干三字节片段去匹配，所以连 <code>%关键词%</code> 这种写法也能用上索引。</p>
+</blockquote>
+<p><strong>大表归档类数据</strong>。上亿行的日志&#x2F;流水表，PostgreSQL 建一个 BRIN 索引只有几 MB，配合分区裁剪（只扫描命中的分区），时间范围查询能压到毫秒级。MySQL 没有等价物。</p>
+<p>维护成本的另一面是：PostgreSQL 的索引也会膨胀，长期高更新负载下需要定期 <code>REINDEX</code> 或依赖 <a href="https://github.com/reorg/pg_repack" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_repack</a> 这类第三方工具在线整理；MySQL 的 B+ 树也有页分裂和碎片化问题，但 Online DDL（在线改表结构，不锁表）成熟，感知上的问题少一些。这块成本两边都有，只是账单寄到的地址不同。</p>
+<hr>
+<h2 id="四、并发、锁与事务"><a href="#四、并发、锁与事务" class="headerlink" title="四、并发、锁与事务"></a>四、并发、锁与事务</h2><h3 id="4-1-事务隔离级别"><a href="#4-1-事务隔离级别" class="headerlink" title="4.1 事务隔离级别"></a>4.1 事务隔离级别</h3><table>
+<thead>
+<tr>
+<th>隔离级别</th>
+<th>PostgreSQL</th>
+<th>MySQL (InnoDB)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>READ UNCOMMITTED</td>
+<td>不支持（写法接受，实际等价 READ COMMITTED）</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>READ COMMITTED</td>
+<td>支持，<strong>默认</strong></td>
+<td>支持</td>
+</tr>
+<tr>
+<td>REPEATABLE READ</td>
+<td>支持（快照隔离语义，读不到幻行）</td>
+<td>支持，<strong>默认</strong>，靠 <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html#innodb-next-key-locks" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">next-key lock</a> 防幻读</td>
+</tr>
+<tr>
+<td>SERIALIZABLE</td>
+<td>支持，基于 <a href="https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">SSI</a>，是真正的可串行化，冲突时牺牲并发换正确性</td>
+<td>支持，但实现是把所有读加共享锁，基本退化成悲观锁，没人这么用</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>隔离级别与幻读</strong>：隔离级别从低到高是”读未提交 → 读已提交 → 可重复读 → 串行化”，级别越高并发越差但数据越”干净”。幻读指同一事务里两次相同的范围查询，结果集行数变了——你先查”年龄 20 到 30 岁的用户”，另一个事务插入了一个 25 岁的新用户，你在自己事务里再执行同一条 SQL，凭空多出一行，这就是幻读，是”可重复读”级别要专门解决的问题。</p>
+</blockquote>
+<blockquote>
+<p><strong>next-key lock</strong>：MySQL 防幻读的办法：范围更新时不仅锁住查到的行，还锁住行与行之间的”间隙”，让别人插不进来。比如表里已有主键 10 和 20，你更新”id 在 10 到 20 之间”的记录时，这个区间连同间隙一起被锁，别人插一条 id&#x3D;15 会被卡住等锁。防住了幻读，也把锁的范围放大了——锁的可能是一条根本不存在的行。</p>
+</blockquote>
+<blockquote>
+<p><strong>SSI（可串行化快照隔离）</strong>：PostgreSQL 实现串行化的思路是”先按快照隔离放开跑，后台检测到可能造成不一致的读写冲突结构时，把其中一个事务回滚掉”。经典场景是扣库存：两个事务同时读到库存为 1，都判断”够扣”然后各自写入——快照隔离下两个都能提交，库存被扣成负数；SSI 能识别出这种冲突结构，回滚其中一个让它重试。相比传统”全部加锁串行化”，它保住了大部分并发度，是学术成果（2008 年论文）落进工业界数据库的代表案例。</p>
+</blockquote>
+<p>两个工程上真正重要的差异：</p>
+<ol>
+<li><strong>MySQL 默认隔离级别是 REPEATABLE READ，而且靠 next-key lock 实现</strong>。这意味着一个范围 UPDATE 会锁住一个区间甚至间隙，防止别的事务插入。好处是防幻读，坏处是锁范围比直觉大，高并发下死锁概率上升，排查死锁时经常发现锁的是”不存在的行”。PostgreSQL 默认 READ COMMITTED，锁只落在实际触及的行上，行为更容易预测。</li>
+<li><strong>PostgreSQL 的 SERIALIZABLE 是工业界最严谨的开源实现</strong>（SSI），金融级正确性要求下是真能用的；MySQL 的 SERIALIZABLE 实际没人用，正确性需求一般靠显式 <code>SELECT ... FOR UPDATE</code>（查询时直接加行锁）自己兜。</li>
+</ol>
+<h3 id="4-2-MVCC-实现差异"><a href="#4-2-MVCC-实现差异" class="headerlink" title="4.2 MVCC 实现差异"></a>4.2 MVCC 实现差异</h3><p>前面提过：PostgreSQL 的多版本存在堆表里，MySQL 的多版本走 undo log。对并发行为的实际影响：</p>
+<ul>
+<li><strong>读一致性</strong>：两者读都不阻塞写、写不阻塞读，这点打平。</li>
+<li><strong>长事务的代价</strong>：MySQL 里一个开了几小时的事务会让 purge 停滞、undo 表空间膨胀，DBA（数据库管理员）要盯着 <code>history list length</code>；PostgreSQL 里长事务会阻止 vacuum 回收，导致表膨胀。两边都怕长事务，但怕的部位不同。</li>
+<li><strong>回滚成本</strong>：MySQL 回滚一个大事务要回放 undo，可能比重做还慢；PostgreSQL 回滚基本是瞬间的（标记事务状态即可），这点 PostgreSQL 明显舒服。</li>
+</ul>
+<h3 id="4-3-DDL-与锁"><a href="#4-3-DDL-与锁" class="headerlink" title="4.3 DDL 与锁"></a>4.3 DDL 与锁</h3><blockquote>
+<p><strong>DDL 与 DML</strong>：DDL（数据定义语言）是改表结构的语句：CREATE、ALTER、DROP；DML（数据操作语言）是改数据的语句：INSERT、UPDATE、DELETE。</p>
+</blockquote>
+<p><strong>PostgreSQL 的 DDL 是事务性的</strong>：建表、改列、建索引可以包在事务里，失败整体回滚，甚至可以<code>BEGIN; ALTER; ROLLBACK;</code>验证改动。对迁移脚本极其友好——一个 Flyway 迁移脚本跑挂了，要么全成要么全败，不会留下半拉子结构。</p>
+<p><strong>MySQL 8.0 引入原子 DDL</strong> 之后情况改善了很多，DDL 要么成功要么回滚，但 DDL 本身不能和其他语句混在一个多语句事务里。另外 <code>ALTER TABLE</code> 大表加列，8.0.12 之后的 <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">INSTANT 算法</a>能秒级完成（只改元数据不动数据），这一点反而比 PostgreSQL 某些改列操作（重写整表）更痛快。</p>
+<h3 id="4-4-连接模型与并发上限"><a href="#4-4-连接模型与并发上限" class="headerlink" title="4.4 连接模型与并发上限"></a>4.4 连接模型与并发上限</h3><ul>
+<li><strong>PostgreSQL 一个连接一个进程</strong>，每个连接内存开销数 MB，几千连接就能把内存吃光，所以生产环境标配 <a href="https://www.pgbouncer.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PgBouncer</a> 这类连接池。这是 PostgreSQL 运维里最固定的”附加组件”。</li>
+<li><strong>MySQL 是线程模型</strong>，一个连接一个线程，开销小一些，原生能扛的连接数更多。但如前所述，线程池插件（连接数爆炸时防雪崩的关键）长期是企业版专属，2026 年 7 月的 26.7 才进社区版；用 8.4 LTS 的话，这个能力依然要靠 MariaDB&#x2F;Percona 或者应用侧连接池。</li>
+</ul>
+<blockquote>
+<p><strong>进程模型、线程模型与连接池</strong>：PostgreSQL 每来一个连接就启动一个独立的操作系统进程，隔离性好但每个都要吃内存；MySQL 用线程，轻量一些。连接池的作用是在数据库前面挡一层：应用侧成千上万个连接，复用到池子里的少数数据库连接上，数据库看到的连接数永远可控。Java 里的 HikariCP、Go 里的 database&#x2F;sql 都是这个思路，PgBouncer 则是独立部署的中间件版本。</p>
+</blockquote>
+<hr>
+<h2 id="五、SQL-兼容性与语法差异"><a href="#五、SQL-兼容性与语法差异" class="headerlink" title="五、SQL 兼容性与语法差异"></a>五、SQL 兼容性与语法差异</h2><p>如果项目有跨库需求或者准备迁移，这一节的坑最密。</p>
+<p><strong>标准符合度</strong>：PostgreSQL 是开源数据库里 SQL 标准符合度最高的，文档里专门有一章列<a href="https://www.postgresql.org/docs/18/features.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">与 SQL 标准的一致性和偏差</a>。MySQL 历史包袱重，8.0 之后改善明显，但仍有一些默认行为偏离标准。</p>
+<p>常见的实际差异：</p>
+<table>
+<thead>
+<tr>
+<th>点</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标识符大小写</td>
+<td>未加引号自动转小写；加了双引号严格区分</td>
+<td>表名是否区分大小写取决于 <code>lower_case_table_names</code> 和文件系统，跨平台迁移是经典坑</td>
+</tr>
+<tr>
+<td>字符串引号</td>
+<td>单引号是字符串，双引号是标识符</td>
+<td>默认单双引号都能当字符串（ANSI_QUOTES 模式才严格）</td>
+</tr>
+<tr>
+<td>GROUP BY 严格性</td>
+<td>严格（SELECT 的列必须聚合或在 GROUP BY 里）</td>
+<td>8.0 默认开启 <code>ONLY_FULL_GROUP_BY</code>，也是严格的；老库升级时一堆历史 SQL 会炸</td>
+</tr>
+<tr>
+<td>CHECK 约束</td>
+<td>完整支持</td>
+<td><a href="https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">8.0.16 之前会被静默忽略</a>——写了不报错也不生效，这是老 MySQL 最著名的坑之一</td>
+</tr>
+<tr>
+<td>序列</td>
+<td>原生 sequence，跨表共用、可回退</td>
+<td>只有 AUTO_INCREMENT，跟表绑定</td>
+</tr>
+<tr>
+<td>RETURNING</td>
+<td>INSERT&#x2F;UPDATE&#x2F;DELETE&#x2F;MERGE 都支持，18 还能同时取 OLD 和 NEW</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>jsonb 二进制存储，可建 GIN 索引，操作符丰富，适合当文档库用</td>
+<td>json 类型有基本校验和路径操作，索引要绕道虚拟列</td>
+</tr>
+<tr>
+<td>递归查询</td>
+<td><code>WITH RECURSIVE</code> 完整支持</td>
+<td>8.0 起支持</td>
+</tr>
+<tr>
+<td>物化视图</td>
+<td>有</td>
+<td>无</td>
+</tr>
+<tr>
+<td>布尔类型</td>
+<td>真 boolean</td>
+<td>TINYINT(1)</td>
+</tr>
+<tr>
+<td>LIMIT</td>
+<td><code>LIMIT n OFFSET m</code></td>
+<td>额外支持 <code>LIMIT m, n</code> 这种方言写法</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>序列、RETURNING 与物化视图</strong>：序列（sequence）是独立于表的自增号生成器，可以多张表共用一个号段，还能取下一个值再决定用不用；RETURNING 让写操作直接返回受影响行的字段，省掉一次回查；物化视图是把查询结果预先算好、定期刷新的”缓存表”，适合报表类”查得慢但允许数据有点延迟”的场景。MySQL 这三样都没有，只能靠应用层绕。</p>
+</blockquote>
+<blockquote>
+<p><strong>jsonb</strong>：PostgreSQL 的 JSON 二进制存储格式：写入时解析一次，之后查询、建索引都不用再解析文本，配合 GIN 索引可以高效地查”JSON 里某个键等于某值的行”。MySQL 的 json 类型有基本校验和路径取值，但要按 JSON 内部字段建索引得先建虚拟列，链路长一截。</p>
+</blockquote>
+<p><strong>迁移的实际感受</strong>：从 MySQL 迁到 PostgreSQL，主要工作量在 SQL 方言改写（引号、分页、函数差异）和自增主键处理；从 PostgreSQL 迁到 MySQL，要先砍掉 jsonb、数组、序列、部分索引这些 MySQL 没有的东西，往往是功能降级。这也是前面说”拿不准选 PG”的原因之一——方向不对称。</p>
+<hr>
+<h2 id="六、扩展能力"><a href="#六、扩展能力" class="headerlink" title="六、扩展能力"></a>六、扩展能力</h2><p><strong>PostgreSQL 的扩展机制是它的核心护城河。</strong> 扩展可以直接挂钩进索引、类型、函数、规划器，官方扩展目录在 <a href="https://pgxn.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PGXN</a>。生产里真正常用的：</p>
+<ul>
+<li><a href="https://postgis.net/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostGIS</a>：地理信息系统事实上的标准，选址、围栏、路径计算这类需求直接免掉一个专用 GIS（地理信息系统）组件；</li>
+<li><a href="https://www.timescale.com/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">TimescaleDB</a>：时序数据（监控指标、传感器读数这类按时间持续写入的数据），自动分区、连续聚合；</li>
+<li><a href="https://www.postgresql.org/docs/18/pgtrgm.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_trgm</a>：三元组索引，模糊搜索；</li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pgvector</a>：向量检索，AI 应用标配；</li>
+<li><a href="https://www.postgresql.org/docs/18/postgres-fdw.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">postgres_fdw</a> 等 FDW：跨库、跨实例甚至跨数据源查询；</li>
+<li>Citus：分库分表做分布式。</li>
+</ul>
+<blockquote>
+<p><strong>向量检索与 RAG</strong>：向量检索是把文本、图片等内容转成高维向量（一串浮点数），按”距离远近”找相似内容——语义搜索、AI 应用的 RAG（检索增强生成，先检索资料再让大模型回答）都建立在这上面。pgvector 让 PostgreSQL 一个库就能干向量数据库的活。</p>
+</blockquote>
+<blockquote>
+<p><strong>FDW（外部数据包装器）</strong>：让 PostgreSQL 像查本地表一样查询外部数据源：另一个 PostgreSQL、MySQL、甚至 CSV 文件和 API。做数据汇总、跨库对账时不用先导数据。</p>
+</blockquote>
+<p><strong>MySQL 的插件机制主要面向存储引擎和内部功能</strong>，没有面向用户的等价扩展生态。GIS 支持有但深度远不如 PostGIS；全文检索 InnoDB 自带，但中文分词要靠 ngram 或外挂 Elasticsearch；向量检索在 9.x 才开始补，成熟度落后于 pgvector。MySQL 的强项从来不是”一个库干所有事”，而是把关系型读写这一件事做简单，复杂需求通过外挂中间件解决（ShardingSphere 分库分表、Canal 数据同步、Elasticsearch 搜索）。</p>
+<hr>
+<h2 id="七、安装：三平台对比"><a href="#七、安装：三平台对比" class="headerlink" title="七、安装：三平台对比"></a>七、安装：三平台对比</h2><p>这部分按 2026 年底的最新版本说。</p>
+<h3 id="7-1-Windows"><a href="#7-1-Windows" class="headerlink" title="7.1 Windows"></a>7.1 Windows</h3><p><strong>MySQL</strong>：官方提供 <a href="https://dev.mysql.com/downloads/installer/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Installer</a>，分 web 版（约 2 MB，安装时按需下载组件）和完整版（约 450 MB）。向导式安装，从配置类型（开发机&#x2F;服务器&#x2F;专用机）、端口、认证方式到注册 Windows 服务、配防火墙规则全部带默认值走完，装完服务自动启动，对新手极其友好。也可以单独下 <a href="https://dev.mysql.com/downloads/mysql/8.4.html?os=3" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MSI（8.4.13 约 130 MB）</a>或免安装 ZIP（约 268 MB，需要自己跑 <code>mysqld --initialize</code> 初始化）。</p>
+<p><strong>PostgreSQL</strong>：Windows 版由 <a href="https://www.postgresql.org/download/windows/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">EDB 提供安装包</a>，包含服务器、pgAdmin 和 StackBuilder 扩展管理器。同样是向导式，步骤清晰，会创建 postgres 系统账户、初始化数据目录、注册服务。体积稍大：免安装 binaries zip 约 335 MB（以 18.1 为例），安装包在 400 MB 量级。和 MySQL 体验差别不大，只是 pgAdmin 这个捆绑的图形工具又重又慢，多数人装完会另找客户端。</p>
+<h3 id="7-2-Linux"><a href="#7-2-Linux" class="headerlink" title="7.2 Linux"></a>7.2 Linux</h3><p>两边体验几乎一致，都是加官方仓库然后一条命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># PostgreSQL（官方 PGDG 仓库，https://www.postgresql.org/download/linux/）</span></span><br><span class="line"><span class="built_in">sudo</span> apt install postgresql-18          <span class="comment"># Debian/Ubuntu</span></span><br><span class="line"><span class="built_in">sudo</span> dnf install postgresql18-server     <span class="comment"># RHEL/Fedora</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># MySQL（官方 apt/yum 仓库，https://dev.mysql.com/downloads/）</span></span><br><span class="line"><span class="built_in">sudo</span> apt install mysql-server            <span class="comment"># 或 dnf install mysql-server</span></span><br></pre></td></tr></table></figure>
+
+<p>装完的差异：<strong>PostgreSQL 默认只监听 localhost，且通过 <a href="https://www.postgresql.org/docs/18/auth-pg-hba-conf.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_hba.conf</a> 控制认证</strong>，想远程访问要改两个文件（<code>postgresql.conf</code> 的 <code>listen_addresses</code> + <code>pg_hba.conf</code> 加一条 host 规则）再 reload。这个机制第一次接触会觉得麻烦，用熟之后会发现它把”谁能从哪用什么方式连”管得比 MySQL 的”账号@主机”模式清晰。<strong>MySQL 装完 root 远程访问也要手动授权</strong>，两边在这一步上扯平，只是 PostgreSQL 的配置更”显式”。</p>
+<blockquote>
+<p><strong>pg_hba.conf</strong>：PostgreSQL 的访问控制文件，每一行规则回答一个问题：”哪个用户、从哪个 IP、连哪个库、用什么方式认证（密码&#x2F;证书&#x2F;免密）”。防火墙管”到不到得了机器”，pg_hba 管”到了之后让不让你进”。</p>
+</blockquote>
+<h3 id="7-3-macOS"><a href="#7-3-macOS" class="headerlink" title="7.3 macOS"></a>7.3 macOS</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">brew install postgresql@18</span><br><span class="line">brew services start postgresql@18</span><br><span class="line"></span><br><span class="line">brew install mysql</span><br><span class="line">brew services start mysql</span><br></pre></td></tr></table></figure>
+
+<p>打平。macOS 上 PostgreSQL 也可以用 <a href="https://postgresapp.com/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Postgres.app</a>，一个菜单栏应用搞定，开发体验很好。</p>
+<h3 id="7-4-初始化配置"><a href="#7-4-初始化配置" class="headerlink" title="7.4 初始化配置"></a>7.4 初始化配置</h3><ul>
+<li><strong>MySQL</strong>：初始化时生成临时 root 密码（<code>mysqld --initialize</code>），首次登录强制改密。默认配置相对可用，小项目不调参数也能跑。</li>
+<li><strong>PostgreSQL</strong>：<code>initdb</code> 建数据目录，创建 postgres 超级用户。<strong>默认配置非常保守</strong>（<code>shared_buffers</code> 只有 128 MB），拿到生产机上第一步就是调内存参数，好在有 <a href="https://pgtune.leopard.in.ua/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PGTune</a> 这类工具按机器规格生成配置。18 起 <code>initdb</code> 默认开启数据页校验和，是个省心的安全改进。</li>
+</ul>
+<blockquote>
+<p><strong>shared_buffers 与 work_mem</strong>：shared_buffers 是 PostgreSQL 自己的数据缓存池（一般建议给到内存的 1&#x2F;4 左右），work_mem 是单次排序&#x2F;哈希操作允许用的内存。默认值都很小，生产机不调约等于白瞎了硬件——这也是很多人说”PostgreSQL 慢”的第一大误会来源。</p>
+</blockquote>
+<blockquote>
+<p><strong>页校验和</strong>：给每个磁盘页算一个校验值，读到坏页能立刻发现（磁盘”静默损坏”——读出来的数据悄悄错了——是真实存在的故障），代价是一点 CPU 开销。</p>
+</blockquote>
+<h3 id="7-5-安装包与压缩包体积"><a href="#7-5-安装包与压缩包体积" class="headerlink" title="7.5 安装包与压缩包体积"></a>7.5 安装包与压缩包体积</h3><p>按 2026 年底的实际下载数据：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>PostgreSQL 18</th>
+<th>MySQL 8.4 LTS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源码压缩包</td>
+<td><a href="https://www.postgresql.org/ftp/source/v18.0/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">tar.bz2 约 21.4 MB &#x2F; tar.gz 约 27.9 MB</a></td>
+<td>源码包带 Boost 等依赖，数百 MB 量级</td>
+</tr>
+<tr>
+<td>Windows 安装器</td>
+<td>EDB 安装包约 400 MB（含 pgAdmin、StackBuilder）</td>
+<td>MSI 约 130 MB；完整 Installer 约 450 MB（含 Workbench 等全家桶）；web 版约 2 MB</td>
+</tr>
+<tr>
+<td>Windows 免安装 zip</td>
+<td>约 335 MB（<a href="https://github.com/EnterpriseDB/edb-installers/issues/824" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">18.1 binaries</a>）</td>
+<td><a href="https://dev.mysql.com/downloads/mysql/8.4.html?os=3" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">约 268 MB</a>（debug+test 包约 759 MB）</td>
+</tr>
+<tr>
+<td>Linux 包</td>
+<td>server 包几十 MB</td>
+<td>server 包几十 MB</td>
+</tr>
+</tbody></table>
+<p>解读一下：单看服务器本身，两边差距不大（PostgreSQL 的 zip 体积大是因为把 pgAdmin、文档、各语言接口都打了进去）。<strong>源码包的差距是数量级的</strong>——PostgreSQL 二十几 MB 对 MySQL 几百 MB，想自己编译研究源码的话，PostgreSQL 的门槛低得多。日常用包管理器安装的话，这个差异无感。</p>
+<h2 id="结论：两个数据库在三个平台上的安装都不算难，Linux-包管理器体验打平；Windows-上-MySQL-的向导更保姆，PostgreSQL-稍正式；macOS-都是一行-brew。"><a href="#结论：两个数据库在三个平台上的安装都不算难，Linux-包管理器体验打平；Windows-上-MySQL-的向导更保姆，PostgreSQL-稍正式；macOS-都是一行-brew。" class="headerlink" title="结论：两个数据库在三个平台上的安装都不算难，Linux 包管理器体验打平；Windows 上 MySQL 的向导更保姆，PostgreSQL 稍正式；macOS 都是一行 brew。"></a>结论：<strong>两个数据库在三个平台上的安装都不算难，Linux 包管理器体验打平；Windows 上 MySQL 的向导更保姆，PostgreSQL 稍正式；macOS 都是一行 brew。</strong></h2><h2 id="八、常用命令和管理操作顺手程度"><a href="#八、常用命令和管理操作顺手程度" class="headerlink" title="八、常用命令和管理操作顺手程度"></a>八、常用命令和管理操作顺手程度</h2><p>两个客户端的风格差异很大，用熟哪个都会觉得另一个别扭，客观对比一下：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>PostgreSQL (psql)</th>
+<th>MySQL (mysql &#x2F; MySQL Shell)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连库</td>
+<td><code>psql -h host -U user -d db</code></td>
+<td><code>mysql -h host -u user -p db</code></td>
+</tr>
+<tr>
+<td>列库&#x2F;列表现</td>
+<td><code>\l</code> &#x2F; <code>\dt</code></td>
+<td><code>SHOW DATABASES;</code> &#x2F; <code>SHOW TABLES;</code></td>
+</tr>
+<tr>
+<td>看表结构</td>
+<td><code>\d table</code>（索引、约束、触发器一次看全）</td>
+<td><code>DESCRIBE table;</code>（只看列，索引要 <code>SHOW INDEX</code>）</td>
+</tr>
+<tr>
+<td>看执行计划</td>
+<td><code>EXPLAIN (ANALYZE, BUFFERS)</code>，信息量大，18 起 ANALYZE 自动带 buffers</td>
+<td><code>EXPLAIN ANALYZE</code>，8.0.18+ 格式也不错</td>
+</tr>
+<tr>
+<td>看正在跑的查询</td>
+<td><code>SELECT * FROM pg_stat_activity;</code></td>
+<td><code>SHOW PROCESSLIST;</code></td>
+</tr>
+<tr>
+<td>看用户&#x2F;权限</td>
+<td><code>\du</code> &#x2F; <code>\dp</code></td>
+<td><code>SELECT user,host FROM mysql.user;</code> &#x2F; <code>SHOW GRANTS</code></td>
+</tr>
+<tr>
+<td>导入导出</td>
+<td><code>\copy</code>、<code>pg_dump</code> &#x2F; <code>pg_restore</code></td>
+<td><code>SOURCE file.sql</code>、<code>mysqldump</code> &#x2F; MySQL Shell <code>util.dumpInstance</code></td>
+</tr>
+<tr>
+<td>纵向显示结果</td>
+<td><code>\x</code> 切换</td>
+<td>语句结尾用 <code>\G</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>执行计划（EXPLAIN）</strong>：数据库告诉你”这条 SQL 打算怎么跑”：走不走索引、表怎么连接、预计扫多少行。排查慢查询的第一步永远是看执行计划，不是猜。<code>ANALYZE</code> 参数会让 SQL 真跑一遍并返回实际耗时（注意：对写操作慎用，会真改数据，可以包在事务里再回滚）。</p>
+</blockquote>
+<p>主观感受（可以不同意）：<strong>psql 的 <code>\d</code> 系列反斜杠命令信息密度高</strong>，一张表的列、类型、默认值、索引、约束、外键引用一页全出，不用连敲三条命令；mysql 客户端的 <code>SHOW</code> 系列更接近口语，新手门槛低。<a href="https://dev.mysql.com/doc/mysql-shell/8.4/en/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Shell</a> 是 Oracle 这几年推的现代客户端，支持 JS&#x2F;Python 模式和并行导入导出，比老的 mysql 客户端强不少，但普及度还没跟上。</p>
+<p><strong>配置管理</strong>：MySQL 一个 <code>my.cnf</code> 走天下，参数多但常用就那十几个；PostgreSQL 的配置文件拆成 <code>postgresql.conf</code>（运行参数）+ <code>pg_hba.conf</code>（访问控制）+ <code>pg_ident.conf</code>（用户映射），参数体系更庞大（好消息是文档质量极高，<a href="https://www.postgresql.org/docs/18/runtime-config.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">每个参数都有完整说明</a>）。</p>
+<hr>
+<h2 id="九、备份恢复与高可用"><a href="#九、备份恢复与高可用" class="headerlink" title="九、备份恢复与高可用"></a>九、备份恢复与高可用</h2><h3 id="9-1-备份"><a href="#9-1-备份" class="headerlink" title="9.1 备份"></a>9.1 备份</h3><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>逻辑备份</td>
+<td><a href="https://www.postgresql.org/docs/18/app-pgdump.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_dump</a> &#x2F; pg_dumpall，一致性好，大库慢</td>
+<td>mysqldump（8.4 起官方方向转向 MySQL Shell）；<a href="https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-shell-utilities-dump-instance-schema.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Shell dump &amp; load</a> 支持并行，快很多</td>
+</tr>
+<tr>
+<td>物理备份</td>
+<td>pg_basebackup + WAL 归档；第三方 <a href="https://pgbackrest.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pgBackRest</a>、Barman、WAL-G 很成熟</td>
+<td>社区没有官方物理热备，主流用 <a href="https://www.percona.com/software/mysql-database/percona-xtrabackup" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Percona XtraBackup</a>；MySQL Enterprise Backup 收费</td>
+</tr>
+<tr>
+<td>PITR 时间点恢复</td>
+<td>WAL 归档 + recovery target，原生支持</td>
+<td>binlog 回放，同样成熟</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>逻辑备份 vs 物理备份</strong>：逻辑备份导出的是 SQL 语句或数据文本，可以跨版本恢复、能挑表恢复，但大库又慢又占空间；物理备份直接拷贝数据文件，快且能整实例恢复，但通常只能在相同大版本之间用。</p>
+</blockquote>
+<blockquote>
+<p><strong>WAL、binlog 与 PITR</strong>：WAL（Write-Ahead Logging，预写日志）之于 PostgreSQL、binlog（二进制日志）之于 MySQL，都是”先把变更记日志、再刷数据页”的机制，崩溃恢复和主从复制都靠它们。PITR（Point-in-Time Recovery，时间点恢复）&#x3D; 一份物理备份 + 把日志回放到任意指定时刻——误删表能救回到删除前一秒，这是生产环境的最后一道保险。</p>
+</blockquote>
+<p>这一节两边的核心差别：<strong>PostgreSQL 的物理备份和 PITR 工具链完全开源免费且成熟；MySQL 的官方物理热备在企业版里，社区要靠 Percona 兜底。</strong> Percona XtraBackup 很好用，但这是”生态补位”而不是官方能力。</p>
+<h3 id="9-2-高可用"><a href="#9-2-高可用" class="headerlink" title="9.2 高可用"></a>9.2 高可用</h3><blockquote>
+<p><strong>高可用（HA）与主从复制</strong>：高可用指”主库挂了，服务不中断”：平时把数据实时复制到一台或多台从库，主库宕机时把其中一台从库提升为新主。复制方式分物理复制（按数据块&#x2F;日志字节级同步，快而精确）和逻辑复制（按 SQL 或行变更同步，灵活，可跨版本、可只复制部分表）。</p>
+</blockquote>
+<ul>
+<li><strong>PostgreSQL</strong>：原生流复制（物理复制，字节级同步）+ 逻辑复制（表级，可跨版本）。但内置的只有复制本身，<strong>自动故障转移要靠第三方</strong>：主流方案是 <a href="https://patroni.readthedocs.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Patroni</a> + etcd，云厂商托管版则帮你做好了。复制的搭建步骤比 MySQL 繁琐一档。</li>
+<li><strong>MySQL</strong>：binlog 复制用了很多年，GTID、半同步、延迟复制都齐全。<a href="https://dev.mysql.com/doc/refman/8.4/en/group-replication.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Group Replication（MGR）</a>基于 Paxos，配合 InnoDB Cluster &#x2F; MySQL Router 能搭出官方的一站式高可用，开箱程度比 PostgreSQL 社区方案高。缺点是 MGR 对网络质量和配置比较敏感，排障不轻松。</li>
+</ul>
+<blockquote>
+<p><strong>GTID、半同步与 Paxos</strong>：GTID（全局事务 ID）给每个事务一个全局唯一编号，主从切换时不用手工对位 binlog 文件和偏移量；半同步复制要求至少一个从库确认收到日志，主库才向客户端返回成功，牺牲一点延迟换不丢数据；Paxos 是分布式一致性算法，MGR 用它让一组节点投票决定事务是否生效，多数派存活就不丢数据。Patroni 是 PostgreSQL 生态里的对应角色：管复制、管切换，配合 etcd（分布式键值存储，用来存”现在谁是主库”这个共识）。</p>
+</blockquote>
+<p>托管服务场景（RDS、Aurora、各家云）下这些差异基本被抹平，选型的权重应该放回前面几节。</p>
+<hr>
+<h2 id="十、运维成本与日常盯什么"><a href="#十、运维成本与日常盯什么" class="headerlink" title="十、运维成本与日常盯什么"></a>十、运维成本与日常盯什么</h2><p><strong>MySQL 的运维心智负担更低</strong>，这是它在国内中小团队流行的真实原因。参数调优集中在 InnoDB（<code>innodb_buffer_pool_size</code>——InnoDB 的数据缓存池，吃一半到七成内存基本不会错），慢查询开 <code>slow_query_log</code> 就能干活，出了问题中文资料一搜一大把。</p>
+<p><strong>PostgreSQL 的运维要盯的东西多一两样</strong>：</p>
+<ul>
+<li>autovacuum 是否跟得上写入（<code>pg_stat_user_tables</code> 里的 dead tuple 数）；</li>
+<li>连接数（前面说过，标配 PgBouncer）；</li>
+<li>主版本升级：大版本每年一个，支持五年，升级用 <a href="https://www.postgresql.org/docs/18/pgupgrade.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_upgrade</a>。18 有个重要改进是 <a href="https://www.postgresql.org/docs/18/release-18.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_upgrade 能保留优化器统计信息</a>了——以前升级完统计信息清零，忙的系统会在 ANALYZE（重新收集统计）跑完前经历一段查询性能劣化，这个痛点没了。</li>
+</ul>
+<blockquote>
+<p><strong>dead tuple（死元组）与统计信息</strong>：dead tuple 是 PostgreSQL 里被更新&#x2F;删除后留下的旧行版本，vacuum 回收之前一直占空间，监控它就是在监控”表胀气的速度”。统计信息是优化器选执行计划的依据（每列的值分布、行数估算等），它不准，再好的优化器也会选错路。</p>
+</blockquote>
+<p>监控方面，PostgreSQL 靠 <a href="https://www.postgresql.org/docs/18/pgstatstatements.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pg_stat_statements</a>（事实标配扩展）+ <code>pg_stat_io</code>；MySQL 靠 <a href="https://dev.mysql.com/doc/refman/8.4/en/performance-schema.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">performance_schema</a> + slow log + sys schema。两边都够用，MySQL 的 performance_schema 功能全但开销要控制。</p>
+<blockquote>
+<p><strong>pg_stat_statements 与 performance_schema</strong>：两者都是”SQL 级慢查询账本”：哪条 SQL 跑了多少次、平均多久、扫了多少行。前者是 PostgreSQL 扩展（需要在配置里手动开启），后者是 MySQL 内置的性能采集框架（开全了有明显开销，生产上一般只开关键项）。</p>
+</blockquote>
+<hr>
+<h2 id="十一、客户端工具"><a href="#十一、客户端工具" class="headerlink" title="十一、客户端工具"></a>十一、客户端工具</h2><ul>
+<li><strong>通用 GUI</strong>：<a href="https://dbeaver.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">DBeaver</a>（免费，两边都支持）、DataGrip（JetBrains 出品，付费，体验最好）、Navicat（付费，国内普及率高）、TablePlus。</li>
+<li><strong>MySQL 专属</strong>：<a href="https://www.mysql.com/products/workbench/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Workbench</a>，官方出品，建模和 ER 图（实体关系图）功能完整，免费。</li>
+<li><strong>PostgreSQL 专属</strong>：<a href="https://www.pgadmin.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pgAdmin</a>，官方捆绑，功能全但 Web 套壳又重又慢，很多人装完不用。</li>
+<li><strong>命令行</strong>：psql 和 mysql&#x2F;MySQL Shell，前面第八节说过。第三方增强有 pgcli &#x2F; mycli（自动补全、语法高亮），值得一试。</li>
+</ul>
+<hr>
+<h2 id="十二、常见坑速查"><a href="#十二、常见坑速查" class="headerlink" title="十二、常见坑速查"></a>十二、常见坑速查</h2><p><strong>MySQL 侧：</strong></p>
+<ol>
+<li><code>utf8</code> 不是真 UTF-8（最多 3 字节，存不下 emoji），建库一律 <code>utf8mb4</code>（这才是完整的 4 字节 UTF-8）。</li>
+<li>老版本 CHECK 约束、FOREIGN KEY 的静默不生效问题——8.0.16 前写的约束可能只是”看上去有”。</li>
+<li>RR 隔离级别下 next-key lock 锁住范围，批量更新没走索引直接锁全表，高并发下死锁。</li>
+<li>主键用随机 UUID，表越大插入越慢，二级索引体积爆炸。</li>
+<li><code>lower_case_table_names</code> 跨平台迁移（Linux 区分大小写、Windows 不区分）导致表”找不到”。</li>
+<li>隐式类型转换（字符串列拿数字查）导致索引失效，这类慢查询很隐蔽。</li>
+</ol>
+<p><strong>PostgreSQL 侧：</strong></p>
+<ol>
+<li>默认配置太保守，<code>shared_buffers</code>、<code>work_mem</code> 不调，性能只能发挥零头。</li>
+<li>忘记连 PgBouncer，连接数上去后内存耗尽。</li>
+<li>autovacuum 跟不上导致表膨胀，极端情况事务 ID 回卷把库打停——监控 dead tuples 和表年龄是日常功课。</li>
+<li>标识符自动转小写：ORM（对象关系映射框架，如 MyBatis、JPA、SQLAlchemy）生成的带引号表名和手写 SQL 大小写不一致会找不到表。</li>
+<li><code>ALTER TABLE</code> 加带默认值的列在老版本会重写整表（11 之后已优化为快速默认值），大表 DDL 前先查会不会锁表重写。</li>
+<li>大事务回滚快，但 DDL 长事务一样会卡住其他会话的锁，迁移脚本别和高峰期撞车。</li>
+</ol>
+<hr>
+<h2 id="十三、怎么选：按场景对号入座"><a href="#十三、怎么选：按场景对号入座" class="headerlink" title="十三、怎么选：按场景对号入座"></a>十三、怎么选：按场景对号入座</h2><p><strong>选 PostgreSQL 的场景：</strong></p>
+<ul>
+<li>查询复杂：多表关联、报表分析、窗口函数、CTE 写得多的系统；</li>
+<li>需要 GIS（PostGIS）、时序（TimescaleDB）、向量检索（pgvector）、模糊搜索（pg_trgm）其中任何一个；</li>
+<li>数据一致性要求高，需要真正可用的 SERIALIZABLE 或事务性 DDL；</li>
+<li>做产品要分发、嵌入数据库，不想碰 GPL 和 Oracle 的许可问题；</li>
+<li>团队有能力维护 vacuum、连接池这些”PG 特色运维项”。</li>
+</ul>
+<p><strong>选 MySQL 的场景：</strong></p>
+<ul>
+<li>典型 CRUD 型 Web 业务，读多写少，查询模式简单固定；</li>
+<li>用的框架或产品强绑定 MySQL（大量国内开源项目、WordPress、各种电商系统）；</li>
+<li>团队 DBA 资源有限，优先”少出事、出事好查”，中文资料和人才储备 MySQL 占优；</li>
+<li>已经在 MySQL 生态里有复制、备份、监控的现成基建。</li>
+</ul>
+<p><strong>两边都不合适时</strong>：纯分析型海量数据请直接看 ClickHouse &#x2F; DuckDB；纯 KV（键值）高并发缓存看 Redis。选型是选工具，不是选信仰。</p>
+<hr>
+<p>总结一下：</p>
+<ul>
+<li><strong>查询复杂、数据模型多变、需要 GIS&#x2F;全文检索&#x2F;向量这类扩展能力的项目，选 PostgreSQL。</strong> 它的优化器、索引类型和 SQL 表达能力明显更强，许可证也没有商业隐患。</li>
+<li><strong>读多写少的典型 Web 业务、团队熟悉 MySQL 生态、或者依赖某个只支持 MySQL 的成熟产品（比如大量国内开源系统、WordPress 之类），选 MySQL。</strong> 它的学习曲线和运维心智负担更低，招人更容易，周边工具链在国内更成熟。</li>
+<li><strong>拿不准的时候选 PostgreSQL。</strong> 理由是它把”以后可能要做的功能”提前兜底了，而从 MySQL 迁移到 PostgreSQL 的代价比反过来大。</li>
+</ul>
+<blockquote>
+<p><strong>GIS 与向量检索</strong>：GIS（Geographic Information System，地理信息系统）处理地图坐标、距离、区域计算，比如”查附近 3 公里的门店”；向量检索是 AI 语义搜索的基础，后面第六章会展开讲。</p>
+</blockquote>
+<hr>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a href="https://www.postgresql.org/docs/18/release-18.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 18 Release Notes（官方）</a></li>
+<li><a href="https://www.postgresql.org/about/news/postgresql-18-released-3142/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 18 发布公告（官方）</a></li>
+<li><a href="https://www.postgresql.org/about/licence/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 许可证（官方）</a></li>
+<li><a href="https://www.postgresql.org/docs/18/features.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL SQL 标准符合度（官方文档）</a></li>
+<li><a href="https://www.postgresql.org/docs/18/transaction-iso.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 事务隔离（官方文档）</a></li>
+<li><a href="https://www.postgresql.org/docs/18/auth-pg-hba-conf.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL pg_hba.conf 认证配置（官方文档）</a></li>
+<li><a href="https://www.postgresql.org/ftp/source/v18.0/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL 18 源码下载与体积（官方 FTP）</a></li>
+<li><a href="https://www.postgresql.org/download/windows/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostgreSQL Windows 下载（官方）</a></li>
+<li><a href="https://blogs.oracle.com/mysql/?p=5419" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL 2026 年 10 月版本发布公告（Oracle 官方博客）</a></li>
+<li><a href="https://blogs.oracle.com/mysql/mysql-july-2026-ga-releases-now-available" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL 2026 年 7 月版本与日历版本号说明（Oracle 官方博客）</a></li>
+<li><a href="https://dev.mysql.com/downloads/mysql/8.4.html?os=3" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL 8.4 下载页（含各平台安装包体积）</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL InnoDB 锁机制（官方文档）</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL CHECK 约束（官方文档）</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Online DDL（官方文档）</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/group-replication.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">MySQL Group Replication（官方文档）</a></li>
+<li><a href="https://planet.mysql.com/entry/?id=6054669&return=/?page=1&page_size=10&tag_search=10212" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Meet MySQL 26.7：版本号变革与线程池下放社区版（Percona）</a></li>
+<li><a href="https://www.percona.com/software/mysql-database/percona-xtrabackup" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Percona XtraBackup</a></li>
+<li><a href="https://pgbackrest.org/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pgBackRest</a></li>
+<li><a href="https://patroni.readthedocs.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Patroni</a></li>
+<li><a href="https://postgis.net/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">PostGIS</a></li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">pgvector</a></li>
+</ul>
+
+            </article>
+
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/202502111/">MySQL权限备份与性能诊断</a></li>
+                    
+                    <li><a href="/posts/202502011/">MySQL函数与视图</a></li>
+                    
+                    <li><a href="/posts/202501261/">MySQL查询进阶</a></li>
+                    
+                    <li><a href="/posts/202501171/">MySQL安装与初始化</a></li>
+                    
+                </ul>
+            </div>
+            
+
+            <!--
+                文章页上一篇 / 下一篇
+                Hexo 按日期倒序排文章，所以：
+                  page.prev —— 更新的那篇（左边，←）
+                  page.next —— 更早的那篇（右边，→）
+            -->
+            <ul class="pager">
+                
+                
+                <li class="next">
+                    <a href="/posts/202612241/" >Older Post &rarr;</a>
+                </li>
+                
+            </ul>
+
+
+
+        </div>
+        <!-- Sidebar container-->
+        <aside class="
+    col-lg-3 col-lg-offset-0
+    col-md-3 col-md-offset-0
+    col-sm-12
+    col-xs-12
+    sidebar-container
+" aria-label="文章目录">
+            <!-- toc -->
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
+                <h4><i class="fa fa-bookmark"></i> 目录</h4>
+                <ul class="nav bs-docs-sidenav">
+
+                </ul>
+
+            </div>
+
+        </aside>
+    </div>
+</div>
+</main>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-mark" aria-hidden="true"></div>
+
+        <p class="copyright text-muted">
+            Copyright &copy; 小兴365 2026
+        </p>
+
+        <p class="footer-links">
+            <span class="footer-hexo"><i class="fa fa-bolt" aria-hidden="true"></i><a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Hexo</a></span>
+            <span class="footer-amp">&amp;</span>
+            <a href="https://xiaoxing365.com">小兴365</a>
+            
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-rss" href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss" aria-hidden="true"></i> RSS</a>
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-sitemap" href="/sitemap.xml" title="站点地图" aria-label="站点地图"><i class="fa fa-sitemap" aria-hidden="true"></i> 站点地图</a>
+            
+        </p>
+
+        
+
+<div class="beian">
+
+    <p class="beian-row"><a class="beian-pill" href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>萌ICP备20261365号</a><a class="beian-pill" href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+
+<script src="/js/quotes.js"></script>
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+</body>
+</html>
