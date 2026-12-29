@@ -529,7 +529,7 @@ html[data-theme="dark"] body:has(#links-page) .navbar-custom .theme-btn[aria-pre
 - 链接：https://xiaoxing365.com/posts/202612291/
 - 发布：2026-12-29
 - 更新：2026-12-29
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：MySQL、PostgreSQL、数据库
 - 摘要：PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。
 
@@ -541,7 +541,7 @@ tags:
   - MySQL
   - 数据库
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 description: PostgreSQL 和 MySQL 怎么选？从性能、索引、事务隔离、SQL 兼容性、扩展能力、安装、备份高可用和运维成本逐项对比，附常见坑与场景选型建议，面向学生和个人开发者，术语都有解释。
 keywords: PostgreSQL, MySQL, PostgreSQL和MySQL区别, 数据库选型, PostgreSQL vs MySQL, 数据库对比, MVCC, 索引, 事务隔离, 数据库安装
 ---
@@ -1023,7 +1023,7 @@ keywords:
 - 链接：https://xiaoxing365.com/posts/202612211/
 - 发布：2026-12-21
 - 更新：2026-12-29
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Visual Studio、VS Code、编程
 - 摘要：通俗讲解新手如何使用C语言编写一个简单的Window win32api程序
 
@@ -1035,7 +1035,7 @@ tags:
   - VS Code
   - Visual Studio
 categories: 
-  - 开发笔记与站点
+  - 开发笔记
 keywords:
   - Win32 API
   - C/C++
@@ -1373,7 +1373,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 - 链接：https://xiaoxing365.com/posts/202612051/
 - 发布：2026-12-05
 - 更新：2026-12-05
-- 分类：开发笔记与站点
+- 分类：站点
 - 标签：运维
 - 摘要：Umami 官方免费版仅支持绑定一个站点。本文记录如何利用 Netlify 托管服务与 Supabase 免费 PostgreSQL 数据库零成本自建 Umami，重点解决 pnpm 版本报错与 Supabase 连接池端口（6543/5432）配置混淆问题。
 
@@ -1384,7 +1384,7 @@ updated: 2026-12-05 16:56:38
 tags:
   - 运维
 categories:
-  - 开发笔记与站点
+  - 站点
 keywords:
   - Supabase
   - Netlify
@@ -1496,7 +1496,7 @@ Umami 官方免费版只能添加一个站点，而我同时运营着主站和[�
 - 链接：https://xiaoxing365.com/posts/202612011/
 - 发布：2026-12-01
 - 更新：2026-12-01
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：系统、Windows、Visual Studio、VS Code
 - 摘要：为什么新版 Visual Studio 老要加 _CRT_SECURE_NO_WARNINGS，而旧版和 MinGW 好像没这回事？这篇文章从 C 语言老函数“不知道目标缓冲区多大”的历史缺陷讲起，说明微软从 VS2005 开始给 strcpy、scanf 等函数加弃用警告 C4996，并用这个宏当“消音开关”；后续 VS 越来越严格，所以大家越来越常加它。同时解释 MinGW/GCC 为什么不依赖微软 CRT、VSCode 只是编辑器，是否需要该宏取决于背后用的是谁。
 
@@ -1505,7 +1505,7 @@ title: VS为何总要加 _CRT_SECURE_NO_WARNINGS？
 date: 2026-12-01 21:50:50
 updated: 2026-12-01 21:50:50
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 tags:
   - Windows
   - Visual Studio
@@ -1598,6 +1598,7 @@ int main() {
 - 链接：https://xiaoxing365.com/posts/202608311/
 - 发布：2026-08-31
 - 更新：2026-08-31
+- 分类：生活琐事
 - 标签：硬件
 - 摘要：SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。
 
@@ -1605,6 +1606,8 @@ int main() {
 title: SSD固态与机械硬盘正版验证SN
 date: 2026-08-31 02:23:53
 updated: 2026-08-31 02:23:53
+categories:
+  - 生活琐事
 tags:
   - 硬件
 description: SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。
@@ -1662,7 +1665,7 @@ description: SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿
 - 链接：https://xiaoxing365.com/posts/202608291/
 - 发布：2026-08-29
 - 更新：2026-08-29
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：系统、Windows、工具
 - 摘要：Mem Reduct 后台运行正常但系统托盘图标消失，重装也无效？本文从 Windows 注册表托盘缓存机制入手，提供一键清理 IconStreams 缓存并重启资源管理器的完整批处理脚本与操作步骤。
 
@@ -1671,7 +1674,7 @@ title: Mem Reduct没有托盘图标
 date: 2026-08-29 20:20:35
 updated: 2026-08-29 20:20:35
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 tags:
   - Windows
   - 系统
@@ -1776,7 +1779,7 @@ explorer.exe
 - 链接：https://xiaoxing365.com/posts/202504291/
 - 发布：2025-04-29
 - 更新：2025-04-29
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：物联网、运维
 - 摘要：物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；针对连接错误 53、登录卡死闪退、组网失败给出排查命令；最后梳理 LoRa、LPWAN、网关连接器与串口波特率选型要点。
 
@@ -1788,7 +1791,7 @@ tags:
   - 物联网
   - 运维
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 汇总新零售门店与智能工厂的部署流程、SQL Server 与 IIS 配置、云平台接入参数、摄像头 RTSP 设置，以及连接错误 53 等高频故障的定位步骤，并梳理 LoRa、LPWAN、网关连接器与串口波特率要点。
 description: 物联网平台部署涉及本机 IP、数据库连接、IIS 站点与云端参数。本文按平台部署、常见故障、术语速查三段组织：给出新零售门店与智能工厂的完整部署清单，包含 config 配置、SQL Server 连接、数据库附加、IIS 发布与店长登录，以及云平台域名和端口用法；针对连接错误 53、登录卡死闪退、组网失败给出排查命令；最后梳理 LoRa、LPWAN、网关连接器与串口波特率选型要点。
 keywords:
@@ -1999,7 +2002,7 @@ taskkill /PID 进程号 /F       # 按 PID 终止进程
 - 链接：https://xiaoxing365.com/posts/202504201/
 - 发布：2025-04-20
 - 更新：2025-04-20
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：物联网、网络
 - 摘要：设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；最后整理 JY-DAM404D/0404 继电器映射、联动模式与闪开闪断，以及 ZigBee、多联继电器、四输入电流的组网与 485 接线。
 
@@ -2011,7 +2014,7 @@ tags:
   - 网络
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 汇总百叶箱、多合一、二氧化碳、超声波、直流电机、北斗、RGB、水浸、RFID、4G、UWB、大华等设备的 Modbus 起始地址、功能码、数据长度、采样公式与改址指令，附默认 IP、端口、波特率及 JY-DAM 继电器配置。
 description: 设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；最后整理 JY-DAM404D/0404 继电器映射、联动模式与闪开闪断，以及 ZigBee、多联继电器、四输入电流的组网与 485 接线。
 keywords:
@@ -2289,7 +2292,7 @@ UWBSETTING 参数需与标签一致：PANID 两字节、信道号一字节、设
 - 链接：https://xiaoxing365.com/posts/202504151/
 - 发布：2025-04-15
 - 更新：2025-04-15
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：物联网、网络
 - 摘要：NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、运营商识别、APN 设置、本地 IP 获取以及 socket 连接与数据收发等关键步骤，并整理移动、联通、电信三大运营商 APN 和主流厂商的指令差异。
 
@@ -2301,7 +2304,7 @@ tags:
   - 网络
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 完整梳理 NB-IoT 模组通过 AT 指令联网拨号的全流程，按基础查询、网络注册、数据收发三个阶段拆解每条指令的作用与预期响应，并附上三大运营商 APN 对照和常见厂商指令差异，帮助读者快速打通模组到云端的链路。
 description: NB-IoT 模组是低功耗广域物联网的常见选择，而 AT 指令是主控 MCU 与模组对话的通用语言。本文按照实际拨号顺序，把 AT 指令划分为基础查询、网络注册、数据收发三组，逐条给出指令写法、作用说明和预期响应，涵盖测试串口链路、关闭回显、查询 IMEI、检测 SIM 卡、查询信号强度、网络附着、运营商识别、APN 设置、本地 IP 获取以及 socket 连接与数据收发等关键步骤，并整理移动、联通、电信三大运营商 APN 和主流厂商的指令差异。
 keywords:
@@ -2409,7 +2412,7 @@ AT+MIPCLOSE=1    # 美格
 - 链接：https://xiaoxing365.com/posts/202504071/
 - 发布：2025-04-07
 - 更新：2025-04-07
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的收发例程。后半部分按功能模块整理常用寄存器的中英文对照速查表，保留英文原名，方便对照芯片数据手册查阅，是 CC2530 开发过程中的实用参考。
 
@@ -2422,7 +2425,7 @@ tags:
   - 硬件
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 讲清 CC2530 串口通信的底层逻辑：并行与串行的区别、USART 引脚映射、UxCSR 等五个核心寄存器、波特率计算与收发代码，并附上端口、中断、定时器、ADC、射频、时钟电源、USART 等常用寄存器的中英对照速查表。
 description: CC2530 串口通信是物联网设备与电脑、模组交换数据的基础通道。本文从并行通信与串行通信的差异讲起，说明 USART0 与 USART1 在两种引脚位置下的映射关系，逐项解析 UxCSR、UxUCR、UxGCR、UxDBUF、UxBAUD 五个寄存器的作用，给出波特率计算公式与常用组合以及可运行的收发例程。后半部分按功能模块整理常用寄存器的中英文对照速查表，保留英文原名，方便对照芯片数据手册查阅，是 CC2530 开发过程中的实用参考。
 keywords:
@@ -2651,7 +2654,7 @@ void main(void)
 - 链接：https://xiaoxing365.com/posts/202504011/
 - 发布：2025-04-01
 - 更新：2025-04-01
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。文章给出最大计数值的计算公式和具体算例，解释 T1CC0H/L、T1CCTL0 输出比较模式和 T1STAT 标志位的配置要点，最后提供一份可直接运行的定时器中断代码，帮助读者实现精确到毫秒级的定时控制。
 
@@ -2664,7 +2667,7 @@ tags:
   - 硬件
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 讲清 CC2530 定时器与计数器的关系，梳理四个定时器的分工，重点解析功能最强的定时器1的自由运行、模、正计数倒计数三种模式，以及 T1CCxH/L、最大计数值公式、输出比较和 T1STAT 标志，并给出完整的定时中断例程。
 description: 定时器是单片机实现精准时序的核心外设。本文从定时器与计数器的本质关系讲起，说明当计数脉冲来自周期时钟时计数器就成了定时器，随后介绍 CC2530 四个定时器的特点与定时器1的三种工作模式。文章给出最大计数值的计算公式和具体算例，解释 T1CC0H/L、T1CCTL0 输出比较模式和 T1STAT 标志位的配置要点，最后提供一份可直接运行的定时器中断代码，帮助读者实现精确到毫秒级的定时控制。
 keywords:
@@ -2801,7 +2804,7 @@ void main(void)
 - 链接：https://xiaoxing365.com/posts/202503221/
 - 发布：2025-03-22
 - 更新：2025-03-22
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。
 
@@ -2814,7 +2817,7 @@ tags:
   - 硬件
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从轮询与中断的区别讲起，拆解 CC2530 的中断向量表、中断服务函数格式，以及 IENx、PxIEN、PICTL、EA 等寄存器的配置方法，重点强调先清 PxIFG 再清 PxIF 的标志位顺序，并给出完整的按键外部中断例程。
 description: 中断是单片机响应外部事件的核心机制。本文用生活化的例子说明轮询和中断的差异，随后系统梳理 CC2530 的 18 个中断向量及其中断入口地址，讲解 pragma vector 与 interrupt 关键字组成的中断服务函数写法。文章逐项说明 IEN0、IEN2、P1IEN、PICTL、P1IFG、P1IF 的职责，用表格还原外部中断信号从引脚边沿到 CPU 响应的完整链路，并特别强调先清引脚标志 PxIFG、再清端口标志 PxIF 的清除顺序，最后给出可直接使用的按键外部中断代码。
 keywords:
@@ -2977,7 +2980,7 @@ void main(void)
 - 链接：https://xiaoxing365.com/posts/202503171/
 - 发布：2025-03-17
 - 更新：2025-03-17
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。最后给出一个完整的按键检测例程，包含机械按键防抖和 LED 状态取反闪烁技巧，帮助读者把 GPIO 基础真正用起来。
 
@@ -2990,7 +2993,7 @@ tags:
   - 硬件
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从点亮 LED 到读取按键，讲透 CC2530 的 GPIO 实战：用宏定义绑定引脚，用与、或、取反等位运算配置寄存器，分清上拉下拉三态三种输入模式，并用延时二次判断实现按键防抖和取反闪烁。
 description: CC2530 的通用 IO 端口是物联网开发最基础的外设。本文从输出和输入两条主线出发，先演示如何用宏定义把 LED 和按键与引脚绑定，再用对照表讲清按位与、按位或、按位取反在寄存器配置中的作用，随后深入 P1INP 与 P2INP 的上拉、下拉、三态配置差异。最后给出一个完整的按键检测例程，包含机械按键防抖和 LED 状态取反闪烁技巧，帮助读者把 GPIO 基础真正用起来。
 keywords:
@@ -3219,7 +3222,7 @@ void run(void)
 - 链接：https://xiaoxing365.com/posts/202503081/
 - 发布：2025-03-08
 - 更新：2025-03-08
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、ewp、dep、ewd 文件的含义。文章重点纠正 SEL 寄存器的常见误解：SEL 只负责选择普通 IO 还是外设功能，真正决定输入方向的寄存器是 DIR。最后给出可直接运行的点灯例程，帮助读者快速上手 CC2530 开发。
 
@@ -3232,7 +3235,7 @@ tags:
   - 物联网
   - 硬件
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从零认识 CC2530 F256 无线主控芯片，理清 P0、P1、P2 三组通用端口的可用引脚，完整演示 IAR8051 工作区与工程的创建和芯片、仿真器配置，并讲透 SEL、DIR、INP 三个寄存器的分工，最后用一个点灯程序把理论落地。
 description: CC2530 是物联网 Zigbee 开发中最常用的无线主控芯片之一。本文面向零基础读者，先用生活化例子说明芯片端口的作用，再逐条讲解 P0、P1、P2 端口中哪些引脚可以正常使用，随后完整演示 IAR Embedded Workbench for 8051 中工作区、工程的建立流程以及 eww、ewp、dep、ewd 文件的含义。文章重点纠正 SEL 寄存器的常见误解：SEL 只负责选择普通 IO 还是外设功能，真正决定输入方向的寄存器是 DIR。最后给出可直接运行的点灯例程，帮助读者快速上手 CC2530 开发。
 keywords:
@@ -3357,7 +3360,7 @@ void main(void)
 - 链接：https://xiaoxing365.com/posts/202503021/
 - 发布：2025-03-02
 - 更新：2025-03-02
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：CC2530、硬件、物联网
 - 摘要：CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。
 
@@ -3370,7 +3373,7 @@ tags:
   - 硬件
   - 物联网
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: CC2530 的入门总览：这块芯片是什么、21 个 IO 里为什么只有 17 个能随便用、P1_0 和 P1_1 有什么特殊、控制一个引脚只需要记住四个寄存器。文末按顺序给出后面五篇的路线，细节都在那几篇里。
 description: CC2530 是 TI 的 8051 内核加 2.4GHz 射频的 ZigBee 芯片，QFN40 封装、21 个数字 IO，扣掉仿真和晶振占用的四个脚，实际可用 17 个。本文讲清 P0、P1、P2 三个端口的差异，P1_0 与 P1_1 只能三态但能输出 20mA 的硬件限制，以及 PxSEL、PxDIR、PxINP、Px 四个寄存器的分工和 0x5C 位运算示例，最后给出一条从点灯到串口的阅读顺序。
 ---
@@ -3471,7 +3474,7 @@ P2 这 5 个脚里，有 2 个要给仿真用，2 个要给 32.768kHz 晶振用�
 - 链接：https://xiaoxing365.com/posts/202502241/
 - 发布：2025-02-24
 - 更新：2025-02-24
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Hadoop
 - 摘要：Hadoop HA高可用集群搭建教程：先搭三台ZooKeeper并理解过半存活机制，再配nameservice ns1、双NameNode、JournalNode共享编辑日志、ZKFC自动切换与sshfence隔离，随后开启YARN双RM高可用，按ZooKeeper、JournalNode、格式化、元数据同步、初始化ZKFC、start-all顺序启动，并用文字讲清故障转移流程。
 
@@ -3482,7 +3485,7 @@ updated: 2025-02-24 20:37:05
 tags:
   - Hadoop
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 讲解Hadoop HA高可用增量配置：ZooKeeper集群、双NameNode与JournalNode、ZKFC切换与sshfence隔离、YARN双RM，并给出启动顺序与故障转移流程。
 description: Hadoop HA高可用集群搭建教程：先搭三台ZooKeeper并理解过半存活机制，再配nameservice ns1、双NameNode、JournalNode共享编辑日志、ZKFC自动切换与sshfence隔离，随后开启YARN双RM高可用，按ZooKeeper、JournalNode、格式化、元数据同步、初始化ZKFC、start-all顺序启动，并用文字讲清故障转移流程。
 keywords:
@@ -3844,7 +3847,7 @@ HA 是在基础集群之上叠加了"冗余 + 协调 + 自动切换"三件事：
 - 链接：https://xiaoxing365.com/posts/202502161/
 - 发布：2025-02-16
 - 更新：2025-02-16
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Hadoop
 - 摘要：Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。
 
@@ -3855,7 +3858,7 @@ updated: 2025-02-16 21:23:58
 tags:
   - Hadoop
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 记录三节点Hadoop、MySQL、Hive与Flume搭建：vim约定、PATH恢复、免密登录、Hadoop核心配置、NameNode格式化、MySQL授权建库、Hive初始化与Flume采集，命令可直接照做。
 description: Hadoop三节点搭建入门教程：先讲vim阅读约定与PATH恢复，再完成主机名、JDK、Hadoop、Hive、MySQL环境变量与SSH免密同步；给出core-site.xml、hdfs-site.xml等配置写法、NameNode格式化与jps排查，并覆盖MySQL授权建库、Hive初始化0x8报错、Flume采集及数据清洗命令。
 keywords:
@@ -4377,7 +4380,7 @@ hdfs dfs -cat /source/sms/sms_so_failure_logs/*.txt | head -3  # 抽查前3行
 - 链接：https://xiaoxing365.com/posts/202502111/
 - 发布：2025-02-11
 - 更新：2025-02-11
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：MySQL
 - 摘要：面向运维与开发人员的 MySQL 权限备份与性能诊断指南，涵盖 CREATE USER 建用户与加密插件切换、8.0 角色批量授权、GRANT/REVOKE/FLUSH PRIVILEGES、核心权限精简说明，以及 mysqldump/source/LOAD DATA LOCAL INFILE 导入导出、忘记 root 密码重置、存储引擎对比和 sys Schema 快速定位慢 SQL 的方法。
 
@@ -4388,7 +4391,7 @@ updated: 2025-02-11 22:05:51
 tags:
   - MySQL
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 系统讲解 MySQL 用户与角色管理、权限授予回收、核心权限精简表、mysqldump 备份导入导出、忘记 root 密码重置、存储引擎和 sys Schema 性能诊断入门。
 description: 面向运维与开发人员的 MySQL 权限备份与性能诊断指南，涵盖 CREATE USER 建用户与加密插件切换、8.0 角色批量授权、GRANT/REVOKE/FLUSH PRIVILEGES、核心权限精简说明，以及 mysqldump/source/LOAD DATA LOCAL INFILE 导入导出、忘记 root 密码重置、存储引擎对比和 sys Schema 快速定位慢 SQL 的方法。
 keywords:
@@ -4770,7 +4773,7 @@ sys 的数据来自 performance_schema，因此要确保 `performance_schema=ON`
 - 链接：https://xiaoxing365.com/posts/202502011/
 - 发布：2025-02-01
 - 更新：2025-02-01
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：MySQL
 - 摘要：从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，覆盖创建、替换、修改、删除视图的完整写法。
 
@@ -4781,7 +4784,7 @@ updated: 2025-02-01 20:16:44
 tags:
   - MySQL
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 讲清 MySQL 聚合函数、窗口函数 row_number() over()、常用字符串函数以及视图的概念与管理，用"函数—作用—示例"速查表和可运行 SQL 帮你快速上手。
 description: 从统计报表最常用的 count、sum、max、min、avg 讲起，比较 GROUP BY 与 row_number() over() 窗口函数的差别，给出 ASCII、CHAR_LENGTH、CONCAT 等常用字符串函数的函数作用示例速查表，并解释视图作为虚拟表的简化查询、安全与逻辑独立价值，覆盖创建、替换、修改、删除视图的完整写法。
 keywords:
@@ -5007,7 +5010,7 @@ ALTER VIEW 动的是视图的定义，不是数据；DROP VIEW 删掉的也只�
 - 链接：https://xiaoxing365.com/posts/202501261/
 - 发布：2025-01-26
 - 更新：2025-01-26
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：MySQL
 - 摘要：从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。
 
@@ -5018,7 +5021,7 @@ updated: 2025-01-26 19:47:37
 tags:
   - MySQL
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 按单表查询、多表查询、约束与设计三层递进，讲清 MySQL 的 CRUD、数据类型、模糊匹配、分组汇总、JOIN 连表、NULL 判断和六种约束，配可运行示例。
 description: 从建表插入数据开始，系统梳理 MySQL 查询语句：WHERE 条件与 LIKE 模糊匹配的 % 通配符、UNION 合并、ORDER BY 排序、GROUP BY 与 WITH ROLLUP 汇总，再到 INNER/LEFT/RIGHT/FULL 四种 JOIN、主键与外键区别、NULL 判断、ALTER TABLE 修改结构以及六类约束的写法，适合想从会写 SQL 进阶到写对 SQL 的读者。
 keywords:
@@ -5418,7 +5421,7 @@ ALTER TABLE employee2 DROP PRIMARY KEY;
 - 链接：https://xiaoxing365.com/posts/202501171/
 - 发布：2025-01-17
 - 更新：2025-01-17
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：MySQL
 - 摘要：MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整、首次登录修改 root 密码、Navicat 与 Workbench 等图形化工具选型，助你一次装好数据库。
 
@@ -5429,7 +5432,7 @@ updated: 2025-01-17 21:59:30
 tags:
   - MySQL
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从零讲清 Windows 与 Linux 下 MySQL 的下载、配置、初始化和服务注册流程，对比 5.7 与 8.0 的关键差异，并给出首次登录改密与图形化客户端的选型建议。
 description: MySQL 安装与初始化新手指南，覆盖 Windows ZIP 包 my.ini 配置 basedir 与 datadir、mysqld --initialize-insecure 初始化、mysqld install 注册服务，以及 Linux apt 与二进制包部署、my.cnf 调整、首次登录修改 root 密码、Navicat 与 Workbench 等图形化工具选型，助你一次装好数据库。
 keywords:
@@ -5728,7 +5731,7 @@ Windows 用 ZIP 包，盯紧 my.ini 里的 basedir 和 datadir；Linux 用二进
 - 链接：https://xiaoxing365.com/posts/202501131/
 - 发布：2025-01-13
 - 更新：2025-01-13
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Python、编程
 - 摘要：正则表达式速查与Python re模块是文本处理的重要工具。本文先用表格系统整理点号、脱字符（^）、美元符号、星号、加号、问号、字符集、速写字符等元字符的含义，再讲量词、分组、分支、转义和定位符，通过对比示例说明贪婪匹配与非贪婪匹配的差异，用生活化场景解释正向先行、负向先行、正向后行、负向后行四种断言，最后为re模块的每个常用方法配上可运行的代码示例，帮助读者从零掌握正则匹配与替换。
 
@@ -5740,7 +5743,7 @@ tags:
   - Python
   - 编程
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 用表格整理正则表达式的元字符、量词、分组、转义与定位符，讲清贪婪与非贪婪的区别，并用通俗例子解释四种断言，最后逐个演示Python re模块split、findall、sub、subn、escape、groupdict、match、search、compile的代码用法。
 description: 正则表达式速查与Python re模块是文本处理的重要工具。本文先用表格系统整理点号、脱字符（^）、美元符号、星号、加号、问号、字符集、速写字符等元字符的含义，再讲量词、分组、分支、转义和定位符，通过对比示例说明贪婪匹配与非贪婪匹配的差异，用生活化场景解释正向先行、负向先行、正向后行、负向后行四种断言，最后为re模块的每个常用方法配上可运行的代码示例，帮助读者从零掌握正则匹配与替换。
 keywords:
@@ -6060,7 +6063,7 @@ re.findall(r'<title>(.*?)</title>', '<title>A</title><title>B</title>')
 - 链接：https://xiaoxing365.com/posts/202501051/
 - 发布：2025-01-05
 - 更新：2025-01-05
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Python
 - 摘要：Python进阶与数据可视化，按文件与序列化、模块与装饰器、面向对象、数据库与可视化展开：open模式、pickle/struct/shelve、os/shutil、切片、sys.argv、xlwt写Excel；包结构、__name__、__all__、装饰器、魔法方法与继承；演示pymysql连接MySQL及matplotlib、pyecharts、pandas画图，附pip换源。
 
@@ -6071,7 +6074,7 @@ updated: 2025-01-05 20:28:16
 tags:
   - Python
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: Python进阶与可视化：open模式、pickle/struct/shelve、os/shutil、sys.argv、Excel写入；模块包、装饰器、面向对象；pymysql连接MySQL与matplotlib、pyecharts画图。
 description: Python进阶与数据可视化，按文件与序列化、模块与装饰器、面向对象、数据库与可视化展开：open模式、pickle/struct/shelve、os/shutil、切片、sys.argv、xlwt写Excel；包结构、__name__、__all__、装饰器、魔法方法与继承；演示pymysql连接MySQL及matplotlib、pyecharts、pandas画图，附pip换源。
 keywords:
@@ -6516,7 +6519,7 @@ print(df)
 - 链接：https://xiaoxing365.com/posts/202412301/
 - 发布：2024-12-30
 - 更新：2024-12-30
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Python
 - 摘要：Python基础语法入门教程：用可运行示例讲清type与isinstance、复数与Fraction、元组列表集合字典、id内存管理和命名规则；再讲算术、位运算与集合运算、内置函数；接着介绍序列解包、zip、map、enumerate及if、while、for流程控制；最后讲解函数定义、返回值、嵌套、lambda、列表解析式与import导包方式。
 
@@ -6527,7 +6530,7 @@ updated: 2024-12-30 22:39:09
 tags:
   - Python
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 按数据、运算、流程、函数顺序讲透Python基础：类型判断、复数与分数、序列与内存、算术位运算与集合运算、解包与zip/map/enumerate、if/while/for、函数嵌套lambda与列表解析式。
 description: Python基础语法入门教程：用可运行示例讲清type与isinstance、复数与Fraction、元组列表集合字典、id内存管理和命名规则；再讲算术、位运算与集合运算、内置函数；接着介绍序列解包、zip、map、enumerate及if、while、for流程控制；最后讲解函数定义、返回值、嵌套、lambda、列表解析式与import导包方式。
 keywords:
@@ -6928,7 +6931,7 @@ from math import *                   # 通配符导入全部成员（不推荐�
 - 链接：https://xiaoxing365.com/posts/202412191/
 - 发布：2024-12-19
 - 更新：2024-12-19
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 摘要：TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHCP欺骗、DNS欺骗讲解原理与防范思路，帮助读者建立安全的网络认知。
 
 ---
@@ -6936,7 +6939,7 @@ title: TCP/IP协议与网络安全
 date: 2024-12-19 19:15:02
 updated: 2024-12-19 19:15:02
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 用寄信类比讲清OSI七层模型与TCP/IP体系，准确区分三次握手建立连接与四次挥手断开连接，拆解IP报头字段，对比TCP、UDP、ICMP、ARP、TLS协议，并介绍ARP欺骗、DHCP欺骗、DNS欺骗的原理与防范。
 description: TCP/IP协议与网络安全是理解互联网通信的核心知识。本文从OSI七层模型与TCP/IP体系讲起，用通俗例子解释数据封装过程，重点区分TCP三次握手建立连接和四次挥手断开连接的完整状态变化，给出IP报头字段速查表，横向对比TCP、UDP、ICMP、ARP、TLS的特点与端口，并针对ARP欺骗、DHCP欺骗、DNS欺骗讲解原理与防范思路，帮助读者建立安全的网络认知。
 keywords:
@@ -7138,7 +7141,7 @@ OSI 七层模型提供了理解网络的框架，TCP/IP 是它的落地实现。
 - 链接：https://xiaoxing365.com/posts/202412141/
 - 发布：2024-12-14
 - 更新：2024-12-14
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 摘要：IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回环地址与DHCP自动分配的实际用法，适合零基础读者系统掌握子网划分计算方法。
 
 ---
@@ -7146,7 +7149,7 @@ title: IP地址与子网划分CIDR
 date: 2024-12-14 21:44:55
 updated: 2024-12-14 21:44:55
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从二进制换算讲起，循序渐进拆解IPv4地址构成、A/B/C三类地址与私网地址、子网掩码和CIDR斜杠表示法，并用/24、/26实例演示网络号、广播号与可用IP的计算，最后通过VLSM练习巩固子网划分思路。
 description: IP地址和子网划分是网络入门的必修课，也是理解CIDR、VLSM与路由聚合的基础。本文从二进制、八进制、十进制、十六进制换算入手，讲清IPv4地址的网络位与主机位、A/B/C三类地址及私网地址范围，用/24与/26等具体实例手把手推导子网掩码、网络号、广播号和可用IP，并补充0.0.0.0、127回环地址与DHCP自动分配的实际用法，适合零基础读者系统掌握子网划分计算方法。
 keywords:
@@ -7380,7 +7383,7 @@ IP 地址的本质是"网络位 + 主机位"，子网掩码决定这条分界线
 - 链接：https://xiaoxing365.com/posts/202412051/
 - 发布：2024-12-05
 - 更新：2024-12-05
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Windows
 - 摘要：Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_config密钥登录配置，最后围绕port22 refused、公钥拒绝、主机密钥变更等故障给出可操作的排查步骤，并补充路由器WAN口、LAN口与DHCP地址池的设置要点。
 
@@ -7391,7 +7394,7 @@ updated: 2024-12-05 20:52:48
 tags:
   - Windows
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 description: Windows网络命令与远程连接是日常运维的基本功。本文先讲清端口与入站出站规则的概念，再用表格和实例整理ipconfig、netstat、netsh、nslookup、route、nbtstat、telnet等高频命令，接着介绍组策略常见配置、scp远程传文件、ssh-keygen与sshd_config密钥登录配置，最后围绕port22 refused、公钥拒绝、主机密钥变更等故障给出可操作的排查步骤，并补充路由器WAN口、LAN口与DHCP地址池的设置要点。
 keywords:
   - Windows网络命令
@@ -7660,7 +7663,7 @@ posix_spawn: No such file or directory
 - 链接：https://xiaoxing365.com/posts/202411291/
 - 发布：2024-11-29
 - 更新：2024-11-29
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Linux、运维
 - 摘要：Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖、更新、体积和适用场景上的差异，并解释s、t、i、a特殊权限和vi与vim的区别，最后按系统管理、磁盘、文档、网络等类别整理高频命令，适合新手系统上手。
 
@@ -7672,7 +7675,7 @@ tags:
   - Linux
   - 运维
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 手把手讲VirtualBox安装Ubuntu与文件夹共享，整理时区tzselect、静态IP、ufw防火墙、密码有效期等基础配置，用表格对比APT与Snap包管理，并梳理s/t/i/a特殊权限、vi与vim区别及常用命令分类速查。
 description: Ubuntu安装与日常运维配置是Linux入门的必经之路。本文从VirtualBox创建虚拟机、挂载ISO镜像、安装系统讲到宿主机与虚拟机文件夹共享，接着整理tzselect设置时区、命令行与图形界面修改静态IP、ufw防火墙放行规则、密码有效期配置等基础操作，再用表格对比APT与Snap在依赖、更新、体积和适用场景上的差异，并解释s、t、i、a特殊权限和vi与vim的区别，最后按系统管理、磁盘、文档、网络等类别整理高频命令，适合新手系统上手。
 keywords:
@@ -7943,7 +7946,7 @@ Ubuntu 上手的关键路径是：先用 VirtualBox 装好系统并打通共享�
 - 链接：https://xiaoxing365.com/posts/202411211/
 - 发布：2024-11-21
 - 更新：2024-11-21
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Linux、系统
 - 摘要：这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。
 
@@ -7955,7 +7958,7 @@ tags:
   - Linux
   - 系统
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 掌握Linux文本处理与系统管理的核心技能：vim三种模式与快捷键，sed/awk/sort/uniq的场景化用法，systemctl服务管理、crontab定时任务、系统日志，以及Shell环境变量、重定向与管道符。
 description: 这份Linux文本处理与系统管理指南，先用场景+命令+结果三段式讲透vim、sed、awk、sort、uniq的用法，再覆盖systemctl服务管理、crontab五字段定时任务格式、/var/log与journalctl日志查看，最后梳理Shell环境变量、输入输出重定向和管道符，帮你把零散命令串成真正可用的自动化技能。
 keywords:
@@ -8231,7 +8234,7 @@ ls | grep mysql
 - 链接：https://xiaoxing365.com/posts/202411161/
 - 发布：2024-11-16
 - 更新：2024-11-16
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Linux、系统
 - 摘要：想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、visudo编辑和NOPASSWD风险，是Linux权限管理的完整指南。
 
@@ -8243,7 +8246,7 @@ tags:
   - Linux
   - 系统
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 系统讲解Linux文件系统的树形结构、用户与用户组、rwx权限与755/644数字权限，以及chmod/chown/chgrp、useradd/usermod等命令，并深入说明Root与sudo的最小权限原则和正确用法。
 description: 想彻底搞懂Linux文件系统与权限？本文从树形目录结构讲起，解释用户、用户组、UID/GID与root的关系，拆解rwx与755/644/777数字权限含义，给出chmod、chown、chgrp、useradd、usermod等命令的实用示例，并重点讲解Root与sudo、wheel/sudo组、visudo编辑和NOPASSWD风险，是Linux权限管理的完整指南。
 keywords:
@@ -8512,7 +8515,7 @@ sudo -i
 - 链接：https://xiaoxing365.com/posts/202411061/
 - 发布：2024-11-06
 - 更新：2024-11-06
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Linux、系统
 - 摘要：这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士，是Linux初学者和运维人员的随身参考手册。
 
@@ -8524,7 +8527,7 @@ tags:
   - Linux
   - 系统
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 按使用场景整理Linux常用命令速查，覆盖文件目录、内容查看、查找、压缩、系统信息、进程、网络与包管理，每条配语法、常用参数和可复制示例，便于随时查阅上手。
 description: 这份Linux常用命令速查按真实使用场景组织，汇总pwd、ls、cd、mkdir、rm、cp、mv、cat、less、find、grep、tar、df、top、ps、ping、ss、yum、apt等高频命令，逐条给出语法、常用参数和可复制的例子，并附PATH配错恢复的踩坑小贴士，是Linux初学者和运维人员的随身参考手册。
 keywords:
@@ -8772,7 +8775,7 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 - 链接：https://xiaoxing365.com/posts/202411021/
 - 发布：2024-11-02
 - 更新：2024-11-02
-- 分类：开发笔记与站点
+- 分类：开发笔记
 - 标签：Linux、系统
 - 摘要：想搞懂Linux入门与Windows区别？本文用通俗类比讲清Linux的诞生（1991年Linus Torvalds、类Unix）、Ubuntu/CentOS/RedHat/Debian/Fedora等主流发行版，并逐项对比Linux与Windows在文件系统、路径分隔符、权限体系、注册表和软件安装方式上的不同，适合零基础读者快速建立认知，也是学习Linux命令前的必读基础。
 
@@ -8784,7 +8787,7 @@ tags:
   - Linux
   - 系统
 categories:
-  - 开发笔记与站点
+  - 开发笔记
 summary: 从零基础视角梳理Linux的诞生背景、主流发行版，以及与Windows在文件系统、路径分隔符、权限、注册表、软件安装等方面的核心差异，帮助读者快速建立对Linux的整体认识。
 description: 想搞懂Linux入门与Windows区别？本文用通俗类比讲清Linux的诞生（1991年Linus Torvalds、类Unix）、Ubuntu/CentOS/RedHat/Debian/Fedora等主流发行版，并逐项对比Linux与Windows在文件系统、路径分隔符、权限体系、注册表和软件安装方式上的不同，适合零基础读者快速建立认知，也是学习Linux命令前的必读基础。
 keywords:

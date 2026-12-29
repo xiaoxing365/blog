@@ -27,9 +27,9 @@
 
 
 <title>分类：生活琐事 | 小兴365的自留地</title>
-<meta name="description" content="浏览「生活琐事」分类下的所有文章。共 1 篇。">
+<meta name="description" content="浏览「生活琐事」分类下的所有文章。共 2 篇。">
 
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://xiaoxing365.com/categories/%E7%94%9F%E6%B4%BB%E7%90%90%E4%BA%8B/">
 
@@ -41,7 +41,7 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="分类：生活琐事 | 小兴365的自留地">
-<meta property="og:description" content="浏览「生活琐事」分类下的所有文章。共 1 篇。">
+<meta property="og:description" content="浏览「生活琐事」分类下的所有文章。共 2 篇。">
 <meta property="og:url" content="https://xiaoxing365.com/categories/%E7%94%9F%E6%B4%BB%E7%90%90%E4%BA%8B/">
 <meta property="og:site_name" content="小兴365的自留地">
 <meta property="og:locale" content="zh_CN">
@@ -50,7 +50,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="分类：生活琐事 | 小兴365的自留地">
-<meta name="twitter:description" content="浏览「生活琐事」分类下的所有文章。共 1 篇。">
+<meta name="twitter:description" content="浏览「生活琐事」分类下的所有文章。共 2 篇。">
 
 <meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
 
@@ -98,6 +98,30 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 </script>
 
+
+<!-- Google AdSense：与下方 title 防护共用同一判定（归档 / 文章不足 2 篇的标签分类 / noindex 的 404 等都不加载；游戏页是独立静态页，不走本模板） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
 
 
 <!-- Custom CSS -->
@@ -328,6 +352,28 @@ gtag('js', new Date());
 
             
 
+            <div class=" post-list">
+                <!-- 和首页一样：标题与日期一行，日期靠右 -->
+                <div class="layout-top">
+                    <h2 class="post-title">
+                        <a href="/posts/202608311/">SSD固态与机械硬盘正版验证SN</a>
+                        <span class="post-meta">2026-08-31 <i class="fa fa-bookmark"></i></span>
+                    </h2>
+                </div>
+                <div class="layout-bottom">
+                    <div class="post-content-container">
+                        <div class="post-list-tags">
+                            <span><i class="fa fa-tag"></i></span>
+                            
+                            <a class="tag" href="/tags/%E7%A1%AC%E4%BB%B6/">硬件</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
             <!-- Pager -->
             
 <ul class="pager">
@@ -355,17 +401,24 @@ gtag('js', new Date());
 
                 
                 
-                <a class="category" data-category="开发笔记与站点"
-                   href="/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/">
+                <a class="category" data-category="开发笔记"
+                   href="/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">
                     <span><i class="fa fa-angle-double-right"></i></span>
-                    <h4>开发笔记与站点 (31)</h4>
+                    <h4>开发笔记 (30)</h4>
                 </a>
                 
                 
                 <a class="category" data-category="生活琐事"
                    href="/categories/%E7%94%9F%E6%B4%BB%E7%90%90%E4%BA%8B/">
                     <span><i class="fa fa-angle-double-right"></i></span>
-                    <h4>生活琐事 (1)</h4>
+                    <h4>生活琐事 (2)</h4>
+                </a>
+                
+                
+                <a class="category" data-category="站点"
+                   href="/categories/%E7%AB%99%E7%82%B9/">
+                    <span><i class="fa fa-angle-double-right"></i></span>
+                    <h4>站点 (1)</h4>
                 </a>
                 
                 
