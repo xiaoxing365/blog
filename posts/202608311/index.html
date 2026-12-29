@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>SSD固态与机械硬盘正版验证SN | 小兴365的自留地</title>
+<meta name="description" content="SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。">
+
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://xiaoxing365.com/posts/202608311/">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSD固态与机械硬盘正版验证SN | 小兴365的自留地">
+<meta property="og:description" content="SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。">
+<meta property="og:url" content="https://xiaoxing365.com/posts/202608311/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SSD固态与机械硬盘正版验证SN | 小兴365的自留地">
+<meta name="twitter:description" content="SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+<meta property="article:published_time" content="2026-08-30T18:23:53.000Z">
+<meta property="article:modified_time" content="2026-08-30T18:23:53.000Z">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- Google Analytics（GA4）：按用户要求原样输出，没补 gtag('config') 行，所以目前不会上报数据 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-VKLNR41T5W"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+
+
+<!-- Google AdSense：与下方 title 防护共用同一判定（归档 / 文章不足 2 篇的标签分类 / noindex 的 404 等都不加载；游戏页是独立静态页，不走本模板） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/css/style.css?v=20261228b">
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/202608311/#article","headline":"SSD固态与机械硬盘正版验证SN","description":"SSD/机械硬盘正版验证方法汇总，涵盖三星、金士顿、希捷、致态等主流品牌官方SN查询链接，附七彩虹新旧版Check Number识别技巧，帮你快速辨别硬盘真伪。","url":"https://xiaoxing365.com/posts/202608311/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/202608311/"},"datePublished":"2026-08-30T18:23:53.000Z","dateModified":"2026-08-30T18:23:53.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/1.jpg","keywords":"硬件","wordCount":722}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"SSD固态与机械硬盘正版验证SN","item":"https://xiaoxing365.com/posts/202608311/"}]}</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/%E7%A1%AC%E4%BB%B6/"
+                           title="硬件">硬件</a>
+                        
+                    </div>
+                    <h1>SSD固态与机械硬盘正版验证SN</h1>
+                    <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
+                    <span class="meta">
+                            Posted by 小兴365 on
+                        <time datetime="2026-08-30T18:23:53.000Z">2026-08-31</time>
+                        </span>
+                </div>
+                <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li class="nav-dropdown">
+                        <a class="nav-dropdown-toggle nav-dropdown-toggle--nolink" href="#" role="button" aria-haspopup="true" aria-expanded="false">小游戏</a>
+                        <ul class="nav-dropdown-menu">
+                            
+                            <li><a href="/game/snake/">贪吃蛇</a></li>
+                            
+                            <li><a href="/game/gomoku/">五子棋</a></li>
+                            
+                            <li><a href="/game/shooter/">飞机大战</a></li>
+                            
+                            <li><a href="/game/catch-me/">抓住我</a></li>
+                            
+                        </ul>
+                    </li>
+                    
+                    <li><a href="/friends/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+<!-- 导航下拉（小游戏）：桌面悬停展开；无链接的主项（小游戏）点击展开/收起；触屏一律点击展开；有链接的主项桌面点击仍直达 -->
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (!dropdowns.length) return;
+    var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+    function closeAll(except) {
+        for (var i = 0; i < dropdowns.length; i++) {
+            if (dropdowns[i] === except) continue;
+            dropdowns[i].classList.remove('open');
+            var t = dropdowns[i].querySelector('.nav-dropdown-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        (function (dd) {
+            var toggle = dd.querySelector('.nav-dropdown-toggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', function (e) {
+                var nolink = toggle.classList.contains('nav-dropdown-toggle--nolink');
+                if (!isTouch && !nolink) return;
+                e.preventDefault();
+                var willOpen = !dd.classList.contains('open');
+                closeAll(dd);
+                dd.classList.toggle('open', willOpen);
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        })(dropdowns[i]);
+    }
+
+    document.addEventListener('click', function (e) {
+        var node = e.target;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains('nav-dropdown')) return;
+            node = node.parentNode;
+        }
+        closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) closeAll(null);
+    });
+})();
+</script>
+
+
+<!-- Content -->
+
+<main id="main-content">
+<!-- Content -->
+<div class="container">
+    <div class="row">
+        <!-- Post container -->
+
+        <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            <article class="post-article">
+                <p>买回来的盘想验一下真假，各家的官方查询入口都整理在下面。第三列是各个品牌自己的讲究，七彩虹那种要 Check Number 的，图和说明放在表后面。</p>
+<p>随时更新，目前还不全。</p>
+<table>
+<thead>
+<tr>
+<th>品牌</th>
+<th>验证链接</th>
+<th>须知</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>三星（samsung）</td>
+<td><a href="https://support-cn.samsung.com/product_validation/ProductVerification/ssd_memory.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://support-cn.samsung.com/product_validation&#x2F;ProductVerification&#x2F;ssd_memory.html</a></td>
+<td></td>
+</tr>
+<tr>
+<td>金泰克（kimtigo）</td>
+<td><a href="https://www.kimtigo.com.cn/chushin/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.kimtigo.com.cn/chushin/</a></td>
+<td>金泰克各年份有差别，验证的不是 SN，详情见： <a href="https://www.kimtigo.com.cn/service/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.kimtigo.com.cn/service/</a></td>
+</tr>
+<tr>
+<td>七彩虹（colorful）</td>
+<td><a href="https://www.colorful.com.cn/home/sn" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.colorful.com.cn/home/sn</a></td>
+<td>七彩虹需要 Check Number 码，一般直接跟在 SSD 的 SN 后面；分新版和旧版，旧版不用 Check Number。我在表格下面放了图。</td>
+</tr>
+<tr>
+<td>影驰</td>
+<td><a href="https://www.szgalaxy.com/service/snsearch" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.szgalaxy.com/service/snsearch</a></td>
+<td>影驰稍麻烦，要注册并填写个人信息，也可以去 <a href="https://www.szgalaxy.com/service/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.szgalaxy.com/service/</a> ，或在微信里关注公众号「影驰机友会」走服务中心</td>
+</tr>
+<tr>
+<td>金士顿（kingston）</td>
+<td><a href="https://www.kingston.com.cn/cn/support/product-verification" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.kingston.com.cn/cn/support/product-verification</a></td>
+<td>基本只能走微信，我没找到网页入口</td>
+</tr>
+<tr>
+<td>希捷（seagate）</td>
+<td><a href="https://www.seagate.com/cn/zh/support/warranty-and-replacements/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.seagate.com/cn/zh/support/warranty-and-replacements/</a></td>
+<td></td>
+</tr>
+<tr>
+<td>长江存储（致态）</td>
+<td><a href="https://www.ymtc.com/cn/salesupport.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.ymtc.com/cn/salesupport.html</a></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="SN-码在哪儿看"><a href="#SN-码在哪儿看" class="headerlink" title="SN 码在哪儿看"></a>SN 码在哪儿看</h2><p>2.5 寸盘和 M.2 盘的标签都贴在正面，S&#x2F;N 那行一般在条形码下面；笔记本原装的盘有时候把标签贴到屏蔽罩或者散热片底下了，不拆后盖看不到。包装盒侧面上印的是同一个号，懒得拆机就翻盒子。</p>
+<p>填进去查不到记录，先别急着给这块盘判死刑：</p>
+<ul>
+<li>抄错了。0 和 O、1 和 I、8 和 B 最容易混，S&#x2F;N 里一般不会出现字母 O，看到 O 就按 0 输。</li>
+<li>工包或者散片。官方库里通常只留零售渠道的出货记录，OEM 盘查不到很正常。</li>
+<li>还没入库。刚上市的批次偶尔会这样，隔一两天再试。</li>
+</ul>
+<p>三条都排除了还是查不到，再回头去找卖家。</p>
+<h2 id="七彩虹的新版与旧版"><a href="#七彩虹的新版与旧版" class="headerlink" title="七彩虹的新版与旧版"></a>七彩虹的新版与旧版</h2><p>七彩虹有新旧版（应该是吧），SN 码也分三段式和两段式两种：<br>目前我摸索出来的规律：需要 Check Number 的基本都是 SN 码以字母结尾，且多为 15 位；不需要 Check Number 的基本为数字结尾，多为 12 位。</p>
+<p>这是我认为的新版（三段式，有 Check Number）：</p>
+<p><img decoding="async" width="810" height="1496" src="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/1.jpg" alt="七彩虹新版标签，S&#x2F;N 后依次是 SN 码、一段中间代号和末尾的 Check Number"></p>
+<p>如图，上方 SN 后面 xxxx01LO 为 SN 码，中间这一段可以跳过，我目前认为此为某种代号一类，因为发现多块 SSD 有一样的中间编号，最后那个 7465 为 Check Number。</p>
+<p>这是我认为的旧版：</p>
+<p><img loading="lazy" decoding="async" width="1080" height="1417" src="/posts/SSD%E5%9B%BA%E6%80%81%E4%B8%8E%E6%9C%BA%E6%A2%B0%E7%A1%AC%E7%9B%98%E6%AD%A3%E7%89%88%E9%AA%8C%E8%AF%81SN/2.jpg" alt="七彩虹旧版标签，S&#x2F;N 后只有 SN 码，没有 Check Number 那一段"></p>
+<p>如图，这很容易辨认，S&#x2F;N 后面 xxxx28 为 SN 码，但是这块盘是没有 Check Number 的，具体表现为输入 S&#x2F;N 码后，Check Number 直接变成灰色（禁止写入）。变灰不是查不到，是这块盘压根没有这一段。</p>
+
+            </article>
+
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/202504071/">CC2530串口通信与寄存器速查</a></li>
+                    
+                    <li><a href="/posts/202504011/">CC2530定时器与定时器中断</a></li>
+                    
+                    <li><a href="/posts/202503221/">CC2530中断系统与外部中断</a></li>
+                    
+                    <li><a href="/posts/202503171/">CC2530灯光与按键GPIO实战</a></li>
+                    
+                </ul>
+            </div>
+            
+
+            <!--
+                文章页上一篇 / 下一篇
+                Hexo 按日期倒序排文章，所以：
+                  page.prev —— 更新的那篇（左边，←）
+                  page.next —— 更早的那篇（右边，→）
+            -->
+            <ul class="pager">
+                
+                <li class="previous">
+                    <a href="/posts/202612011/" >&larr; Newer Post</a>
+                </li>
+                
+                
+                <li class="next">
+                    <a href="/posts/202608291/" >Older Post &rarr;</a>
+                </li>
+                
+            </ul>
+
+
+
+        </div>
+        <!-- Sidebar container-->
+        <aside class="
+    col-lg-3 col-lg-offset-0
+    col-md-3 col-md-offset-0
+    col-sm-12
+    col-xs-12
+    sidebar-container
+" aria-label="文章目录">
+            <!-- toc -->
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
+                <h4><i class="fa fa-bookmark"></i> 目录</h4>
+                <ul class="nav bs-docs-sidenav">
+
+                </ul>
+
+            </div>
+
+        </aside>
+    </div>
+</div>
+</main>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-mark" aria-hidden="true"></div>
+
+        <p class="copyright text-muted">
+            Copyright &copy; 小兴365 2026
+        </p>
+
+        <p class="footer-links">
+            <span class="footer-hexo"><i class="fa fa-bolt" aria-hidden="true"></i><a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Hexo</a></span>
+            <span class="footer-amp">&amp;</span>
+            <a href="https://xiaoxing365.com">小兴365</a>
+            
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-rss" href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss" aria-hidden="true"></i> RSS</a>
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-sitemap" href="/sitemap.xml" title="站点地图" aria-label="站点地图"><i class="fa fa-sitemap" aria-hidden="true"></i> 站点地图</a>
+            
+        </p>
+
+        
+
+<div class="beian">
+
+    <p class="beian-row"><a class="beian-pill" href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>萌ICP备20261365号</a><a class="beian-pill" href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+
+<script src="/js/quotes.js"></script>
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+</body>
+</html>

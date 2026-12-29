@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<!-- Head -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="theme-color" content="#667eea">
+
+<!-- 配色：首屏渲染前先把 data-theme 定好，避免先白一下再转黑 -->
+<script>
+(function () {
+    try {
+        var KEY = 'lanmiao-theme';
+        var pref = localStorage.getItem(KEY) || 'system';
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' &&
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.setAttribute('data-theme-mode', pref);
+    } catch (e) { /* 隐私模式下读不了 localStorage，按浅色走 */ }
+})();
+</script>
+
+
+
+<title>设备接入与寄存器配置速查 | 小兴365的自留地</title>
+<meta name="description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://xiaoxing365.com/posts/202504201/">
+
+
+<!-- RSS 自动发现：浏览器地址栏和阅读器靠这条认出订阅地址 -->
+<link rel="alternate" type="application/atom+xml" title="小兴365的自留地" href="/feed.xml">
+
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="设备接入与寄存器配置速查 | 小兴365的自留地">
+<meta property="og:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+<meta property="og:url" content="https://xiaoxing365.com/posts/202504201/">
+<meta property="og:site_name" content="小兴365的自留地">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="设备接入与寄存器配置速查 | 小兴365的自留地">
+<meta name="twitter:description" content="设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；">
+
+<meta name="twitter:image" content="https://xiaoxing365.com/assets/image/cat.jpeg">
+
+
+
+<meta property="article:published_time" content="2025-04-20T12:55:01.000Z">
+<meta property="article:modified_time" content="2025-04-20T12:55:01.000Z">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/image/favicon-32.png">
+<link rel="shortcut icon" href="/assets/image/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180.png">
+
+
+<link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+
+
+<link rel="dns-prefetch" href="https://uapis.cn">
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+<!-- Custom Fonts（Font Awesome 4.7，webfont 由它自己的 @font-face 按相对路径带出来） -->
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+
+
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?cda2c5ead9a6f41259ab35c41434b05c";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- Google Analytics（GA4）：按用户要求原样输出，没补 gtag('config') 行，所以目前不会上报数据 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-VKLNR41T5W"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+
+
+<!-- Google AdSense：与下方 title 防护共用同一判定（归档 / 文章不足 2 篇的标签分类 / noindex 的 404 等都不加载；游戏页是独立静态页，不走本模板） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8492689719510253" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  var orig = document.title;
+  try {
+    Object.defineProperty(document, 'title', {
+      configurable: false,
+      get: function () { return orig; },
+      set: function () {}
+    });
+  } catch (e) {}
+  var head = document.head;
+  var titleEl = document.querySelector('title');
+  if (head && titleEl) {
+    new MutationObserver(function () {
+      if (!titleEl.parentNode) head.appendChild(titleEl);
+      if (titleEl.textContent !== orig) titleEl.textContent = orig;
+    }).observe(head, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/css/style.css?v=20261228b">
+
+<link rel="stylesheet" href="/css/home.css">
+
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+<link rel="stylesheet" href="/css/toc.css">
+
+
+
+<link rel="stylesheet" href="/css/dark.css">
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://xiaoxing365.com/posts/202504201/#article","headline":"设备接入与寄存器配置速查","description":"设备接入网关常查寄存器起始地址、功能码、数据长度和采样公式。本文横向合并同类设备，先给出 IP、端口及云平台参数，再分类列出 IOT 采集器、百叶箱、多合一、二氧化碳、水浸、超声波、直流电机、北斗、RGB、RFID、4G 与 UWB 的寄存器及改址指令；","url":"https://xiaoxing365.com/posts/202504201/","mainEntityOfPage":{"@type":"WebPage","@id":"https://xiaoxing365.com/posts/202504201/"},"datePublished":"2025-04-20T12:55:01.000Z","dateModified":"2025-04-20T12:55:01.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"小兴365","url":"https://xiaoxing365.com/about/","sameAs":["https://github.com/xiaoxing365","https://space.bilibili.com/2024358517","https://gitee.com/xiaoxing365"]},"publisher":{"@type":"Organization","name":"小兴365的自留地","logo":{"@type":"ImageObject","url":"https://xiaoxing365.com/assets/image/favicon-180.png"}},"isPartOf":{"@type":"Blog","name":"小兴365的自留地","url":"https://xiaoxing365.com/"},"image":"https://xiaoxing365.com/assets/image/cat.jpeg","keywords":"物联网, 网络","articleSection":"开发笔记与站点","wordCount":3729}</script>
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xiaoxing365.com/"},{"@type":"ListItem","position":2,"name":"开发笔记与站点","item":"https://xiaoxing365.com/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%E4%B8%8E%E7%AB%99%E7%82%B9/"},{"@type":"ListItem","position":3,"name":"设备接入与寄存器配置速查","item":"https://xiaoxing365.com/posts/202504201/"}]}</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+
+<!-- Header -->
+<!-- Post Header：渐变底图见 style.css；每日一图由 script.js 异步加载并淡入 -->
+
+<header class="intro-header" data-bing-image="https://uapis.cn/api/v1/image/bing-daily?resolution=1080">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <!-- 文章 -->
+                
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/"
+                           title="物联网">物联网</a>
+                        
+                        <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C/"
+                           title="网络">网络</a>
+                        
+                    </div>
+                    <h1>设备接入与寄存器配置速查</h1>
+                    <h2 class="subheading" data-daily-quote data-quote-fallback="Coding Create Life." data-quote-api=""></h2>
+                    <span class="meta">
+                            Posted by 小兴365 on
+                        <time datetime="2025-04-20T12:55:01.000Z">2025-04-20</time>
+                        </span>
+                </div>
+                <!-- 首页 / 归档 / 标签 / 分类 / 普通页面：统一用站点标语 -->
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- Nav -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" aria-label="切换导航" aria-expanded="false" aria-controls="huxblog_navbar">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <!-- 手机端：配色开关站在三横线左边（写在 toggle 后面，float:right 会排到它左侧） -->
+            <div class="theme-switch theme-switch--mobile" role="group" aria-label="配色模式">
+                
+                <button type="button" class="theme-btn" data-theme-set="light"
+                        title="浅色" aria-label="浅色" aria-pressed="false">
+                    <i class="fa fa-sun-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="dark"
+                        title="深色" aria-label="深色" aria-pressed="false">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </button>
+                
+                <button type="button" class="theme-btn" data-theme-set="system"
+                        title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                    <i class="fa fa-adjust" aria-hidden="true"></i>
+                </button>
+                
+            </div>
+            <a class="navbar-brand" href="/">欢迎到我的数字角落</a>
+        </div>
+
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- 桌面端：配色开关放在「主页」左边，点一下就换 -->
+                    <li class="theme-switch-wrap">
+                        <div class="theme-switch" role="group" aria-label="配色模式">
+                            
+                            <button type="button" class="theme-btn" data-theme-set="light"
+                                    title="浅色" aria-label="浅色" aria-pressed="false">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="dark"
+                                    title="深色" aria-label="深色" aria-pressed="false">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </button>
+                            
+                            <button type="button" class="theme-btn" data-theme-set="system"
+                                    title="跟随系统" aria-label="跟随系统" aria-pressed="false">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </button>
+                            
+                        </div>
+                    </li>
+                    
+                    <li><a href="/">主页</a></li>
+                    
+                    <li class="nav-dropdown">
+                        <a class="nav-dropdown-toggle nav-dropdown-toggle--nolink" href="#" role="button" aria-haspopup="true" aria-expanded="false">小游戏</a>
+                        <ul class="nav-dropdown-menu">
+                            
+                            <li><a href="/game/snake/">贪吃蛇</a></li>
+                            
+                            <li><a href="/game/gomoku/">五子棋</a></li>
+                            
+                            <li><a href="/game/shooter/">飞机大战</a></li>
+                            
+                            <li><a href="/game/catch-me/">抓住我</a></li>
+                            
+                        </ul>
+                    </li>
+                    
+                    <li><a href="/friends/">友链</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- head 里已经定好 data-theme-mode，这里立刻把按钮高亮对上，
+     免得等页面底部 script.js 执行时闪一下「跟随系统」被选中 -->
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+    var list = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-pressed',
+            list[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    }
+})();
+</script>
+<!-- 导航下拉（小游戏）：桌面悬停展开；无链接的主项（小游戏）点击展开/收起；触屏一律点击展开；有链接的主项桌面点击仍直达 -->
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (!dropdowns.length) return;
+    var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+    function closeAll(except) {
+        for (var i = 0; i < dropdowns.length; i++) {
+            if (dropdowns[i] === except) continue;
+            dropdowns[i].classList.remove('open');
+            var t = dropdowns[i].querySelector('.nav-dropdown-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        (function (dd) {
+            var toggle = dd.querySelector('.nav-dropdown-toggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', function (e) {
+                var nolink = toggle.classList.contains('nav-dropdown-toggle--nolink');
+                if (!isTouch && !nolink) return;
+                e.preventDefault();
+                var willOpen = !dd.classList.contains('open');
+                closeAll(dd);
+                dd.classList.toggle('open', willOpen);
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        })(dropdowns[i]);
+    }
+
+    document.addEventListener('click', function (e) {
+        var node = e.target;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains('nav-dropdown')) return;
+            node = node.parentNode;
+        }
+        closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) closeAll(null);
+    });
+})();
+</script>
+
+
+<!-- Content -->
+
+<main id="main-content">
+<!-- Content -->
+<div class="container">
+    <div class="row">
+        <!-- Post container -->
+
+        <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+
+            <article class="post-article">
+                <p>物联网设备接入网关时最常查的是寄存器起始地址、功能码、数据长度和采样公式，其次是 IP 与端口。下面几张表按现场顺序排：先认设备，再看接线和参数，接着是寄存器，最后落到具体配置值。同类设备横向并在一张表里，站在机柜前也能直接对照。</p>
+<h2 id="平台与网关接入基线"><a href="#平台与网关接入基线" class="headerlink" title="平台与网关接入基线"></a>平台与网关接入基线</h2><h3 id="默认-IP-与端口速查"><a href="#默认-IP-与端口速查" class="headerlink" title="默认 IP 与端口速查"></a>默认 IP 与端口速查</h3><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>默认 IP</th>
+<th>端口 &#x2F; 接入方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>中心网关</td>
+<td>192.168.1.100</td>
+<td>Web 管理页</td>
+</tr>
+<tr>
+<td>IOT 物联网采集器</td>
+<td><a href="http://nld-edu/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">http://nld-edu/</a></td>
+<td>502，关闭 DHCP 后保存重启</td>
+</tr>
+<tr>
+<td>410S 串口服务器</td>
+<td>192.168.0.7</td>
+<td>本地 57500，远程 8800</td>
+</tr>
+<tr>
+<td>串口服务器（通用）</td>
+<td>192.168.14.200</td>
+<td>8400，改 IP 前先把电脑设到 14 网段</td>
+</tr>
+<tr>
+<td>UWB 网关</td>
+<td>192.168.14.200（部分资料记为 192.168.10.200）</td>
+<td>57500</td>
+</tr>
+<tr>
+<td>4G 模块</td>
+<td>192.168.14.200</td>
+<td>8400</td>
+</tr>
+<tr>
+<td>大华模块</td>
+<td>lan1 192.168.1.108；lan2 192.168.2.108</td>
+<td>端口 3777</td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>192.168.0.1 或 192.168.1.1</td>
+<td>普联科技域名 tplogin.cn</td>
+</tr>
+</tbody></table>
+<p>这张表只记地址和端口。登录用的账号密码不放在这里 —— 同一型号不同批次的出厂值对不上，写死了反而误导人，现场翻设备标签或交付资料更靠得住。</p>
+<p>常用波特率：LED 显示屏 115200；灯带、UHF 读写器、ZigBee、多合一、北斗、超声波、直流电机、UWB 均为 9600；但水浸传感器为 4800。</p>
+<h3 id="云平台接入参数"><a href="#云平台接入参数" class="headerlink" title="云平台接入参数"></a>云平台接入参数</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平台</td>
+<td><a href="https://www.nlecloud.com/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">https://www.nlecloud.com</a> 注册账号，结构为项目 → 设备 → 传感器</td>
+</tr>
+<tr>
+<td>通讯协议</td>
+<td>TCP &#x2F; MQTT &#x2F; CoAP &#x2F; HTTP，记录设备标识 device 与密钥 key</td>
+</tr>
+<tr>
+<td>接入服务器</td>
+<td>ndp.nlecloud.com 或 117.78.1.201，TCP 8600 &#x2F; 8700 &#x2F; 8800</td>
+</tr>
+<tr>
+<td>TLS 加密</td>
+<td>端口 8601，需下载根证书</td>
+</tr>
+<tr>
+<td>心跳包</td>
+<td><code>$#AT#</code></td>
+</tr>
+<tr>
+<td>上报注意</td>
+<td>ping 平台域名取 IP 作远程主机地址；JSON 中 device 为项目识别码、key 为密钥；发送数据不能带空格</td>
+</tr>
+</tbody></table>
+<p>如果你要直接输入网址，而不是搜索或点击上面的链接，一定要记得加上www，我第一次，以为不加也行，然后回车后看到无法打开，也不是404啥的，搞得我以为断网了，又查了半天网络，却发现就这一个打不开，搜索引擎也照样打开，后来才发现要加上www。。。</p>
+<p>鉴权分两种：把平台个人中心生成的 32 位 SecretKey （我记得显示的是API，很大的字）直接作为 key；或者安全方式计算 token。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">token = device &amp; projectId &amp; method &amp; timestamp &amp; sign</span><br><span class="line">method 支持 md5 / sha1 / sha256</span><br><span class="line">sign = sha256(&quot;&lt;device&gt;&lt;projectId&gt;&lt;method&gt;&lt;timestamp&gt;&lt;key&gt;&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>timestamp 为访问过期时间戳，过期后平台拒绝访问；sign 由五个参数按固定顺序拼接后加签。</p>
+<h2 id="传感器接入与寄存器速查"><a href="#传感器接入与寄存器速查" class="headerlink" title="传感器接入与寄存器速查"></a>传感器接入与寄存器速查</h2><h3 id="IOT-网络数据采集器（nld-edu）"><a href="#IOT-网络数据采集器（nld-edu）" class="headerlink" title="IOT 网络数据采集器（nld-edu）"></a>IOT 网络数据采集器（nld-edu）</h3><p>网线先连接到路由器（不能直连电脑），访问 <code>http://nld-edu/</code>注意这里没有s，非加密通道！ 查看分配的 IP，关闭 DHCP、设静态 IP 后保存重启；端口 502，绿灯为网络指示灯。网关侧连接类型选 Modbus over TCP，modbus 类型选 NLE MODBUS COMMON。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">请求：01 06 07 D2 00 04 29 44</span><br><span class="line">响应：01 06 07 D2 00 04 29 44</span><br></pre></td></tr></table></figure>
+
+<p>指令中 07D2 为寄存器地址，0004 为修改后地址；改完断电重新上电，用【读取 Modbus 从机地址】确认。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>通道</th>
+<th>起始地址</th>
+<th>数据长度</th>
+<th>功能码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DI 数字量输入</td>
+<td>1~8</td>
+<td>03E9~03F0</td>
+<td>0001</td>
+<td>02</td>
+</tr>
+<tr>
+<td>DO 数字量输出</td>
+<td>1~8</td>
+<td>0001~0008</td>
+<td>0001</td>
+<td>01</td>
+</tr>
+<tr>
+<td>AI 电流</td>
+<td>1~3</td>
+<td>0DAD~0DAF</td>
+<td>0001</td>
+<td>04</td>
+</tr>
+<tr>
+<td>AI 电压</td>
+<td>1~3</td>
+<td>0BB9~0BBB</td>
+<td>0001</td>
+<td>04</td>
+</tr>
+</tbody></table>
+<p>采样示例：红灯 502 &#x2F; 从机 01 &#x2F; 功能 01 &#x2F; 起始 0001；光照 502 &#x2F; 从机 01 &#x2F; 功能 02 &#x2F; 起始 03E9 &#x2F; 长度 0001；噪声 502 &#x2F; 从机 01 &#x2F; 功能 04 &#x2F; 起始 0DAD &#x2F; 长度 0001，公式 <code>6.25×R0/1000-5</code>。</p>
+<h3 id="环境监测类传感器"><a href="#环境监测类传感器" class="headerlink" title="环境监测类传感器"></a>环境监测类传感器</h3><p>百叶箱传感类型选 modbus rtu 传感器，从机地址为查询到的地址，功能号 03。</p>
+<table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>起始地址</th>
+<th>数据长度</th>
+<th>功能码</th>
+<th>采样公式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>温度</td>
+<td>01F5</td>
+<td>0001</td>
+<td>03</td>
+<td>R0&#x2F;10</td>
+</tr>
+<tr>
+<td>湿度</td>
+<td>01F4</td>
+<td>0001</td>
+<td>03</td>
+<td>R0&#x2F;10</td>
+</tr>
+<tr>
+<td>噪声</td>
+<td>01F6</td>
+<td>0001</td>
+<td>03</td>
+<td>R0&#x2F;10</td>
+</tr>
+</tbody></table>
+<p>多合一传感器波特率 9600，先设从机地址；连接器选 NLE MODBUS-RTU，经串口服务器接入。</p>
+<table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>起始地址</th>
+<th>数据长度</th>
+<th>功能码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PM2.5</td>
+<td>0065</td>
+<td>0001</td>
+<td>04</td>
+</tr>
+<tr>
+<td>空气质量</td>
+<td>0001</td>
+<td>0001</td>
+<td>03</td>
+</tr>
+<tr>
+<td>温度</td>
+<td>0002</td>
+<td>0002</td>
+<td>03</td>
+</tr>
+<tr>
+<td>湿度</td>
+<td>0003</td>
+<td>0002</td>
+<td>03</td>
+</tr>
+<tr>
+<td>人体</td>
+<td>0004</td>
+<td>0001</td>
+<td>03</td>
+</tr>
+<tr>
+<td>大气压</td>
+<td>0066</td>
+<td>0001</td>
+<td>04</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>这里的「数据长度」单位是字节，2 字节正好一个寄存器，所以温度 0002、湿度 0003、人体 0004 看起来挨着但并不冲突。</p>
+</blockquote>
+<blockquote>
+<p>不同固件寄存器略有差异，部分资料把湿度记为 0066，配置前先读取确认。</p>
+</blockquote>
+<p>二氧化碳变送器通过广播地址改址：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">修改指令：FE 06 00 00 00 02   （末字节为新地址）</span><br><span class="line">格式：广播地址 FE + 功能码 06 + 三个预留字节 00 + 新地址 + CRC16</span><br><span class="line">返回示例：02 06 00 00 00 02 08 38（设备用改后的地址 02 回显写入内容；功能码 06 的应答是 8 字节，不是 6 字节）</span><br></pre></td></tr></table></figure>
+
+<p>寄存器起始 0000、长度 0001、功能码 03；连接器选 Modbus over serial，串口服务器端口 6003，设备地址 01，标识 co2，传感类型 485 型二氧化碳。</p>
+<h3 id="水浸、超声波与直流电机"><a href="#水浸、超声波与直流电机" class="headerlink" title="水浸、超声波与直流电机"></a>水浸、超声波与直流电机</h3><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接线 &#x2F; 参数</th>
+<th>改址指令</th>
+<th>关键寄存器</th>
+<th>配置值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>水浸传感器</td>
+<td>485 转 232 接 PC，用 485 参数配置工具 V3.3 改地址与波特率；默认地址 1、波特率 4800</td>
+<td>—</td>
+<td>起始 0000，长度 0001，功能 03</td>
+<td>从机 01，modbus rtu 传感器</td>
+</tr>
+<tr>
+<td>超声波</td>
+<td>波特率 9600</td>
+<td><code>01 06 02 00 00 05 48 71</code>（旧址 01 → 新址 05）</td>
+<td>起始 0100，长度 0001，功能 03</td>
+<td>从机 02，连接器 MODBUS-RTU</td>
+</tr>
+<tr>
+<td>直流电机</td>
+<td>波特率 9600，校验 CRC16 for MODBUS；读地址 00 20，写地址 00 10 00</td>
+<td>—</td>
+<td>起始 0005，功能 03，公式 value</td>
+<td>从机 01，modbus rtu 执行器</td>
+</tr>
+</tbody></table>
+<h3 id="定位与识别类设备"><a href="#定位与识别类设备" class="headerlink" title="定位与识别类设备"></a>定位与识别类设备</h3><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接线 &#x2F; 参数</th>
+<th>关键配置值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>北斗定位</td>
+<td>波特率 9600，先查询地址</td>
+<td>连接器 Modbus over Serial，端口 6005，标识 GPS，传感类型 485 型北斗</td>
+</tr>
+<tr>
+<td>UWB 定位</td>
+<td>IP 192.168.14.200；WAN 改静态，端口转发 TCP 外部 57500 &#x2F; 内部 57500</td>
+<td>连接器 NLE SERIAL-BUS NL-UWB，串口 9600，IP 填 WAN 口 IP；宽&#x3D;左右定位器间距，高&#x3D;上下间距</td>
+</tr>
+<tr>
+<td>RFID 一体机</td>
+<td>串口服务器接入，UHF 读写器波特率 9600</td>
+<td>连接器 HUF RFID reader，端口 6001，标识 uhf，传感类型 rfid 超高频</td>
+</tr>
+<tr>
+<td>LED 显示屏</td>
+<td>新屏波特率 115200</td>
+<td>连接器 LEDSCREEN FOUR LINE，序列号 1</td>
+</tr>
+<tr>
+<td>摄像头</td>
+<td>IP 用 Search Tool 查询，RTSP 端口 554、参数 11</td>
+<td>添加网关选 IPC（不是 Camera）</td>
+</tr>
+</tbody></table>
+<p>UWBSETTING 参数需与标签一致：PANID 两字节、信道号一字节、设备号两字节（0000~0003，0000 逆时针摆放），标签的 PANID 与信道号写死。</p>
+<h3 id="串口服务器与继电器（410S-404D）"><a href="#串口服务器与继电器（410S-404D）" class="headerlink" title="串口服务器与继电器（410S &#x2F; 404D）"></a>串口服务器与继电器（410S &#x2F; 404D）</h3><p>410S 默认 IP 192.168.0.7；RS485 设为 TCP Client，远程服务器填网关地址，本地&#x2F;远程端口 57500 &#x2F; 8800，注册类型选 MAC 注册包。网关侧加网络设备，连接器 NLE_MODBUS-RTU，端口 8800，采集间隔 3 秒，MAC 地址取 410S 配置界面。按 RGB 方式接入时连接器选 MODBUS-RTU、端口 6002、从机 07、公式 value。</p>
+<p>404D 拨码 1~5 对应 1、2、4、8、16，全 ON 为 31、全 OFF 为 0。</p>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>起始地址</th>
+<th>功能码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IN1~IN4</td>
+<td>0000~0003</td>
+<td>02</td>
+</tr>
+<tr>
+<td>OUT1~OUT4</td>
+<td>0000~0003</td>
+<td>01</td>
+</tr>
+</tbody></table>
+<p>添加时传感类型选 modbus rtu 执行器，功能号 01，起始地址 0000。</p>
+<h3 id="网络设备（4G-大华）"><a href="#网络设备（4G-大华）" class="headerlink" title="网络设备（4G &#x2F; 大华）"></a>网络设备（4G &#x2F; 大华）</h3><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>配置要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4G 通讯终端</td>
+<td>登录 192.168.14.200:8400；固件烧写走 系统 → 备份&#x2F;升级 → 刷写新固件，可 ping IP 判断；设 IP 走 网络 → 修改 lan；云平台新增设备，标识为 4GMT 开头的 11 位数字；终端设域名 ndp.nlecloud.com、端口 8600、TCP，粘贴设备标识与密钥。执行器每次终端重启后重置</td>
+</tr>
+<tr>
+<td>大华模块</td>
+<td>lan1 192.168.1.108、lan2 192.168.2.108；改 IP 报错加 IPv6 DNS <code>2400::6001</code>；连接器 ADAHUA ALARM，设备类型大华 8 路报警控制器，端口 3777，通道号按接线选</td>
+</tr>
+</tbody></table>
+<p>4G 排障：SIM 卡异常多为未插卡；基站无法连接通常是机卡绑定失败或信号弱。</p>
+<h2 id="继电器模块配置速查（JY-DAM404D-0404）"><a href="#继电器模块配置速查（JY-DAM404D-0404）" class="headerlink" title="继电器模块配置速查（JY-DAM404D &#x2F; 0404）"></a>继电器模块配置速查（JY-DAM404D &#x2F; 0404）</h2><h3 id="主要参数与接线"><a href="#主要参数与接线" class="headerlink" title="主要参数与接线"></a>主要参数与接线</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>供电</td>
+<td>DC 7~30V，触点隔离</td>
+</tr>
+<tr>
+<td>接口</td>
+<td>RS485 或 RS232，标准 Modbus RTU &#x2F; ASCII</td>
+</tr>
+<tr>
+<td>波特率</td>
+<td>2400 &#x2F; 4800 &#x2F; 9600 &#x2F; 19200 &#x2F; 38400，默认 9600，格式 9600,n,8,1</td>
+</tr>
+<tr>
+<td>地址</td>
+<td>0<del>255 可设；5 位拨码设 1</del>31，大于 31 用软件设</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>四路继电器输出 + 四路开关量输入</td>
+</tr>
+<tr>
+<td>触点容量</td>
+<td>10A&#x2F;30VDC、10A&#x2F;250VAC，耐久 10 万次</td>
+</tr>
+<tr>
+<td>工作温度</td>
+<td>工业级 -40℃ ~ 85℃</td>
+</tr>
+<tr>
+<td>选型</td>
+<td>DAM0404-RS485：Modbus &#x2F; RS485 &#x2F; 继电器 4 &#x2F; 输入 4</td>
+</tr>
+</tbody></table>
+<p>接线采用电脑 RS232 经 232-485 转换器（建议有源隔离）转出，A 接 A 端子、B 接 B 端子、屏蔽接 GND；多设备用双绞屏蔽线组成链型网络。地址规则为”设备地址 &#x3D; 拨码地址 + 偏移地址”，出厂地址 0，通讯用广播地址 254。测试时把地址改为 254 再”读取地址”，读到 0 即通讯成功。</p>
+<h3 id="Modbus-寄存器映射"><a href="#Modbus-寄存器映射" class="headerlink" title="Modbus 寄存器映射"></a>Modbus 寄存器映射</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线圈（01）</td>
+<td>0x0000~0x0003</td>
+<td>第 1~4 路继电器输出</td>
+</tr>
+<tr>
+<td>离散输入（02）</td>
+<td>1x0000~1x0003</td>
+<td>第 1~4 路开关量输入</td>
+</tr>
+<tr>
+<td>保持寄存器</td>
+<td>4x1001</td>
+<td>通讯波特率，默认 0，支持 0~5</td>
+</tr>
+<tr>
+<td>保持寄存器</td>
+<td>4x1002</td>
+<td>备用，用户不可写</td>
+</tr>
+<tr>
+<td>保持寄存器</td>
+<td>4x1003</td>
+<td>偏移地址，设备地址 &#x3D; 偏移地址 + 拨码地址</td>
+</tr>
+<tr>
+<td>保持寄存器</td>
+<td>4x1004</td>
+<td>工作模式，用户可存数据</td>
+</tr>
+<tr>
+<td>保持寄存器</td>
+<td>4x1005</td>
+<td>延迟时间，用户可存数据</td>
+</tr>
+</tbody></table>
+<p>地址：00001<del>09999 线圈、10001</del>19999 离散输入、30001<del>39999 输入寄存器、40001</del>49999 保持寄存器。</p>
+<table>
+<thead>
+<tr>
+<th>波特率数值</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对应波特率</td>
+<td>2400</td>
+<td>4800</td>
+<td>9600</td>
+<td>19200</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>数值 0 和 5 在不同批次的说明书里含义不一样（有的写 38400，有的写 9600），我就先不列了。改之前翻一眼手上那本的寄存器表，别照抄网上的。</p>
+</blockquote>
+<p>改波特率或偏移地址后记得要重启设备并同步修改电脑串口设置。</p>
+<h3 id="常用-RTU-指令（广播地址-FE）"><a href="#常用-RTU-指令（广播地址-FE）" class="headerlink" title="常用 RTU 指令（广播地址 FE）"></a>常用 RTU 指令（广播地址 FE）</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">查询四路状态  FE 01 00 00 00 04 29 C6</span><br><span class="line">查询返回      FE 01 01 00 61 9C</span><br><span class="line">第一路开      FE 05 00 00 FF 00 98 35</span><br><span class="line">第二路开      FE 05 00 01 FF 00 C9 F5</span><br><span class="line">第二路关      FE 05 00 01 00 00 88 05</span><br><span class="line">第三路开      FE 05 00 02 FF 00 39 F5</span><br><span class="line">第三路关      FE 05 00 02 00 00 78 05</span><br><span class="line">第四路开      FE 05 00 03 FF 00 68 35</span><br><span class="line">第四路关      FE 05 00 03 00 00 29 C5</span><br><span class="line">读第一路光耦  FE 02 00 00 00 01 AD C5</span><br><span class="line">读第二路光耦  FE 02 00 01 00 01 FC 05</span><br><span class="line">读第三路光耦  FE 02 00 02 00 01 0C 05</span><br><span class="line">读第四路光耦  FE 02 00 03 00 01 5D C5</span><br></pre></td></tr></table></figure>
+
+<p>指令格式为地址 FE + 功能码 05 + 寄存器地址 + FF00（开）&#x2F;0000（关）+ CRC16；RS232 为 1 对 1 总线，只有 RS485 可挂多设备。</p>
+<h3 id="联动模式"><a href="#联动模式" class="headerlink" title="联动模式"></a>联动模式</h3><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>光耦信号生效</th>
+<th>信号取消</th>
+<th>延迟</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非锁联动</td>
+<td>对应继电器吸合</td>
+<td>对应继电器断开</td>
+<td>≤ 0.05s</td>
+</tr>
+<tr>
+<td>自锁联动</td>
+<td>继电器翻转</td>
+<td>不动作</td>
+<td>≤ 0.05s</td>
+</tr>
+<tr>
+<td>互锁模式</td>
+<td>对应路启动，其他路停止</td>
+<td>不动作</td>
+<td>≤ 0.05s</td>
+</tr>
+<tr>
+<td>双击非锁联动</td>
+<td>模块 1 输入使模块 2 继电器吸合</td>
+<td>断开</td>
+<td>≤ 0.1s（9600）</td>
+</tr>
+</tbody></table>
+<p>非锁模式下串口操作可能被光耦状态覆盖，属正常现象。</p>
+<h3 id="闪开闪断"><a href="#闪开闪断" class="headerlink" title="闪开闪断"></a>闪开闪断</h3><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动模式</td>
+<td>每操作一次，继电器翻转一次</td>
+</tr>
+<tr>
+<td>闪开模式</td>
+<td>每操作一次闭合一次，时间 &#x3D; 设置值 × 0.1 秒，随后断开</td>
+</tr>
+<tr>
+<td>闪断模式</td>
+<td>每操作一次断开 1 秒（可调），随后闭合</td>
+</tr>
+</tbody></table>
+<p>设置入口为聚英翱翔 DAM 调试软件的”继电器模式”下拉框。闪断闪开不能写入芯片，选定后对所有通道生效，可单独发送单通道指令。RGB 控制盒偏移地址等于设备地址，从机 07、端口 6002，红&#x2F;黄&#x2F;蓝对应 0000&#x2F;0001&#x2F;0002，功能 03、公式 value；3.0 设备不能用 JYDAM。</p>
+<h2 id="ZigBee-与无线模块组网速查"><a href="#ZigBee-与无线模块组网速查" class="headerlink" title="ZigBee 与无线模块组网速查"></a>ZigBee 与无线模块组网速查</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组网参数</td>
+<td>Channel、PAN ID、设备 ID、RS485 波特率；Channel 与 PAN ID 必须全网一致</td>
+</tr>
+<tr>
+<td>设备 ID</td>
+<td>范围 0x0000~0x00FF，同网唯一，超出会异常</td>
+</tr>
+<tr>
+<td>节点盒</td>
+<td>1 路 RS485 + 1 路 USB 串口，5 路开关量输入、5 路数字量输出</td>
+</tr>
+<tr>
+<td>出厂状态</td>
+<td>路由设备，ID 默认 0x0001，RS485 默认 9600-8-N-1</td>
+</tr>
+<tr>
+<td>协调器</td>
+<td>用 ZigBeeConfigTool.exe 配置后 ID 固定 0x0000 不可改</td>
+</tr>
+<tr>
+<td>指示灯</td>
+<td>链接灯常亮&#x3D;已入网，长灭&#x3D;未入网；通讯灯闪一次&#x3D;收到网络</td>
+</tr>
+<tr>
+<td>功能键</td>
+<td>短按切换允许入网；长按 3 秒释放后路由退网、协调器重建网络</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>多联继电器</td>
+<td>先烧写 relay多联.hex（SmartRF Flash Programmer），旧设备白盒子、新设备 Telink；channel 与 PAN ID 同协调器；K1&#x2F;K2 从左往右为 IN&#x2F;COM&#x2F;OUT&#x2F;COM，IN 火线、COM 零线、OUT 输出；插串口线供电会失控，需拔电重启重新配对</td>
+</tr>
+<tr>
+<td>四输入电流</td>
+<td>较多联继电器短，无蓝色中继块；与 NS 同时出现，烧写用普通传感器固件、组网用四通道电流；端子为 GND、IN1~IN4</td>
+</tr>
+<tr>
+<td>NB-IoT</td>
+<td>烧写用 Flash Loader Demonstrator，拨码拨到”下载”，参数选 128K；两个模块分别烧一氧化碳与甲烷；网关协议选 LWM2M；屏显 0 未连云、1 已连，必须装天线</td>
+</tr>
+<tr>
+<td>LoRa</td>
+<td>模块挨着排列 7、8，频段一致，网络 ID 在五个设备间保持一致；NS 断电后环境云数据消失</td>
+</tr>
+</tbody></table>
+<h2 id="485-接线速查"><a href="#485-接线速查" class="headerlink" title="485 接线速查"></a>485 接线速查</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>接法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JY-DAM 与电脑</td>
+<td>RS232 经 232-485 转换器转出，A 接 A、B 接 B、屏蔽接 GND；多设备用双绞屏蔽线链型连接</td>
+</tr>
+<tr>
+<td>水浸传感器</td>
+<td>485 转 232 接 PC，用 485 参数配置工具 V3.3 改址与波特率</td>
+</tr>
+<tr>
+<td>ZigBee 节点盒</td>
+<td>USB 转 485 线接 PC，用 ZigBeeConfigTool.exe 配置或透传</td>
+</tr>
+<tr>
+<td>直连与虚拟串口</td>
+<td>直接用线连电脑选 485 连接器，经虚拟串口连接选 232 接口</td>
+</tr>
+<tr>
+<td>串口服务器改 IP</td>
+<td>先把电脑设到同网段（如 192.168.14.x），连接后改 IP 并重启</td>
+</tr>
+<tr>
+<td>IP 冲突</td>
+<td>串口服务器与 UWB 网关 IP、端口相同，需让其中一个断网断电再改</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>GND 是地线接地端的缩写，对电源而言就是电源负极，不要接到真正的保护地。</p>
+</blockquote>
+<p>实际配置以设备上电读取到的地址和波特率为准，表中默认值仅作初始参考。</p>
+
+            </article>
+
+            
+            
+            <div class="related-posts">
+                <h3 class="related-title">相关文章</h3>
+                <ul class="related-list">
+                    
+                    <li><a href="/posts/202504151/">NB-IoT模组AT指令联网实战</a></li>
+                    
+                    <li><a href="/posts/202504291/">物联网平台部署与故障速查</a></li>
+                    
+                    <li><a href="/posts/202504071/">CC2530串口通信与寄存器速查</a></li>
+                    
+                    <li><a href="/posts/202504011/">CC2530定时器与定时器中断</a></li>
+                    
+                </ul>
+            </div>
+            
+
+            <!--
+                文章页上一篇 / 下一篇
+                Hexo 按日期倒序排文章，所以：
+                  page.prev —— 更新的那篇（左边，←）
+                  page.next —— 更早的那篇（右边，→）
+            -->
+            <ul class="pager">
+                
+                <li class="previous">
+                    <a href="/posts/202504291/" >&larr; Newer Post</a>
+                </li>
+                
+                
+                <li class="next">
+                    <a href="/posts/202504151/" >Older Post &rarr;</a>
+                </li>
+                
+            </ul>
+
+
+
+        </div>
+        <!-- Sidebar container-->
+        <aside class="
+    col-lg-3 col-lg-offset-0
+    col-md-3 col-md-offset-0
+    col-sm-12
+    col-xs-12
+    sidebar-container
+" aria-label="文章目录">
+            <!-- toc -->
+            <div class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix-top">
+                <h4><i class="fa fa-bookmark"></i> 目录</h4>
+                <ul class="nav bs-docs-sidenav">
+
+                </ul>
+
+            </div>
+
+        </aside>
+    </div>
+</div>
+</main>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-mark" aria-hidden="true"></div>
+
+        <p class="copyright text-muted">
+            Copyright &copy; 小兴365 2026
+        </p>
+
+        <p class="footer-links">
+            <span class="footer-hexo"><i class="fa fa-bolt" aria-hidden="true"></i><a href="https://hexo.io/" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade">Hexo</a></span>
+            <span class="footer-amp">&amp;</span>
+            <a href="https://xiaoxing365.com">小兴365</a>
+            
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-rss" href="/feed.xml" title="RSS 订阅" aria-label="RSS 订阅"><i class="fa fa-rss" aria-hidden="true"></i> RSS</a>
+            <span class="footer-sep" aria-hidden="true">&middot;</span>
+            <a class="footer-sitemap" href="/sitemap.xml" title="站点地图" aria-label="站点地图"><i class="fa fa-sitemap" aria-hidden="true"></i> 站点地图</a>
+            
+        </p>
+
+        
+
+<div class="beian">
+
+    <p class="beian-row"><a class="beian-pill" href="https://icp.gov.moe/?keyword=20261365" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>萌ICP备20261365号</a><a class="beian-pill" href="https://icp.redcha.cn/beian/ICP-2026120425.html" target="_blank" rel="noopener nofollow" referrerpolicy="no-referrer-when-downgrade"><i class="fa fa-shield" aria-hidden="true"></i>茶ICP备2026120425号</a></p>
+
+</div>
+
+
+
+        
+
+<div class="footer-badges" style="--badge-h: 36px; --badges-max: 1480px">
+    
+    
+    <a href="https://blogs.quest" target="_blank" rel="noopener nofollow" title="空间穿梭 - 随机访问 BlogsClub 成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/shuttle.png" alt="空间穿梭 - 随机访问 BlogsClub 成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://bloghui.com" target="_blank" rel="noopener nofollow" title="博客汇：万博汇聚 一源知新" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/bloghui.svg" alt="博客汇：万博汇聚 一源知新" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener nofollow" title="虫洞 · 随机访问十年之约成员博客" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/foreverblog.webp" alt="虫洞 · 随机访问十年之约成员博客" loading="lazy" decoding="async"></a>
+    
+    
+    
+    <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener nofollow" title="开往 - 友链接力" referrerpolicy="no-referrer-when-downgrade"><img src="/assets/image/badges/travellings.gif" alt="开往 - 友链接力" loading="lazy" decoding="async"></a>
+    
+    
+</div>
+
+
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdmirror.com/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+
+<script src="/js/quotes.js"></script>
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+</body>
+</html>
